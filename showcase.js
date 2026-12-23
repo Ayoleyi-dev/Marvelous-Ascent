@@ -29,16 +29,16 @@
       update:'Showing a fictional automation workflow. No messages are sent.'
     },
     web: {
-      title: 'Give visitors an easier way to understand you and reach out.',
-      summary: 'An organised website is a welcoming front door. The example below shows three clear page goals, not actual website traffic.',
-      before: 'People move between scattered links and struggle to find the next step.',
-      after: 'A clear online home helps visitors discover the work, understand the offer and get in touch.',
-      service:'services/web-presence.html',serviceText:'See how we build an online home',
-      appTitle:'Website journey checklist',caption:'An illustrative digital-presence plan',
-      kpis:[['Page goals','3'],['Clear routes','3'],['Live visitors','N/A']],
-      chartTitle:'Illustrative page structure',rows:[['Discover','Ready',100],['Explore','Ready',100],['Contact','Ready',100]],
-      insight:'Build the first pages around the visitor’s most important questions and next action.',
-      update:'Showing a fictional website journey — not measured traffic.'
+      title: 'Know what your website did this month, without learning the tools.',
+      summary: 'Imagine a bakery that gets one short report a month: who visited, what they typed into Google, and what to change next.',
+      before: 'You pay for a website and never hear whether anyone uses it.',
+      after: 'You see what people looked for, what they tapped, and what we’ll do about it.',
+      service:'online-presence.html',serviceText:'See how we run your online presence',
+      appTitle:'Monthly website report',caption:'November, for a made-up bakery',
+      kpis:[['Website visits','1,240'],['WhatsApp taps','64'],['Times seen on Google','8,300']],
+      chartTitle:'Visits from Google, by search',rows:[['birthday cake surulere','118',100],['cake delivery lagos','74',62.7],['10 inch cake price','39',33.1]],
+      insight:'39 visits came from people looking for a price that isn’t on the website. Add a price page.',
+      update:'Showing a sample monthly report. The bakery and its numbers are made up.'
     }
   };
   const tabs = [...root.querySelectorAll('[role="tab"][data-showcase]')];

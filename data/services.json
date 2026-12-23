@@ -122,8 +122,8 @@
     "includes": [
       "Site structure, messaging and responsive design",
       "Landing pages, business websites or scoped commerce flows",
-      "Contact flows and basic measurement planning",
-      "Launch QA, documentation and handover"
+      "WhatsApp, call and enquiry links, with visits counted from the first day",
+      "Launch checks, then a clear handover or monthly care"
     ],
     "steps": [
       [
@@ -153,7 +153,7 @@
       ],
       [
         "Do you provide ongoing hosting?",
-        "Hosting, account ownership and maintenance are agreed as separate line items if requested."
+        "Yes. We can host the website, keep it updated and backed up, fix problems and send you a monthly report. The accounts stay in your name."
       ],
       [
         "Will I be able to update my own content?",
@@ -219,7 +219,7 @@
     "slug": "seo-visibility",
     "title": "SEO & AI Visibility",
     "label": "SEO and AI Visibility",
-    "status": "Scoped pilot / enquiry",
+    "status": "Available to scope",
     "audience": "Teams that want people to find accurate information about their business",
     "summary": "Create a technically clear site and useful service content that search engines and people can understand.",
     "symptoms": [
@@ -231,7 +231,7 @@
       "Technical site and content structure review",
       "Page titles, metadata and internal linking",
       "Sitemap, indexability and basic structured-content plan",
-      "Search measurement setup recommendations"
+      "Google Search Console and Bing Webmaster Tools set up in your name"
     ],
     "steps": [
       [
@@ -247,12 +247,12 @@
         "Agree a baseline and monitor changes without promising rankings."
       ]
     ],
-    "tools": "Search Console, web analytics and standard web SEO tooling where client access permits",
+    "tools": "Google Search Console, Bing Webmaster Tools, Google Business Profile and website analytics",
     "evidence": {
-      "type": "Process demonstration",
-      "title": "Marvelous Ascent website work",
-      "description": "This site shows our own metadata, navigation and service-structure approach. It does not establish client search-ranking results.",
-      "href": "../services.html"
+      "type": "Our own product",
+      "title": "GetStudyTools on Google and Bing",
+      "description": "We added our own website to Google Search Console and Bing Webmaster Tools, with its list of pages. It is new, so we do not claim any rankings yet.",
+      "href": "../work/getstudytools.html"
     },
     "faqs": [
       [

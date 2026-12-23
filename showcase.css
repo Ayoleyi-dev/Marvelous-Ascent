@@ -35,7 +35,7 @@
 .showcase-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .showcase-kpi{display:flex;flex-direction:column;gap:12px;justify-content:space-between;border:1px solid var(--border-dim);border-radius:12px;padding:clamp(11px,2vw,18px);background:var(--bg-card-alt);min-width:0}
 .showcase-kpi>span{font:600 11px 'DM Sans',sans-serif;line-height:1.45;color:var(--text-dim)}
-.showcase-kpi strong{font:800 clamp(1.35rem,2.6vw,2.3rem)/1.15 var(--f-display);color:var(--text);overflow-wrap:anywhere}
+.showcase-kpi strong{font:700 clamp(1.35rem,2.4vw,2.1rem)/1.15 'DM Sans',sans-serif;letter-spacing:-.02em;color:var(--text);white-space:nowrap}
 .showcase-chart{padding:clamp(17px,2vw,25px);border:1px solid var(--border-dim);border-radius:16px;background:var(--bg)}
 .showcase-chart-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
 .showcase-chart-heading strong{font-size:14px;color:var(--text)}

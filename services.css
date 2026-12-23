@@ -77,6 +77,7 @@
 .ma-service-notice{margin:20px auto;padding:14px 18px;width:min(1120px,calc(100% - 40px));border:1px solid var(--border);background:var(--green-10);color:var(--text);border-radius:8px;font-size:13px;line-height:1.6}
 .ma-service-notice a{color:var(--green);text-decoration:underline}
 @media(max-width:760px){.ma-header-inner{justify-content:flex-start}.ma-logo{flex:1 1 100%}.ma-main-nav{order:2;flex:1;gap:16px}.ma-theme{order:3}.ma-card-grid,.ma-panel-grid,.ma-split{grid-template-columns:1fr}.ma-service-card{min-height:240px}.ma-services h1{font-size:clamp(2.2rem,8vw,3.8rem)}}
+@media(min-width:761px) and (max-width:900px){.ma-header-inner{gap:14px}.ma-main-nav{gap:14px}.ma-theme span{display:none}}
 @media(max-width:440px){.ma-header-inner{gap:12px}.ma-main-nav{gap:12px}.ma-main-nav a{font-size:12px}.ma-theme span{display:none}.ma-service-card{min-height:auto}}
 @media(prefers-reduced-motion:reduce){.ma-services *{scroll-behavior:auto!important}}
 

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(fs.readFileSync(path.join(root,'data/services.json'),'utf8'));
 const pages = [
-  'index.html', 'services.html', 'work.html', 'work/sonofiam.html',
+  'index.html', 'online-presence.html', 'privacy.html', 'services.html', 'work.html', 'work/sonofiam.html',
   'work/getstudytools.html', 'work/suprema.html',
   'work/diams.html', 'project-brief.html',
   'automated-lead-gen.html', 'custom-bi-dashboards.html',
@@ -26,6 +26,9 @@ for (const page of pages) {
   assert.match(html,/<meta name="description"/, 'Description missing: '+page);
   assert.match(html, /href="(?:\.\.\/)?brand\.css"/, 'Brand stylesheet missing: '+page);
   assert.match(html, /<link rel="icon" href="(?:\.\.\/)?favicon\.svg"/, 'Tab icon missing: '+page);
+  assert.match(html, /<script src="(?:\.\.\/)?analytics\.js" defer>/, 'Visit counting missing: '+page);
+  const picture = html.match(/property="og:image" content="https:\/\/ayoleyi-dev\.github\.io\/Marvelous-Ascent\/([^"]+)"/);
+  assert.ok(picture && fs.existsSync(path.join(root,picture[1])), 'Share picture missing: '+page);
   const title = html.match(/<title>([^<]+)<\/title>/i);
   assert.ok(title && title[1].trim(), 'Title missing: '+page);
   assert.ok(!seen.has(title[1]), 'Duplicate title: '+title[1]);
@@ -80,6 +83,17 @@ for (const page of ['index.html', 'work.html', 'work/suprema.html']) {
   assert.match(read(page), /no real money moves/, 'Suprema must be described as a demo on '+page);
 }
 assert.match(read('work/suprema.html'), /creativecommons\.org\/licenses\/by-sa\/4\.0/, 'Photo credits required for the Suprema screenshots');
+/* The online presence offer: keep the sample labelled, and promise no rankings. */
+const presence = read('online-presence.html');
+assert.match(presence, /<span class="op-sample">Sample<\/span>/, 'The sample report must be labelled');
+assert.match(presence, /The bakery and its numbers are made up/, 'The sample report must say its numbers are made up');
+assert.match(presence, /Nobody can promise that/, 'Google ranking promise must stay ruled out');
+assert.match(presence, /What this doesn’t include/, 'Limits of the offer missing');
+assert.match(showcaseJs, /The bakery and its numbers are made up/, 'Homepage report example must say it is made up');
+assert.match(home, /href="online-presence\.html"/, 'Homepage must link to the online presence page');
+const counter = read('analytics.js');
+assert.match(counter, /location\.hostname !== HOST \|\| navigator\.webdriver/, 'Only real visits to the live site may be counted');
+assert.match(read('privacy.html'), /Cloudflare Web Analytics/, 'The privacy page must describe visit counting');
 const diams = read('work/diams.html');
 assert.match(diams, /12 linked functional workbook sheets/, 'DIAMS scope must be described');
 assert.match(diams, /not as a separately contracted/, 'DIAMS role boundary required');
@@ -96,7 +110,7 @@ const briefJs = read('project-brief.js');
 assert.match(briefJs, /encodeURIComponent\(body\)/, 'Email draft encoding missing');
 assert.doesNotMatch(briefJs, /fetch\(|XMLHttpRequest/, 'Project brief must not claim persistence');
 const sitemap = read('sitemap.xml');
-for (const required of ['work.html','work/getstudytools.html','work/suprema.html','work/sonofiam.html','work/diams.html','project-brief.html']) {
+for (const required of ['online-presence.html','privacy.html','work.html','work/getstudytools.html','work/suprema.html','work/sonofiam.html','work/diams.html','project-brief.html']) {
   assert.ok(sitemap.includes('/'+required+'</loc>'),'Sitemap missing '+required);
 }
 console.log('PASS: '+pages.length+' pages, links, anchors, honest proof and safe project brief');

@@ -9,6 +9,8 @@ We help teams make sense of scattered information, reduce repetitive work and bu
 ## What is here
 
 - Homepage with data, web and workflow service introductions.
+- `online-presence.html`: the monthly care offer, where we run a client's website, Google Search, Google Maps, business email and reporting.
+- Visit counting with Cloudflare Web Analytics, without cookies, described in `privacy.html`.
 - Four detailed service/demo pages: lead generation, BI dashboards, web/social automation and document processing.
 - Illustrative ROI scenarios, explicitly labelled as examples rather than measured customer outcomes.
 - Sample analytics visualisation, **not** a live data feed.
@@ -27,6 +29,10 @@ We help teams make sense of scattered information, reduce repetitive work and bu
 | `brand.css` | Current color, accessibility and theme overrides |
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | The [MA] icon in browser tabs and on phone home screens |
 | `ui-scripts.js` | Homepage interactivity and forms |
+| `online-presence.html`, `online-presence.css` | The online presence offer, with its sample monthly report. The CSS also styles its section on the homepage and services page |
+| `analytics.js` | Counts visits on every page. Holds the Cloudflare token and the live address |
+| `privacy.html` | What the site counts and what happens to what people type |
+| `img/share.jpg`, `img/share-online-presence.jpg` | The pictures shown when a page is shared, for example on WhatsApp |
 | `automated-lead-gen.html` | Lead pipeline demo/service page |
 | `custom-bi-dashboards.html` | Analytics service page |
 | `web-social-automation.html` | Web/social service page |
@@ -50,7 +56,7 @@ Open http://localhost:8000/ and check homepage, service pages, anchor links and 
 3. No secure client login, private file storage, tenant permissions, billing or client portal is implemented. Browser-local personalisation must not be treated as login.
 4. Verify responsive rendering, navigation, accessibility and email handoff in actual mobile and desktop browsers.
 5. Replace abstract project art with an authorised screenshot and validate project descriptions before publication.
-6. Review privacy terms, consent, cookie/data disclosures, SEO crawl assets and analytics instrumentation before a full commercial launch.
+6. Review the privacy page, SEO crawl assets and data handling before a full commercial launch. If the site ever uses something that sets cookies, such as Google Analytics, ask visitors first.
 7. Document-processing and dashboard examples are demonstrations; do not process confidential data until security and storage design is completed.
 
 ## Roadmap
@@ -113,6 +119,24 @@ The previous fictional healthcare, ecommerce and real-estate testimonials, autom
 7. Verify newsletter integrations separately: no subscriber storage or email automation is established by this phase.
 
 The new pages are included in the generated sitemap. Do not merge the development PR until those checks are reviewed.
+
+## The online presence offer
+
+`online-presence.html` sells ongoing care, not a one-off build. Keep these true when you edit it:
+
+- **The sample report is made up.** The label "Sample" and the line under it stay. The same numbers are in `showcase.js` (the "Better digital presence" example) and in `img/share-online-presence.jpg`, so change all three together.
+- **No prices, and no ranking promises.** Setup and monthly prices are quoted in writing.
+- **What it leaves out:** posting on social media, running adverts, taking photos and videos.
+- **No details from client proposals.** Suprema stays described as a demo.
+- **Proof has to be real.** GetStudyTools is in Google Search Console and Bing Webmaster Tools, and SonofIAM has Google Analytics with a consent choice. Add numbers only when there are real ones and the client agrees.
+
+`project-brief.html?help=online-presence` opens the brief with that option already chosen.
+
+### Moving to our own domain
+
+1. Add the domain in Cloudflare Web Analytics, and change `HOST` in `analytics.js` (and `TOKEN`, if Cloudflare gives a new one).
+2. Replace `https://ayoleyi-dev.github.io/Marvelous-Ascent/` in every page, `robots.txt`, `scripts/generate-services.mjs` and `scripts/check-site.mjs`, then run the generator.
+3. Add the site to Google Search Console and send it `sitemap.xml`. `robots.txt` only starts to work then: search engines read it at the top of a domain, not inside a folder.
 
 ## Interactive workflow showcase
 

@@ -10,7 +10,7 @@ function esc(v){return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").
 
 function siteShell({title,description,canonical,depth,body,active}){
   const p=depth?"../":"";
-  const nav=[["Home",p+"index.html","home"],["Services",p+"services.html","services"],["Our Work",p+"work.html","work"],["Start a Project",p+"project-brief.html","contact"]];
+  const nav=[["Home",p+"index.html","home"],["Online Presence",p+"online-presence.html","online-presence"],["Services",p+"services.html","services"],["Our Work",p+"work.html","work"],["Start a Project",p+"project-brief.html","contact"]];
   const navHtml=nav.map(([label,url,key])=>`<a href="${url}"${active===key?' aria-current="page"':''}>${label}</a>`).join("");
   return `<!doctype html>
 <html lang="en" data-theme="dark">
@@ -27,6 +27,7 @@ function siteShell({title,description,canonical,depth,body,active}){
   <meta property="og:title" content="${esc(title)} | Marvelous Ascent">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${canonical}">
+  <meta property="og:image" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Marvelous Ascent: websites, data and automation, looked after for you"><meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Fira+Code:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -34,7 +35,9 @@ function siteShell({title,description,canonical,depth,body,active}){
   <link rel="stylesheet" href="${p}brand.css">
   <link rel="stylesheet" href="${p}services.css">
   <link rel="stylesheet" href="${p}welcome.css">
+  <link rel="stylesheet" href="${p}online-presence.css">
   <script src="${p}site-navigation.js" defer></script>
+  <script src="${p}analytics.js" defer></script>
 </head>
 <body class="ma-services warm-story-page">
   <a class="ma-skip" href="#main">Skip to content</a>
@@ -49,8 +52,8 @@ function siteShell({title,description,canonical,depth,body,active}){
   <footer class="ma-footer">
     <div class="ma-container ma-footer-content">
       <div><a class="ma-logo brand-lockup" href="${p}index.html"><span class="brand-lockup__mark" aria-hidden="true">[MA]</span><span class="brand-lockup__name">Marvelous Ascent</span></a><p>Data, automation and digital infrastructure built around real business needs.</p></div>
-      <div class="ma-footer-links"><a href="${p}services.html">Explore services</a><a href="${p}work.html">View our work</a><a href="${p}project-brief.html">Get in touch</a></div>
-    </div><div class="ma-container ma-copyright">© 2026 Marvelous Ascent · Client portal and account login are not yet available.</div>
+      <div class="ma-footer-links"><a href="${p}services.html">Explore services</a><a href="${p}work.html">View our work</a><a href="${p}project-brief.html">Get in touch</a><a href="${p}privacy.html">Privacy</a></div>
+    </div><div class="ma-container ma-copyright">© 2026 Marvelous Ascent</div>
   </footer>
 </body>
 </html>
@@ -75,6 +78,7 @@ function renderHub(data){
 </div></section>
 <section class="ma-section" aria-labelledby="catalogue-title"><div class="ma-container">
   <div class="ma-section-intro"><p class="ma-eyebrow">Service catalogue</p><h2 id="catalogue-title">Find your starting point.</h2><p>Available to scope means we can discuss a defined project; exploratory services require a pilot or feasibility check. Neither status guarantees an outcome.</p></div>
+  <div class="op-handover"><div><h2>Rather hand it all over?</h2><p>We can run your whole online presence: website, Google Search, Google Maps, business email and a monthly report.</p></div><a class="ma-button" href="online-presence.html">See what we handle</a></div>
   <div class="ma-card-grid">${cards}</div>
 </div></section>
 <section class="ma-section ma-section--soft"><div class="ma-container ma-split">
@@ -125,7 +129,7 @@ function renderService(s,data){
 
 function renderSitemap(data){
  const base="https://ayoleyi-dev.github.io/Marvelous-Ascent/";
- const pages=["","services.html","work.html","work/getstudytools.html","work/suprema.html","work/sonofiam.html","work/diams.html","project-brief.html","automated-lead-gen.html","custom-bi-dashboards.html","web-social-automation.html","automated-document-processing.html",...data.map(s=>"services/"+s.slug+".html")];
+ const pages=["","online-presence.html","services.html","work.html","work/getstudytools.html","work/suprema.html","work/sonofiam.html","work/diams.html","project-brief.html","privacy.html","automated-lead-gen.html","custom-bi-dashboards.html","web-social-automation.html","automated-document-processing.html",...data.map(s=>"services/"+s.slug+".html")];
  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(x=>`  <url><loc>${base+x}</loc></url>`).join("\n")}\n</urlset>\n`;
 }
 const output = {'services.html':renderHub(data),'sitemap.xml':renderSitemap(data)};

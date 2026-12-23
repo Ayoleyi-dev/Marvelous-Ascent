@@ -60,7 +60,7 @@ try {
    await page.close();
  }
  // Cross-page brand check at mobile width.
- for(const filename of ['services.html','work.html','work/getstudytools.html','work/suprema.html','project-brief.html','services/data-analytics.html']){
+ for(const filename of ['online-presence.html','privacy.html','services.html','work.html','work/getstudytools.html','work/suprema.html','project-brief.html','services/data-analytics.html']){
    const page=await browser.newPage({viewport:{width:390,height:844}});
    await page.goto(pathToFileURL(path.join(root,filename)).href,{waitUntil:'domcontentloaded'});
    const status=await page.evaluate(()=>{
