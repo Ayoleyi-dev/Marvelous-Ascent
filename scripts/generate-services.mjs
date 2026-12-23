@@ -19,6 +19,9 @@ function siteShell({title,description,canonical,depth,body,active}){
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${esc(description)}">
   <title>${esc(title)} | Marvelous Ascent</title>
+  <link rel="icon" href="${p}favicon.ico" sizes="48x48">
+  <link rel="icon" href="${p}favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="${p}apple-touch-icon.png">
   <link rel="canonical" href="${canonical}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${esc(title)} | Marvelous Ascent">

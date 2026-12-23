@@ -25,6 +25,7 @@ We help teams make sense of scattered information, reduce repetitive work and bu
 | `index.html` | Public homepage and contact |
 | `style.css` | Original component/layout styles |
 | `brand.css` | Current color, accessibility and theme overrides |
+| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | The [MA] icon in browser tabs and on phone home screens |
 | `ui-scripts.js` | Homepage interactivity and forms |
 | `automated-lead-gen.html` | Lead pipeline demo/service page |
 | `custom-bi-dashboards.html` | Analytics service page |

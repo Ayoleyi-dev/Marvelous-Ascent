@@ -25,6 +25,7 @@ for (const page of pages) {
   assert.match(lower, /<h1\b/, 'Heading missing: '+page);
   assert.match(html,/<meta name="description"/, 'Description missing: '+page);
   assert.match(html, /href="(?:\.\.\/)?brand\.css"/, 'Brand stylesheet missing: '+page);
+  assert.match(html, /<link rel="icon" href="(?:\.\.\/)?favicon\.svg"/, 'Tab icon missing: '+page);
   const title = html.match(/<title>([^<]+)<\/title>/i);
   assert.ok(title && title[1].trim(), 'Title missing: '+page);
   assert.ok(!seen.has(title[1]), 'Duplicate title: '+title[1]);
