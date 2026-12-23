@@ -76,7 +76,7 @@
 .warm-figure img{width:100%;height:auto;border-radius:16px;box-shadow:0 0 0 1px var(--border-dim),0 24px 60px rgba(0,0,0,.24)}
 .warm-figure figcaption{margin-top:14px;font-size:13px;line-height:1.6;color:var(--text-muted)}
 .warm-figure--wide{grid-column:span 9}
-.warm-figure--phone{grid-column:span 3}
+.warm-figure--phone,.warm-figure--small{grid-column:span 3}
 .warm-demo-note{max-width:790px;margin-top:22px;padding:14px 18px;border:1px solid var(--border);border-radius:12px;background:var(--green-10);font-size:15px;color:var(--text-dim)}
 .warm-demo-note strong{color:var(--text)}
 .warm-credits{padding-block:26px 34px}
@@ -160,7 +160,7 @@
 .warm-form-error{color:#FF9999;font-size:13px;min-height:20px}
 [data-theme="light"] .warm-form-error{color:#9B1C1C}
 @media(max-width:850px){.warm-hero-grid,.warm-section-lead,.warm-process-layout{grid-template-columns:1fr}.warm-welcome-card{max-width:610px}.warm-section-lead{gap:12px}}
-@media(max-width:650px){.warm-problem-grid,.warm-proof-grid,.warm-story-grid,.warm-story-cases,.warm-form-grid{grid-template-columns:1fr}.warm-promise-items{flex-direction:column;gap:6px}.warm-story-wide{grid-column:auto}.warm-hero-actions .btn{width:100%;justify-content:center}.warm-proof-art{min-height:190px}.warm-proof-art--shot{height:250px;padding:56px 18px 0}.warm-shot-phone{width:88px;top:96px;right:16px}.warm-figure--wide,.warm-figure--phone{grid-column:1/-1}.warm-figure--phone img{max-width:270px;margin-inline:auto}.warm-figure--phone figcaption{text-align:center}}
+@media(max-width:650px){.warm-problem-grid,.warm-proof-grid,.warm-story-grid,.warm-story-cases,.warm-form-grid{grid-template-columns:1fr}.warm-promise-items{flex-direction:column;gap:6px}.warm-story-wide{grid-column:auto}.warm-hero-actions .btn{width:100%;justify-content:center}.warm-proof-art{min-height:190px}.warm-proof-art--shot{height:250px;padding:56px 18px 0}.warm-shot-phone{width:88px;top:96px;right:16px}.warm-figure--wide,.warm-figure--phone{grid-column:1/-1}.warm-figure--small{grid-column:span 6}.warm-figure--phone img{max-width:270px;margin-inline:auto}.warm-figure--phone figcaption{text-align:center}}
 @media(prefers-reduced-motion:reduce){.warm-problem-card{transition:none}}
 
 /* Hero fit: control line length and visual rhythm before raising type scale.

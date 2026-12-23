@@ -92,7 +92,7 @@ Current route flow: `index.html` → `services.html` → `services/<slug>.html` 
 The homepage now begins with what visitors need to accomplish, rather than unverified ROI figures or technical performance claims. It includes four problem-first paths, a real-work preview, transparent delivery steps and a guided project brief. The layout uses `welcome.css` over the existing brand tokens and keeps both colour themes.
 
 - `work.html` — entry point to selected proof-first case studies.
-- `work/getstudytools.html` — our own live product at https://getstudytools.com. No traffic, ranking or income figures are claimed.
+- `work/getstudytools.html` — our own live product at https://getstudytools.com. No traffic, ranking or income figures are claimed. The number of tools is also on `index.html` and `work.html`, so change all three when tools are added.
 - `work/suprema.html` — a working demo built for Suprema Livestock & Genetics. Always say it is a demo: sample data, simulated payments, no real money. The page credits the animal photos, so keep that line while the screenshots stay.
 - `work/img/` — real screenshots of both, as WebP, plus JPEG link previews. Leave out names of people when retaking them.
 - `work/sonofiam.html` — delivered website and commerce foundation; public website is the evidence, while outcomes such as conversion or SEO changes remain unmeasured.
