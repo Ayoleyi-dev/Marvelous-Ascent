@@ -8,6 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(fs.readFileSync(path.join(root,'data/services.json'),'utf8'));
 const pages = [
   'index.html', 'services.html', 'work.html', 'work/sonofiam.html',
+  'work/getstudytools.html', 'work/suprema.html',
   'work/diams.html', 'project-brief.html',
   'automated-lead-gen.html', 'custom-bi-dashboards.html',
   'web-social-automation.html', 'automated-document-processing.html',
@@ -72,6 +73,12 @@ assert.match(home, /href="work\/sonofiam\.html"/, 'SonofIAM case study missing')
 assert.match(home, /href="project-brief\.html"/, 'Project intake link missing');
 assert.match(home, /SAMPLE DATA/, 'Demo must be labelled sample data');
 assert.doesNotMatch(home, /Metro Health Clinic|Nordic Retail Co\.|Premier Properties/, 'Fictional testimonials must not appear');
+assert.match(home, /href="work\/getstudytools\.html"/, 'GetStudyTools case study missing');
+assert.match(home, /href="work\/suprema\.html"/, 'Suprema case study missing');
+for (const page of ['index.html', 'work.html', 'work/suprema.html']) {
+  assert.match(read(page), /no real money moves/, 'Suprema must be described as a demo on '+page);
+}
+assert.match(read('work/suprema.html'), /creativecommons\.org\/licenses\/by-sa\/4\.0/, 'Photo credits required for the Suprema screenshots');
 const diams = read('work/diams.html');
 assert.match(diams, /12 linked functional workbook sheets/, 'DIAMS scope must be described');
 assert.match(diams, /not as a separately contracted/, 'DIAMS role boundary required');
@@ -88,7 +95,7 @@ const briefJs = read('project-brief.js');
 assert.match(briefJs, /encodeURIComponent\(body\)/, 'Email draft encoding missing');
 assert.doesNotMatch(briefJs, /fetch\(|XMLHttpRequest/, 'Project brief must not claim persistence');
 const sitemap = read('sitemap.xml');
-for (const required of ['work.html','work/sonofiam.html','work/diams.html','project-brief.html']) {
+for (const required of ['work.html','work/getstudytools.html','work/suprema.html','work/sonofiam.html','work/diams.html','project-brief.html']) {
   assert.ok(sitemap.includes('/'+required+'</loc>'),'Sitemap missing '+required);
 }
 console.log('PASS: '+pages.length+' pages, links, anchors, honest proof and safe project brief');

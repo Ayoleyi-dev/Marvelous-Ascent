@@ -12,7 +12,7 @@ We help teams make sense of scattered information, reduce repetitive work and bu
 - Four detailed service/demo pages: lead generation, BI dashboards, web/social automation and document processing.
 - Illustrative ROI scenarios, explicitly labelled as examples rather than measured customer outcomes.
 - Sample analytics visualisation, **not** a live data feed.
-- A delivered-work spotlight for SonofIAM, with other examples clearly marked fictional.
+- Case studies for GetStudyTools, the Suprema platform demo, SonofIAM and DIAMS, with other examples clearly marked fictional.
 - Dark and light brand themes. The dark palette uses violet/lavender; the light palette uses teal/indigo accents.
 - Project enquiry uses your email application to prepare a message; the visitor must press **Send** in that application.
 - Newsletter form uses an existing external Make webhook; delivery, consent records, list storage and unsubscribing require separate end-to-end verification.
@@ -92,6 +92,9 @@ Current route flow: `index.html` → `services.html` → `services/<slug>.html` 
 The homepage now begins with what visitors need to accomplish, rather than unverified ROI figures or technical performance claims. It includes four problem-first paths, a real-work preview, transparent delivery steps and a guided project brief. The layout uses `welcome.css` over the existing brand tokens and keeps both colour themes.
 
 - `work.html` — entry point to selected proof-first case studies.
+- `work/getstudytools.html` — our own live product at https://getstudytools.com. No traffic, ranking or income figures are claimed.
+- `work/suprema.html` — a working demo built for Suprema Livestock & Genetics. Always say it is a demo: sample data, simulated payments, no real money. The page credits the animal photos, so keep that line while the screenshots stay.
+- `work/img/` — real screenshots of both, as WebP, plus JPEG link previews. Leave out names of people when retaking them.
 - `work/sonofiam.html` — delivered website and commerce foundation; public website is the evidence, while outcomes such as conversion or SEO changes remain unmeasured.
 - `work/diams.html` — operational master tracker designed while working as a Data & Analytics Officer. This is founding professional experience, **not** an independently contracted agency case study. No internal contact records or sensitive workbook screenshots are published.
 - `project-brief.html` and `project-brief.js` — three-step intake, browser-side validation, safe text rendering and review. Submission **opens the visitor's own email app** and requires them to press Send. There is no backend, automatic lead record or response-time guarantee.
