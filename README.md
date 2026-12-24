@@ -136,7 +136,7 @@ The new pages are included in the generated sitemap. Do not merge the developmen
 
 1. Add the domain in Cloudflare Web Analytics, and change `HOST` in `analytics.js` (and `TOKEN`, if Cloudflare gives a new one).
 2. Replace `https://ayoleyi-dev.github.io/Marvelous-Ascent/` in every page, `robots.txt`, `scripts/generate-services.mjs` and `scripts/check-site.mjs`, then run the generator.
-3. Add the site to Google Search Console and send it `sitemap.xml`. `robots.txt` only starts to work then: search engines read it at the top of a domain, not inside a folder.
+3. Add the new address to Google Search Console and send it `sitemap.xml`. `robots.txt` only starts to work then: search engines read it at the top of a domain, not inside a folder. The `google-site-verification` line in `index.html` proves the site is ours, so keep it.
 
 ## Interactive workflow showcase
 
