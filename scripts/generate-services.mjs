@@ -88,6 +88,9 @@ function renderHub(data){
 <section class="ma-cta"><div class="ma-container"><h2>Not sure which service you need?</h2><p>Describe the bottleneck. We'll help identify a manageable next step.</p><a class="ma-button" href="project-brief.html">Start with the problem →</a></div></section>`});
 }
 
+// A picture of the example, for services that have one. It opens full size, because its text is small on a phone.
+const picture=i=>i?`<figure><a href="${esc(i.src)}" target="_blank" rel="noopener noreferrer"><img src="${esc(i.src)}" width="${i.width}" height="${i.height}" loading="lazy" decoding="async" alt="${esc(i.alt)}"></a><figcaption>${esc(i.caption)}</figcaption></figure>`:"";
+
 function renderService(s,data){
  const bullets=(items)=>items.map(x=>`<li>${esc(x)}</li>`).join("");
  const steps=s.steps.map(([name,description],i)=>`<li><span class="ma-step-index">${String(i+1).padStart(2,"0")}</span><div><strong>${esc(name)}</strong><p>${esc(description)}</p></div></li>`).join("");
@@ -117,7 +120,7 @@ function renderService(s,data){
 </div></section>
 <section class="ma-section ma-section--soft"><div class="ma-container">
  <p class="ma-eyebrow">Evidence and honesty</p><h2>Here is what we can point to.</h2>
- <div class="ma-evidence"><span class="ma-status">${esc(s.evidence.type)}</span><h3>${esc(s.evidence.title)}</h3><p>${esc(s.evidence.description)}</p><a class="ma-inline-link" href="${esc(s.evidence.href)}"${typeLink}>${esc(s.evidence.action||"Explore this reference →")}</a></div>
+ <div class="ma-evidence"><span class="ma-status">${esc(s.evidence.type)}</span><h3>${esc(s.evidence.title)}</h3><p>${esc(s.evidence.description)}</p>${picture(s.evidence.image)}<a class="ma-inline-link" href="${esc(s.evidence.href)}"${typeLink}>${esc(s.evidence.action||"Explore this reference →")}</a></div>
 </div></section>
 <section class="ma-section"><div class="ma-container ma-split">
  <div><p class="ma-eyebrow">Practical questions</p><h2>Before we begin.</h2></div>

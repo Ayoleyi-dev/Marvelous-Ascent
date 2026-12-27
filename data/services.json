@@ -35,10 +35,18 @@
     ],
     "tools": "Excel, Google Sheets, SQL, Python and Power BI, selected to fit the scope",
     "evidence": {
-      "type": "Synthetic demo",
-      "title": "Analytics demonstration",
-      "description": "Our homepage includes a labelled illustrative dashboard. Figures are synthetic rather than client performance results.",
-      "href": "../index.html#work"
+      "type": "Sample",
+      "title": "One week at a made-up bakery",
+      "action": "Ask to see it on WhatsApp",
+      "description": "The bakery took ₦685,800 and spent ₦421,500. The sample also finds ₦78,800 to follow up: two customers who haven’t paid in full, and 14 meat pies missing from the stock count. The bakery and its figures are made up.",
+      "image": {
+        "src": "../work/img/money-sample.webp",
+        "width": 1280,
+        "height": 1100,
+        "alt": "A one-page summary with money in, money out and what’s left, then a list of who hasn’t paid, the stock that’s missing, and where the money went.",
+        "caption": "Tap the picture to see it full size."
+      },
+      "href": "https://wa.me/2349061367007?text=Hello%2C%20please%20show%20me%20the%20money%20tracking%20sample."
     },
     "faqs": [
       [
