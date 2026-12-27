@@ -42,8 +42,8 @@
       "image": {
         "src": "../work/img/money-sample.webp",
         "width": 1280,
-        "height": 1100,
-        "alt": "A one-page summary with money in, money out and what’s left, then a list of who hasn’t paid, the stock that’s missing, and where the money went.",
+        "height": 1737,
+        "alt": "A one-page summary with money in, money out and what’s left, then who hasn’t paid and what stock is missing, a pie chart of where the money went, a bar chart of money in for each day, and a list of costs.",
         "caption": "Tap the picture to see it full size."
       },
       "href": "../money-tracker.html"
