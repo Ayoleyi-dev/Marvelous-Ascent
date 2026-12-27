@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(fs.readFileSync(path.join(root,'data/services.json'),'utf8'));
 const pages = [
-  'index.html', 'online-presence.html', 'ayoleyi.html', 'privacy.html', 'services.html', 'work.html', 'work/sonofiam.html',
+  'index.html', 'online-presence.html', 'ayoleyi.html', 'money-tracker.html', 'privacy.html', 'services.html', 'work.html', 'work/sonofiam.html',
   'work/getstudytools.html', 'work/suprema.html',
   'work/diams.html', 'project-brief.html',
   'automated-lead-gen.html', 'custom-bi-dashboards.html',
@@ -104,6 +104,15 @@ for (const page of pages.filter(p => p !== 'ayoleyi.html' && read(p).includes('c
 }
 const bots = read('services/chat-bots.html');
 assert.match(bots, /The bakery isn’t real, and no real money moves/, 'The bot must be described as a demo');
+/* The money tracker demo: labelled as made up, and nothing typed into it may be sent or kept. */
+const tracker = read('money-tracker.html');
+const trackerJs = read('money-tracker.js');
+assert.match(tracker, /<span class="mt-sample">Sample<\/span>/, 'The money tracker must be labelled as a sample');
+assert.match(tracker, /The bakery, its customers and its figures are made up/, 'The money tracker must say its figures are made up');
+assert.match(tracker, /It isn’t sent or saved/, 'The money tracker must say what happens to what people type');
+assert.doesNotMatch(trackerJs, /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorage|indexedDB|document\.cookie/, 'The money tracker must not send or save what people type');
+assert.doesNotMatch(trackerJs, /innerHTML|outerHTML|insertAdjacentHTML|document\.write/, 'The money tracker must add typed words as text, not HTML');
+assert.match(read('services/data-analytics.html'), /href="\.\.\/money-tracker\.html"/, 'The money tracking page must link to the demo');
 const counter = read('analytics.js');
 assert.match(counter, /location\.hostname !== HOST \|\| navigator\.webdriver/, 'Only real visits to the live site may be counted');
 assert.match(read('privacy.html'), /Cloudflare Web Analytics/, 'The privacy page must describe visit counting');
@@ -123,7 +132,7 @@ const briefJs = read('project-brief.js');
 assert.match(briefJs, /encodeURIComponent\(body\)/, 'Email draft encoding missing');
 assert.doesNotMatch(briefJs, /fetch\(|XMLHttpRequest/, 'Project brief must not claim persistence');
 const sitemap = read('sitemap.xml');
-for (const required of ['online-presence.html','ayoleyi.html','privacy.html','work.html','work/getstudytools.html','work/suprema.html','work/sonofiam.html','work/diams.html','project-brief.html']) {
+for (const required of ['online-presence.html','ayoleyi.html','money-tracker.html','privacy.html','work.html','work/getstudytools.html','work/suprema.html','work/sonofiam.html','work/diams.html','project-brief.html']) {
   assert.ok(sitemap.includes('/'+required+'</loc>'),'Sitemap missing '+required);
 }
 console.log('PASS: '+pages.length+' pages, links, anchors, honest proof and safe project brief');

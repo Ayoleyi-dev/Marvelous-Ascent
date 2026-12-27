@@ -31,9 +31,10 @@ We help teams make sense of scattered information, reduce repetitive work and bu
 | `ui-scripts.js` | Homepage interactivity and forms |
 | `online-presence.html`, `online-presence.css` | The online presence offer, with its sample monthly report. The CSS also styles its section on the homepage and services page |
 | `ayoleyi.html`, `ayoleyi.css`, `ayoleyi.js` | "Hello, I’m Ayoleyi": the page to send when someone is referred, with a message to forward. Change the message in both `#message` and the `#forward` link; `check-site.mjs` compares them |
+| `money-tracker.html`, `money-tracker.css`, `money-tracker.js` | The money tracker demo: one made-up week at a bakery that visitors can add to. Nothing typed is sent or saved, and `check-site.mjs` checks for that. The week matches `work/img/money-sample.webp` |
 | `analytics.js` | Counts visits on every page. Holds the Cloudflare token and the live address |
 | `privacy.html` | What the site counts and what happens to what people type |
-| `img/share.jpg`, `img/share-online-presence.jpg`, `img/share-ayoleyi.jpg` | The pictures shown when a page is shared, for example on WhatsApp |
+| `img/share.jpg`, `img/share-online-presence.jpg`, `img/share-ayoleyi.jpg`, `img/share-money.jpg` | The pictures shown when a page is shared, for example on WhatsApp |
 | `automated-lead-gen.html` | Lead pipeline demo/service page |
 | `custom-bi-dashboards.html` | Analytics service page |
 | `web-social-automation.html` | Web/social service page |
