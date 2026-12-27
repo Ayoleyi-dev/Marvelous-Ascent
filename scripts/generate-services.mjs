@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'data/services.json'), 'utf8'));
-assert.ok(Array.isArray(data) && data.length === 7, 'Expected seven curated service families');
+assert.ok(Array.isArray(data) && data.length === 8, 'Expected eight curated service families');
 assert.equal(new Set(data.map(x => x.slug)).size, data.length, 'Slugs must be unique');
 function esc(v){return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
 
@@ -52,7 +52,7 @@ function siteShell({title,description,canonical,depth,body,active}){
   <footer class="ma-footer">
     <div class="ma-container ma-footer-content">
       <div><a class="ma-logo brand-lockup" href="${p}index.html"><span class="brand-lockup__mark" aria-hidden="true">[MA]</span><span class="brand-lockup__name">Marvelous Ascent</span></a><p>Data, automation and digital infrastructure built around real business needs.</p></div>
-      <div class="ma-footer-links"><a href="${p}services.html">Explore services</a><a href="${p}work.html">View our work</a><a href="${p}project-brief.html">Get in touch</a><a href="${p}privacy.html">Privacy</a></div>
+      <div class="ma-footer-links"><a href="${p}services.html">Explore services</a><a href="${p}work.html">View our work</a><a href="${p}ayoleyi.html">Meet our CEO</a><a href="${p}project-brief.html">Get in touch</a><a href="${p}privacy.html">Privacy</a></div>
     </div><div class="ma-container ma-copyright">© 2026 Marvelous Ascent</div>
   </footer>
 </body>
@@ -98,7 +98,7 @@ function renderService(s,data){
 <section class="ma-hero"><div class="ma-container">
   <nav aria-label="Breadcrumb" class="ma-breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="../services.html">Services</a><span>/</span><span aria-current="page">${esc(s.title)}</span></nav>
   <div class="ma-eyebrow">${esc(s.label)} <span class="ma-bullet" aria-hidden="true">•</span> <span class="ma-status">${esc(s.status)}</span></div>
-  <h1>${esc(s.title)}<span class="ma-accent">, built for practical decisions.</span></h1>
+  <h1>${esc(s.title)}<span class="ma-accent">${esc(s.tagline||", built for practical decisions.")}</span></h1>
   <p class="ma-lead">${esc(s.summary)}</p><p class="ma-for"><strong>Best fit:</strong> ${esc(s.audience)}</p>
   <div class="ma-actions"><a class="ma-button" href="../project-brief.html">Discuss this service →</a><a class="ma-button ma-button--outline" href="../services.html">All services</a></div>
 </div></section>
@@ -117,7 +117,7 @@ function renderService(s,data){
 </div></section>
 <section class="ma-section ma-section--soft"><div class="ma-container">
  <p class="ma-eyebrow">Evidence and honesty</p><h2>Here is what we can point to.</h2>
- <div class="ma-evidence"><span class="ma-status">${esc(s.evidence.type)}</span><h3>${esc(s.evidence.title)}</h3><p>${esc(s.evidence.description)}</p><a class="ma-inline-link" href="${esc(s.evidence.href)}"${typeLink}>Explore this reference →</a></div>
+ <div class="ma-evidence"><span class="ma-status">${esc(s.evidence.type)}</span><h3>${esc(s.evidence.title)}</h3><p>${esc(s.evidence.description)}</p><a class="ma-inline-link" href="${esc(s.evidence.href)}"${typeLink}>${esc(s.evidence.action||"Explore this reference →")}</a></div>
 </div></section>
 <section class="ma-section"><div class="ma-container ma-split">
  <div><p class="ma-eyebrow">Practical questions</p><h2>Before we begin.</h2></div>
@@ -129,7 +129,7 @@ function renderService(s,data){
 
 function renderSitemap(data){
  const base="https://ayoleyi-dev.github.io/Marvelous-Ascent/";
- const pages=["","online-presence.html","services.html","work.html","work/getstudytools.html","work/suprema.html","work/sonofiam.html","work/diams.html","project-brief.html","privacy.html","automated-lead-gen.html","custom-bi-dashboards.html","web-social-automation.html","automated-document-processing.html",...data.map(s=>"services/"+s.slug+".html")];
+ const pages=["","online-presence.html","ayoleyi.html","services.html","work.html","work/getstudytools.html","work/suprema.html","work/sonofiam.html","work/diams.html","project-brief.html","privacy.html","automated-lead-gen.html","custom-bi-dashboards.html","web-social-automation.html","automated-document-processing.html",...data.map(s=>"services/"+s.slug+".html")];
  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(x=>`  <url><loc>${base+x}</loc></url>`).join("\n")}\n</urlset>\n`;
 }
 const output = {'services.html':renderHub(data),'sitemap.xml':renderSitemap(data)};

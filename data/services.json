@@ -9,12 +9,14 @@
     "symptoms": [
       "Monthly reports take too long to prepare",
       "Different teams use conflicting versions of the same metric",
-      "Decisions depend on manually combining spreadsheets"
+      "Decisions depend on manually combining spreadsheets",
+      "Money comes in and goes out, but you can’t say where it went"
     ],
     "includes": [
       "Data-source review and KPI definition",
       "Cleaning and validation rules for spreadsheets or SQL data",
       "Management reporting dashboards and control workbooks",
+      "Records of money coming in and going out that show where it’s leaking",
       "Documentation and handover for ongoing reporting"
     ],
     "steps": [
@@ -39,6 +41,10 @@
       "href": "../index.html#work"
     },
     "faqs": [
+      [
+        "How can I see where my money is leaking?",
+        "We record every sale, payment and expense in one place, then compare what should be there with what is. The gaps show you where to look: unpaid orders, missing stock, costs that keep growing. It isn’t an audit or tax advice."
+      ],
       [
         "Can you work with my existing spreadsheets?",
         "Yes. We start by assessing your current files and agreeing which fields and metrics need to be trustworthy."
@@ -104,6 +110,67 @@
       [
         "Will you automate sensitive decisions?",
         "High-impact workflows need explicit approvals, access controls and human review before deployment."
+      ]
+    ]
+  },
+  {
+    "slug": "chat-bots",
+    "title": "Chat Bots & Automatic Messages",
+    "tagline": ", with a person one tap away.",
+    "label": "Customer Messaging",
+    "status": "Available to scope",
+    "audience": "Shops and service businesses that answer customers on their phones all day",
+    "summary": "A bot that replies to your customers, takes orders and sends texts, photos and videos on Telegram, WhatsApp, Instagram or Messenger.",
+    "symptoms": [
+      "The same questions come in all day: price, location, opening hours",
+      "Customers who message at night wait until morning",
+      "Telling customers about a new product means messaging them one at a time"
+    ],
+    "includes": [
+      "Automatic answers about prices, opening hours, location, delivery and payment",
+      "Orders taken in the chat and sent to you as they come in",
+      "Texts, photos and videos to customers who asked to get your offers",
+      "Replies written by AI from your own information, if simple answers aren’t enough",
+      "Questions the bot can’t answer sent to you, with your reply passed back"
+    ],
+    "steps": [
+      [
+        "List",
+        "Collect the questions your customers really ask, and your answers."
+      ],
+      [
+        "Build and test",
+        "Set up the bot on one app and try it with real questions before customers see it."
+      ],
+      [
+        "Run",
+        "Go live, read what it couldn’t answer and improve it."
+      ]
+    ],
+    "tools": "Telegram Bot API, WhatsApp Business Platform, Instagram and Messenger messaging, Python",
+    "evidence": {
+      "type": "Working demo",
+      "title": "A bot for a made-up bakery",
+      "action": "Ask to see it on WhatsApp",
+      "description": "Our Telegram demo answers questions, takes orders, sends photos and videos, and passes anything else to the owner. The bakery isn’t real, and no real money moves. Message us and we’ll show you.",
+      "href": "https://wa.me/2349061367007?text=Hello%2C%20please%20show%20me%20the%20chat%20bot%20demo."
+    },
+    "faqs": [
+      [
+        "Which apps can it work on?",
+        "Telegram, WhatsApp, Instagram and Messenger. Telegram is the quickest to start. The other three belong to Meta, so you need a Meta business account and Meta’s approval for parts of the setup."
+      ],
+      [
+        "What does it cost to run?",
+        "Telegram doesn’t charge for a bot like this. WhatsApp gives each business number 1,000 free replies a month, then charges for each message. Offers sent to customers are charged from the first one. Those were Meta’s rules in December 2026, and we check them again before we quote."
+      ],
+      [
+        "Can it message anyone I like?",
+        "No. It only messages people who wrote to you first or agreed to hear from you, and they can stop at any time. Buying a list of numbers and messaging them can get your account blocked."
+      ],
+      [
+        "Will customers know it’s a bot?",
+        "Yes. It says so, and they can ask for a person at any time."
       ]
     ]
   },

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(fs.readFileSync(path.join(root,'data/services.json'),'utf8'));
 const pages = [
-  'index.html', 'online-presence.html', 'privacy.html', 'services.html', 'work.html', 'work/sonofiam.html',
+  'index.html', 'online-presence.html', 'ayoleyi.html', 'privacy.html', 'services.html', 'work.html', 'work/sonofiam.html',
   'work/getstudytools.html', 'work/suprema.html',
   'work/diams.html', 'project-brief.html',
   'automated-lead-gen.html', 'custom-bi-dashboards.html',
@@ -91,6 +91,19 @@ assert.match(presence, /Nobody can promise that/, 'Google ranking promise must s
 assert.match(presence, /What this doesn’t include/, 'Limits of the offer missing');
 assert.match(showcaseJs, /The bakery and its numbers are made up/, 'Homepage report example must say it is made up');
 assert.match(home, /href="online-presence\.html"/, 'Homepage must link to the online presence page');
+/* The page to forward: both buttons must send the same words, and the demo must be called a demo. */
+const meet = read('ayoleyi.html');
+const forwarded = meet.match(/id="message">([\s\S]+?)<\/p>/)[1].replace(/<[^>]+>/g,'').replace(/\r\n/g,'\n');
+const forwardLink = meet.match(/id="forward" href="https:\/\/wa\.me\/\?text=([^"]+)"/)[1];
+assert.equal(decodeURIComponent(forwardLink), forwarded, 'The Forward button must send the message shown on ayoleyi.html');
+assert.match(meet, /no real money moves/, 'Suprema must be described as a demo on ayoleyi.html');
+assert.match(meet, /These are examples, not real chats/, 'The example chat must be labelled');
+assert.match(home, /id="ceo-title">Meet our CEO/, 'The homepage must introduce the CEO');
+for (const page of pages.filter(p => p !== 'ayoleyi.html' && read(p).includes('class="ma-footer-links"'))) {
+  assert.match(read(page), /href="(?:\.\.\/)?ayoleyi\.html">Meet our CEO</, 'Footer link to the CEO page missing: '+page);
+}
+const bots = read('services/chat-bots.html');
+assert.match(bots, /The bakery isn’t real, and no real money moves/, 'The bot must be described as a demo');
 const counter = read('analytics.js');
 assert.match(counter, /location\.hostname !== HOST \|\| navigator\.webdriver/, 'Only real visits to the live site may be counted');
 assert.match(read('privacy.html'), /Cloudflare Web Analytics/, 'The privacy page must describe visit counting');
@@ -110,7 +123,7 @@ const briefJs = read('project-brief.js');
 assert.match(briefJs, /encodeURIComponent\(body\)/, 'Email draft encoding missing');
 assert.doesNotMatch(briefJs, /fetch\(|XMLHttpRequest/, 'Project brief must not claim persistence');
 const sitemap = read('sitemap.xml');
-for (const required of ['online-presence.html','privacy.html','work.html','work/getstudytools.html','work/suprema.html','work/sonofiam.html','work/diams.html','project-brief.html']) {
+for (const required of ['online-presence.html','ayoleyi.html','privacy.html','work.html','work/getstudytools.html','work/suprema.html','work/sonofiam.html','work/diams.html','project-brief.html']) {
   assert.ok(sitemap.includes('/'+required+'</loc>'),'Sitemap missing '+required);
 }
 console.log('PASS: '+pages.length+' pages, links, anchors, honest proof and safe project brief');

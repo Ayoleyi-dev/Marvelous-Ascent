@@ -1,0 +1,65 @@
+/* The "Hello, I'm Ayoleyi" page: made to be opened from a forwarded WhatsApp message, so phones come first. */
+.ay-page h1,.ay-page h2{text-wrap:balance}
+.ay-page p{text-wrap:pretty}
+.ay-page [hidden]{display:none!important}
+.ay-page button.ma-button{font:inherit;font-weight:700;cursor:pointer}
+.ay-section{padding:clamp(56px,7vw,96px) 0}
+.ay-section--soft{background:var(--bg-card-alt);border-block:1px solid var(--border-dim)}
+.ma-services .ay-section h2{font-size:clamp(1.7rem,3vw,2.45rem);margin:0 0 14px}
+.ay-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Who this is. On a phone the photo sits beside the name, so the WhatsApp button shows without scrolling. */
+.ay-hero{padding:clamp(28px,6vw,80px) 0 clamp(48px,7vw,88px);background:radial-gradient(ellipse at 88% 30%,var(--green-10),transparent 58%)}
+.ay-hero-grid{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-areas:"photo name" "text text";gap:22px 18px;align-items:center}
+.ay-photo{grid-area:photo;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 0;border-radius:12px}
+.ma-services .ay-hero h1{grid-area:name;margin:0;font-size:clamp(1.9rem,8.4vw,2.5rem);line-height:1.08}
+.ay-hero-text{grid-area:text}
+.ma-services .ay-lead{font-size:clamp(18px,1.75vw,21px);line-height:1.55;color:var(--text);max-width:34em}
+.ay-hero-text p+p{margin-top:12px}
+.ay-hero .ma-inline-link{font-size:inherit;text-decoration:underline}
+.ay-hero .ma-actions{margin-top:24px}
+
+/* What people say, and what I do about it */
+.ay-ask{display:grid;gap:28px clamp(32px,6vw,88px)}
+.ay-chat{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ay-chat li{max-width:min(88%,460px);padding:12px 16px;border-radius:16px;font-size:16px;line-height:1.5}
+.ay-them{justify-self:start;background:var(--bg-card);border:1px solid var(--border-dim);border-bottom-left-radius:4px!important;color:var(--text)}
+.ay-me{justify-self:end;background:var(--orange);color:#fff;border-bottom-right-radius:4px!important}
+.ay-me+.ay-them{margin-top:16px}
+.ay-ask figcaption,.ay-credit{margin-top:16px;font-size:13px;color:var(--text-muted)}
+.ay-ask figure{margin:0}
+
+/* Work */
+.ay-work{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:36px}
+.ay-work img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:0 0;border-radius:10px;box-shadow:0 0 0 1px var(--border-dim)}
+.ma-services .ay-work h3{font-size:1.25rem;margin:18px 0 6px}
+.ma-services .ay-work .ay-credit{margin-top:6px}
+.ay-work a{display:inline-block;margin-top:10px;padding:4px 0;color:var(--green);font-weight:700;text-decoration:underline}
+
+/* About, and what happens after you message */
+.ay-two{display:grid;gap:44px clamp(32px,6vw,88px)}
+.ay-two p+p{margin-top:12px}
+.ay-two p a{color:var(--green);font-weight:700;text-decoration:underline}
+.ay-steps{list-style:none;counter-reset:step;margin:0;padding:0;display:grid;gap:16px}
+.ay-steps li{counter-increment:step;display:grid;grid-template-columns:28px 1fr;gap:10px;color:var(--text-dim)}
+.ay-steps li::before{content:counter(step);font-weight:700;font-size:18px;line-height:1.45;color:var(--green)}
+
+/* Ways to reach me, and the message to forward */
+.ay-contact{list-style:none;margin:0;padding:0;border-top:1px solid var(--border-dim)}
+.ay-contact a{display:block;padding:15px 0;border-bottom:1px solid var(--border-dim)}
+.ay-contact strong{display:block;color:var(--green);font-size:17px;text-decoration:underline;text-underline-offset:4px}
+.ay-contact span{color:var(--text-dim);overflow-wrap:anywhere}
+.ay-message a{color:var(--green);text-decoration:underline}
+.ma-services .ay-message{margin:20px 0 0;padding:20px 22px;border-radius:16px 16px 4px 16px;background:var(--bg-card);border:1px solid var(--green);color:var(--text);font-size:16px;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+#pass-it-on .ma-actions{margin-top:16px}
+
+@media(max-width:480px){.ay-page .ma-actions .ma-button{width:100%}}
+@media(min-width:760px){
+ .ay-hero-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);grid-template-areas:"name photo" "text photo";grid-template-rows:1fr auto;gap:18px clamp(36px,7vw,96px)}
+ .ma-services .ay-hero h1{align-self:end;font-size:clamp(2.6rem,5vw,4.1rem)}
+ .ay-hero-text{align-self:start;padding-bottom:clamp(20px,5vw,64px)}
+ .ay-photo{border-radius:18px}
+ .ay-ask{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+ .ay-work{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4.5vw,52px) clamp(24px,4vw,48px)}
+ .ay-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

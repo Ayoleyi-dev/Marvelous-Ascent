@@ -189,3 +189,14 @@
  .warm-home .warm-welcome-card h2{font-size:1.45rem}
  .warm-home .warm-reassurance{font-size:11px}
 }
+
+/* Meet our CEO, on the homepage */
+.warm-ceo{padding:clamp(60px,7.5vw,100px) 0;border-top:1px solid var(--border-dim);background:var(--bg-card-alt)}
+.warm-ceo-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.warm-ceo-photo img{display:block;width:100%;height:auto;border-radius:18px}
+.warm-ceo h2{font-family:var(--f-display);font-size:clamp(2rem,3.4vw,3rem);line-height:1.15;letter-spacing:-.025em}
+.warm-ceo p{margin-top:14px;max-width:520px;font-size:16px;color:var(--text-dim)}
+.warm-ceo .warm-ceo-name{font-size:clamp(18px,2vw,22px);font-weight:700}
+.warm-ceo-name a{color:var(--green);text-decoration:underline;text-underline-offset:5px}
+.warm-ceo-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+@media(max-width:650px){.warm-ceo-grid{grid-template-columns:minmax(0,1fr)}.warm-ceo-photo{max-width:210px}.warm-ceo-actions .btn{width:100%;justify-content:center}}

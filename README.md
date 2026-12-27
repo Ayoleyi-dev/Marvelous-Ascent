@@ -30,9 +30,10 @@ We help teams make sense of scattered information, reduce repetitive work and bu
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | The [MA] icon in browser tabs and on phone home screens |
 | `ui-scripts.js` | Homepage interactivity and forms |
 | `online-presence.html`, `online-presence.css` | The online presence offer, with its sample monthly report. The CSS also styles its section on the homepage and services page |
+| `ayoleyi.html`, `ayoleyi.css`, `ayoleyi.js` | "Hello, I’m Ayoleyi": the page to send when someone is referred, with a message to forward. Change the message in both `#message` and the `#forward` link; `check-site.mjs` compares them |
 | `analytics.js` | Counts visits on every page. Holds the Cloudflare token and the live address |
 | `privacy.html` | What the site counts and what happens to what people type |
-| `img/share.jpg`, `img/share-online-presence.jpg` | The pictures shown when a page is shared, for example on WhatsApp |
+| `img/share.jpg`, `img/share-online-presence.jpg`, `img/share-ayoleyi.jpg` | The pictures shown when a page is shared, for example on WhatsApp |
 | `automated-lead-gen.html` | Lead pipeline demo/service page |
 | `custom-bi-dashboards.html` | Analytics service page |
 | `web-social-automation.html` | Web/social service page |
@@ -78,7 +79,7 @@ We build in small reviewable increments so the public site remains stable while 
 
 ## Phase 1 — Service catalogue and page architecture
 
-The canonical public catalogue is `services.html`, backed by structured copy in `data/services.json`. Seven static, indexable service detail pages are generated under `services/`.
+The canonical public catalogue is `services.html`, backed by structured copy in `data/services.json`. Eight static, indexable service detail pages are generated under `services/`.
 
 After changing service descriptions, status, FAQ, scope or evidence links, regenerate the HTML and sitemap:
 
