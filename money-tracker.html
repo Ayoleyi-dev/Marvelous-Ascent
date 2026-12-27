@@ -92,7 +92,20 @@
     </div>
    </div>
 
-   <h3>Where the money went</h3>
+   <div class="mt-charts">
+    <figure>
+     <h3 id="split-title"></h3>
+     <div class="mt-pie"><svg id="pie" viewBox="0 0 200 200" aria-hidden="true"></svg><ul id="split"></ul></div>
+     <p class="mt-note" id="split-note" hidden></p>
+    </figure>
+    <figure>
+     <h3 id="days-title"></h3>
+     <ul class="mt-days" id="days"></ul>
+     <p class="mt-note">Money in, counted on the day of the sale.</p>
+    </figure>
+   </div>
+
+   <h3>What it was spent on</h3>
    <ul class="mt-bars" id="types"></ul>
 
    <details><summary>Every sale <span id="sale-count"></span></summary><table><thead><tr><th scope="col">Day</th><th scope="col">Who and what</th><th scope="col">Total</th><th scope="col">Owes</th></tr></thead><tbody id="sales"></tbody></table></details>

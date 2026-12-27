@@ -15,6 +15,10 @@
   ];
   const [CHOC, VANILLA, VELVET, CUPCAKES, PIE, CHOPS] = ITEMS.keys();
   const TYPES = ['Ingredients', 'Staff', 'Fuel and gas', 'Packaging', 'Transport', 'Repairs', 'Data and airtime', 'Other'];
+  // The pie keeps these groups, and their colours, whatever people add.
+  const KEPT = 'What’s left', REST = 'Everything else';
+  const SPLIT = [KEPT, 'Ingredients', 'Fuel and gas', 'Staff', REST];
+  const DAYS = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
   const sale = (day, who, item, count, paid = count * ITEMS[item].price) => ({ day, who, item, count, paid });
   const cost = (day, what, type, amount) => ({ day, what, type, amount });
   const sample = () => ({
@@ -39,6 +43,7 @@
   const before = []; // earlier versions of the week, for Undo
 
   const naira = (n) => (n < 0 ? '-' : '') + '₦' + Math.abs(n).toLocaleString('en-GB');
+  const short = (n) => (n >= 999500 ? `₦${(n / 1e6).toFixed(1).replace('.0', '')}m` : n >= 1000 ? `₦${Math.round(n / 1000)}k` : naira(n));
   const add = (list, pick) => list.reduce((sum, one) => sum + pick(one), 0);
   const totalOf = (s) => s.count * ITEMS[s.item].price;
   const owes = (s) => totalOf(s) - s.paid;
@@ -73,12 +78,64 @@
     counting = requestAnimationFrame(step);
   };
 
+  const drawPie = (taken, spent) => {
+    const left = taken - spent, whole = Math.max(taken, spent);
+    const amounts = SPLIT.map((name) => (name === KEPT ? Math.max(0, left) : name === REST ? spent - spentOn('Ingredients') - spentOn('Fuel and gas') - spentOn('Staff') : spentOn(name)));
+    $('split-title').textContent = `Where the ${naira(whole)} went`;
+    $('split-note').hidden = left >= 0;
+    $('split-note').textContent = left < 0 ? `${naira(-left)} more went out than came in.` : '';
+    const svg = (tag, attributes, text = '') => {
+      const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+      node.textContent = text;
+      return node;
+    };
+    const at = (turn, radius) => [100 + radius * Math.sin(turn * 2 * Math.PI), 100 - radius * Math.cos(turn * 2 * Math.PI)].map((v) => v.toFixed(2)).join(' ');
+    let turn = 0;
+    const slices = [], labels = [], rows = [];
+    amounts.forEach((amount, n) => {
+      if (amount <= 0) return;
+      const share = amount / whole, percent = share < 0.01 ? 'under 1%' : Math.round(share * 100) + '%', middle = turn + share / 2;
+      slices.push(share > 0.9999 ? svg('circle', { cx: 100, cy: 100, r: 98, 'data-part': n })
+        : svg('path', { d: `M100 100 L${at(turn, 98)} A98 98 0 ${share > 0.5 ? 1 : 0} 1 ${at(turn + share, 98)} Z`, 'data-part': n }));
+      if (share >= 0.08) {
+        const [x, y] = at(middle, share > 0.9999 ? 0 : 66).split(' ');
+        labels.push(svg('text', { x, y, 'data-part': n }, percent));
+      }
+      const row = make('li', '', make('i'), make('span', '', SPLIT[n]), make('b', '', naira(amount)), make('small', '', percent));
+      row.dataset.part = n;
+      rows.push(row);
+      turn += share;
+    });
+    $('pie').replaceChildren(...slices, ...labels);
+    fill('split', rows);
+  };
+
+  const drawDays = () => {
+    const names = week.sales.some((s) => s.day === 'You') ? [...Object.keys(DAYS), 'You'] : Object.keys(DAYS);
+    const sums = names.map((day) => add(week.sales.filter((s) => s.day === day), (s) => s.paid));
+    const top = Math.max(...sums), best = sums.indexOf(top);
+    $('days-title').textContent = `${DAYS[names[best]] || 'Your sales'} brought in the most`;
+    fill('days', names.map((day, n) => {
+      const bar = make('i');
+      bar.style.height = `calc((100% - 24px) * ${sums[n] / top})`; // 24px is room for the label
+      const label = make('b', '', short(sums[n]));
+      label.setAttribute('aria-hidden', 'true');
+      const column = make('li', n === best ? 'mt-best' : '', make('div', '', label, bar), make('span', '', day), make('span', 'mt-hidden', `: ${naira(sums[n])}`));
+      column.title = `${DAYS[day] || 'You added'}: ${naira(sums[n])}`;
+      return column;
+    }));
+  };
+
   const draw = () => {
     const taken = add(week.sales, (s) => s.paid), spent = add(week.costs, (c) => c.amount);
     $('in').textContent = naira(taken);
     $('out').textContent = naira(spent);
     $('left').textContent = naira(taken - spent);
     $('left').classList.toggle('mt-red', taken < spent);
+
+    drawPie(taken, spent);
+    drawDays();
 
     const debts = week.sales.filter((s) => owes(s) > 0).sort((a, b) => owes(b) - owes(a));
     const gaps = [...ITEMS.keys()].filter(missingOf).sort((a, b) => missingOf(b) * ITEMS[b].price - missingOf(a) * ITEMS[a].price);
@@ -140,6 +197,15 @@
     say(`${debt.who} paid ${naira(amount)}. Money in is now ${$('in').textContent}.`);
     $('news').focus({ preventScroll: true });
   }
+
+  // Pointing at a slice or its row shows which belongs to which.
+  const pie = document.querySelector('.mt-pie');
+  const point = (event) => {
+    const part = event.type === 'pointerleave' ? undefined : event.target.closest('[data-part]')?.dataset.part;
+    pie.querySelectorAll('[data-part]').forEach((node) => node.classList.toggle('mt-dim', part !== undefined && node.dataset.part !== part));
+  };
+  pie.addEventListener('pointerover', point);
+  pie.addEventListener('pointerleave', point);
 
   // ---- the form ----
   const picked = (name) => document.querySelector(`input[name="${name}"]:checked`).value;
