@@ -1,50 +1,67 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Our Work | Marvelous Ascent</title>
+<meta charset="utf-8"><!-- shared head: edit scripts/site-shell.mjs -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var t=localStorage.getItem('ma_theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<meta name="theme-color" content="#F9FAF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090F0C" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Marvelous Ascent">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<!-- end of shared head -->
+<title>Our Work | Marvelous Ascent</title>
 <meta name="description" content="See the work behind Marvelous Ascent: GetStudyTools, the Suprema platform demo, SonofIAM and DIAMS, with what we built and what we can verify.">
 <link rel="canonical" href="https://ayoleyi-dev.github.io/Marvelous-Ascent/work.html">
 <meta property="og:title" content="Our Work | Marvelous Ascent">
 <meta property="og:description" content="See the work behind Marvelous Ascent: GetStudyTools, the Suprema platform demo, SonofIAM and DIAMS, with what we built and what we can verify.">
-<meta property="og:image" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Marvelous Ascent: websites, data and automation, looked after for you"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/img/share-emerald.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Marvelous Ascent: websites, data and automation, looked after for you"><meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website"><meta property="og:url" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/work.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Fira+Code:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="services.css"><link rel="stylesheet" href="welcome.css">
+<link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="services.css"><link rel="stylesheet" href="welcome.css">
 <script src="site-navigation.js" defer></script><script src="analytics.js" defer></script>
 
 </head>
-<body class="ma-services warm-story-page">
+<body class="ma-services ma-has-bar">
 <a class="warm-skip" href="#main">Skip to content</a>
-<header class="ma-header"><div class="ma-container ma-header-inner">
- <a class="ma-logo brand-lockup" href="index.html" aria-label="Marvelous Ascent home"><span class="brand-lockup__mark" aria-hidden="true">[MA]</span><span class="brand-lockup__name">Marvelous Ascent</span></a>
- <nav class="ma-main-nav" aria-label="Primary navigation"><a href="index.html">Home</a><a href="online-presence.html">Online Presence</a><a href="services.html">Services</a><a href="work.html" aria-current="page">Our Work</a><a href="project-brief.html">Start a Project</a></nav>
- <button type="button" class="ma-theme" aria-label="Switch colour theme" aria-pressed="false">◐ <span>Theme</span></button>
+<header class="ma-header" id="site-header"><div class="ma-container ma-header-inner">
+ <a class="ma-logo brand-lockup" href="index.html" aria-label="Marvelous Ascent home"><span class="brand-lockup__mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8.2 25V14.6L14.4 20.8L23.8 9.8V25"/></svg></span><span class="brand-lockup__name">Marvelous Ascent</span></a>
+ <button class="ma-menu-button" type="button" aria-expanded="false" aria-controls="ma-menu"><span class="ma-menu-icon" aria-hidden="true"></span><span class="ma-menu-label">Menu</span></button>
+ <nav class="ma-main-nav" id="ma-menu" aria-label="Main menu">
+  <a href="index.html" class="ma-only-phone">Home</a>
+  <a href="services.html">Services</a>
+  <a href="online-presence.html">Online presence</a>
+  <a href="work.html" aria-current="page">Our work</a>
+  <a href="money-tracker.html">Try a demo</a>
+  <a href="ayoleyi.html">Meet our CEO</a>
+  <button class="ma-theme" type="button" aria-pressed="false"><span>Dark mode</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  <a class="ma-button ma-wa" href="https://wa.me/2349061367007?text=Hello%20Marvelous%20Ascent%2C%20I%20found%20your%20website.%20My%20business%20is%3A%20" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+ </nav>
 </div></header>
-<main id="main">
+<main id="main" tabindex="-1">
 <section class="warm-story-hero"><div class="ma-container">
- <p class="warm-story-kicker">The work behind the promise</p>
- <h1 class="warm-story-title">We care about the little details.<br><span class="warm-gradient">And the big picture.</span></h1>
- <p class="warm-story-deck">A good system doesn’t just look impressive. It makes information easier to find, decisions easier to make or customer experiences easier to use. Here is what our founding work actually demonstrates.</p>
- <div class="ma-actions"><a href="project-brief.html" class="ma-button">Tell us your challenge ↗</a><a href="services.html" class="ma-button ma-button--outline">Explore what we do</a></div>
+ <h1>Things <span class="lit">we’ve built</span></h1>
+ <p class="warm-story-deck">Open them, tap around and judge for yourself. Each story says what we did, and what we can’t claim yet.</p>
 </div></section>
-<section class="ma-section"><div class="ma-container">
- <p class="warm-story-kicker">Selected case studies</p>
- <div class="warm-story-cases" style="margin-top:24px">
-  <a href="work/getstudytools.html"><strong>01 / LIVE WEBSITE / OUR OWN PRODUCT</strong><h2>GetStudyTools: quick answers for students.</h2><p>25 free study tools we designed, built and run, made for cheap phones and slow data. Every admission formula links to its source.</p><span class="warm-text-link">Read the story ↗</span></a>
-  <a href="work/suprema.html"><strong>02 / BUSINESS PLATFORM / WORKING DEMO</strong><h2>Suprema: one platform, from showroom to back office.</h2><p>A demo we built for a livestock business in Lagos, with an online showroom, a reception kiosk and a staff dashboard. Sample data, and no real money moves.</p><span class="warm-text-link">Read the story ↗</span></a>
-  <a href="work/sonofiam.html"><strong>03 / DIGITAL EXPERIENCE / DELIVERED WEB PROJECT</strong><h2>SonofIAM: a creative identity with a place to live online.</h2><p>A branded exhibition, thoughtful gallery structure, commerce paths and a public website.</p><span class="warm-text-link">Read the story ↗</span></a>
-  <a href="work/diams.html"><strong>04 / OPERATIONAL DATA / FOUNDER EXPERIENCE</strong><h2>DIAMS: structure for a busy, growing team.</h2><p>A 12-sheet operational workbook spanning daily work, pipelines and KPI reviews, developed in an employed Data &amp; Analytics role.</p><span class="warm-text-link">Explore the approach ↗</span></a>
- </div>
- <p class="warm-disclosure">Case studies describe documented deliverables and roles, not invented impact figures. Confidential operational data is not shown.</p>
+<section class="ma-section ma-section--first"><div class="ma-container">
+ <ul class="warm-story-cases">
+  <li class="warm-case"><span class="ma-shot"><img src="work/img/getstudytools-home.webp" width="1280" height="800" fetchpriority="high" decoding="async" alt="The GetStudyTools home page: a list of study tools beside a worked CGPA example"></span><div><p class="warm-case-type">Live website, and our own product</p><h2>GetStudyTools</h2><p>25 free study tools we designed, built and run, made for cheap phones and slow data. Every admission formula links to its source.</p><div class="ma-actions"><a class="ma-button" href="work/getstudytools.html">Read the story</a><a class="ma-button ma-button--outline" href="https://getstudytools.com" target="_blank" rel="noopener noreferrer">Visit the website</a></div></div></li>
+  <li class="warm-case"><span class="ma-shot"><img src="work/img/sonofiam-home.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The SonofIAM website, with framed artwork in a dark gallery. Artwork © SonofIAM"></span><div><p class="warm-case-type">Delivered website and online shop</p><h2>SonofIAM</h2><p>An artist’s work, with a home online. Visitors can look around the gallery, buy, or ask about a piece. Artwork © SonofIAM.</p><div class="ma-actions"><a class="ma-button" href="work/sonofiam.html">Read the story</a><a class="ma-button ma-button--outline" href="https://www.sonofiam.com" target="_blank" rel="noopener noreferrer">Visit the website</a></div></div></li>
+  <li class="warm-case"><span class="ma-shot"><img src="work/img/suprema-command.webp" width="1280" height="720" loading="lazy" decoding="async" alt="The Suprema staff dashboard, showing sample orders and revenue"></span><div><p class="warm-case-type">Working demo</p><h2>Suprema</h2><p>A demo we built for a livestock business in Lagos, with an online showroom, a front desk screen and a staff dashboard. It uses sample data, and no real money moves.</p><div class="ma-actions"><a class="ma-button" href="work/suprema.html">Read the story</a><a class="ma-button ma-button--outline" href="https://ayoleyi-dev.github.io/suprema-platform/" target="_blank" rel="noopener noreferrer">Try the demo</a></div></div></li>
+  <li class="warm-case"><span class="ma-shot"><img src="work/img/money-tracker.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The money tracker, showing a sample week with ₦78,800 to follow up"></span><div><p class="warm-case-type">Demo you can try here</p><h2>Money tracker</h2><p>One week at a made-up bakery. Add a sale in your own name, and see who owes money and where it went.</p><div class="ma-actions"><a class="ma-button" href="money-tracker.html">Try the money tracker</a></div></div></li>
+  <li class="warm-case warm-case--words"><div><p class="warm-case-type">Built in an employed role</p><h2>DIAMS</h2><p>A 12-sheet tracker for a busy team’s daily work, pipelines and weekly reviews. Our founder built it while working as a Data &amp; Analytics Officer. The workbook is private, so there’s no picture of it.</p><div class="ma-actions"><a class="ma-button" href="work/diams.html">Read the story</a></div></div></li>
+ </ul>
 </div></section>
-<section class="warm-story-band"><div class="ma-container ma-split"><div><p class="warm-eyebrow">What this means for you</p><h2>We don’t believe in a one-size-fits-all fix.</h2></div><div><p>Every team has its own moving pieces. We begin by learning how yours work, then define the right scope, checkpoints and handover. That’s how we aim to create something genuinely useful, not just another tool.</p><p style="margin-top:24px"><a class="ma-button" href="project-brief.html">Let’s talk about your project →</a></p></div></div></section>
+<section class="ma-cta ma-section--soft"><div class="ma-container"><h2>What could we build for you?</h2><p>Tell us how your business runs today. We’ll say what a first version could look like.</p><div class="ma-actions"><a class="ma-button ma-wa" href="https://wa.me/2349061367007?text=Hello%20Marvelous%20Ascent%2C%20I%20looked%20at%20your%20work.%20My%20business%20is%3A%20" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a><a class="ma-button ma-button--outline" href="project-brief.html">Fill in a short form</a></div></div></section>
 </main>
-<footer class="ma-footer"><div class="ma-container ma-footer-content"><div><a href="index.html" class="ma-logo brand-lockup"><span class="brand-lockup__mark" aria-hidden="true">[MA]</span><span class="brand-lockup__name">Marvelous Ascent</span></a><p>We make work feel a little lighter — with clarity, thoughtful systems and follow-through.</p></div><div class="ma-footer-links"><a href="services.html">Services</a><a href="work.html">Our Work</a><a href="ayoleyi.html">Meet our CEO</a><a href="project-brief.html">Talk to us</a><a href="mailto:meet.ayoleyi@gmail.com">Email</a><a href="privacy.html">Privacy</a></div></div><div class="ma-container ma-copyright">© 2026 Marvelous Ascent · No fabricated client results, guarantees or testimonials.</div></footer>
+<footer class="ma-footer"><div class="ma-container ma-footer-content">
+ <div><a href="index.html" class="ma-logo brand-lockup"><span class="brand-lockup__mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8.2 25V14.6L14.4 20.8L23.8 9.8V25"/></svg></span><span class="brand-lockup__name">Marvelous Ascent</span></a><p>Websites, chat bots and clear records for businesses, looked after for you. Based in Lagos.</p><div class="ma-footer-contact"><a href="https://wa.me/2349061367007" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="tel:+2349061367007">Call 0906 136 7007</a><a href="mailto:meet.ayoleyi@gmail.com">Email us</a></div></div>
+ <div class="ma-footer-links"><a href="services.html">Services</a><a href="online-presence.html">Online presence</a><a href="work.html">Our work</a><a href="money-tracker.html">Money tracker demo</a><a href="ayoleyi.html">Meet our CEO</a><a href="project-brief.html">Start a project</a><a href="privacy.html">Privacy</a></div>
+</div><div class="ma-container ma-copyright">© 2026 Marvelous Ascent</div>
+<div class="ma-bar"><a class="ma-button ma-wa" href="https://wa.me/2349061367007?text=Hello%20Marvelous%20Ascent%2C%20I%20found%20your%20website.%20My%20business%20is%3A%20" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></div>
+</footer>
 </body>
 </html>

@@ -1,88 +1,110 @@
 <!doctype html>
-<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Start a Project | Marvelous Ascent</title>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><!-- shared head: edit scripts/site-shell.mjs -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var t=localStorage.getItem('ma_theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<meta name="theme-color" content="#F9FAF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090F0C" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Marvelous Ascent">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<!-- end of shared head -->
+<title>Start a Project | Marvelous Ascent</title>
 <meta name="description" content="Tell Marvelous Ascent what is slowing your business down. A friendly, guided project brief for data, automation, websites and more.">
 <link rel="canonical" href="https://ayoleyi-dev.github.io/Marvelous-Ascent/project-brief.html">
-<meta property="og:image" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Marvelous Ascent: websites, data and automation, looked after for you"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/img/share-emerald.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Marvelous Ascent: websites, data and automation, looked after for you"><meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website"><meta property="og:title" content="Start a Project | Marvelous Ascent">
 <meta property="og:description" content="You don't need a technical brief. Tell us the problem and we'll help map a sensible way forward.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Fira+Code:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="services.css"><link rel="stylesheet" href="welcome.css">
+<link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="services.css"><link rel="stylesheet" href="welcome.css">
 <script src="site-navigation.js" defer></script><script src="analytics.js" defer></script><script src="project-brief.js" defer></script>
-</head><body class="ma-services warm-intake-page">
+</head><body class="ma-services">
 <a href="#main" class="warm-skip">Skip to content</a>
-<header class="ma-header"><div class="ma-container ma-header-inner"><a class="ma-logo brand-lockup" href="index.html" aria-label="Marvelous Ascent home"><span class="brand-lockup__mark" aria-hidden="true">[MA]</span><span class="brand-lockup__name">Marvelous Ascent</span></a>
-<nav class="ma-main-nav" aria-label="Primary navigation"><a href="index.html">Home</a><a href="online-presence.html">Online Presence</a><a href="services.html">Services</a><a href="work.html">Our Work</a><a href="project-brief.html" aria-current="page">Start a Project</a></nav>
-<button type="button" class="ma-theme" aria-label="Switch colour theme" aria-pressed="false">◐ <span>Theme</span></button>
-</div></header><main id="main"><section class="warm-story-hero"><div class="ma-container">
- <p class="warm-story-kicker">Welcome — we're glad you're here</p>
- <h1 class="warm-story-title">Let’s make this <span class="warm-gradient">a little easier.</span></h1>
- <p class="warm-story-deck">Tell us what your business is working through. You don’t need to know which tool, dashboard or website feature you need. We’ll use your answers to understand the problem before discussing a practical scope.</p>
- <p class="warm-disclosure">This form prepares a draft in your own email app. It does not submit anything to a server or create an account.</p>
+<header class="ma-header" id="site-header"><div class="ma-container ma-header-inner">
+ <a class="ma-logo brand-lockup" href="index.html" aria-label="Marvelous Ascent home"><span class="brand-lockup__mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8.2 25V14.6L14.4 20.8L23.8 9.8V25"/></svg></span><span class="brand-lockup__name">Marvelous Ascent</span></a>
+ <button class="ma-menu-button" type="button" aria-expanded="false" aria-controls="ma-menu"><span class="ma-menu-icon" aria-hidden="true"></span><span class="ma-menu-label">Menu</span></button>
+ <nav class="ma-main-nav" id="ma-menu" aria-label="Main menu">
+  <a href="index.html" class="ma-only-phone">Home</a>
+  <a href="services.html">Services</a>
+  <a href="online-presence.html">Online presence</a>
+  <a href="work.html">Our work</a>
+  <a href="money-tracker.html">Try a demo</a>
+  <a href="ayoleyi.html">Meet our CEO</a>
+  <button class="ma-theme" type="button" aria-pressed="false"><span>Dark mode</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  <a class="ma-button ma-wa" href="https://wa.me/2349061367007?text=Hello%20Marvelous%20Ascent%2C%20I%20found%20your%20website.%20My%20business%20is%3A%20" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+ </nav>
+</div></header><main id="main" tabindex="-1"><section class="ma-hero"><div class="ma-container">
+ <h1>Tell us about <span class="lit">your business</span></h1>
+ <p class="ma-lead">Answer a few questions and we’ll write the message for you. You check it, then send it on WhatsApp or by email.</p>
 </div></section>
-<section class="ma-section" aria-label="Guided project brief"><div class="ma-container">
+<section class="ma-section ma-section--first" aria-label="Project form"><div class="ma-container">
+ <noscript><p class="warm-demo-note">This form needs JavaScript. You can <a class="ma-link" href="https://wa.me/2349061367007">message us on WhatsApp</a> instead.</p></noscript>
  <div class="warm-intake-card">
-  <p class="warm-story-kicker" id="brief-step-label">Step 1 of 3 · A little about you</p>
-  <div class="warm-intake-progress" role="progressbar" aria-label="Project brief progress" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" id="brief-progress">
-    <span class="warm-progress-dot is-active"></span><span class="warm-progress-dot"></span><span class="warm-progress-dot"></span>
+  <p class="warm-story-kicker" id="brief-step-label" tabindex="-1">Step 1 of 3: About you</p>
+  <div class="warm-intake-progress" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" id="brief-progress">
+   <span class="warm-progress-dot is-active"></span><span class="warm-progress-dot"></span><span class="warm-progress-dot"></span>
   </div>
   <form id="project-brief-form" novalidate>
    <section class="warm-intake-step" data-step="0" aria-labelledby="brief-about-title">
-    <h2 id="brief-about-title">Who are we helping?</h2><p>Just enough to know who we're talking to. Only your name and email are required here.</p>
+    <h2 id="brief-about-title">Who are we talking to?</h2><p>We only need your name. The rest helps, but you can skip it.</p>
     <div class="warm-form-grid">
-      <div class="warm-form-field"><label for="brief-name">Your name *</label><input id="brief-name" name="name" autocomplete="name" maxlength="80" required placeholder="What should we call you?"></div>
-      <div class="warm-form-field"><label for="brief-email">Your email *</label><input id="brief-email" name="email" type="email" autocomplete="email" maxlength="150" required placeholder="you@company.com"></div>
-      <div class="warm-form-field"><label for="brief-company">Business / organisation</label><input id="brief-company" name="company" autocomplete="organization" maxlength="120" placeholder="Your business name (optional)"></div>
-      <div class="warm-form-field"><label for="brief-country">Where are you based?</label><input id="brief-country" name="country" autocomplete="country-name" maxlength="90" placeholder="Country or city (optional)"></div>
+     <div class="ma-field"><label for="brief-name">Your name</label><input id="brief-name" name="name" autocomplete="name" autocapitalize="words" maxlength="80" required></div>
+     <div class="ma-field"><label for="brief-company">Your business (optional)</label><input id="brief-company" name="company" autocomplete="organization" maxlength="120"></div>
+     <div class="ma-field"><label for="brief-email">Your email (optional)</label><input id="brief-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="150"></div>
+     <div class="ma-field"><label for="brief-country">City or country (optional)</label><input id="brief-country" name="country" autocomplete="address-level2" maxlength="90"></div>
     </div>
    </section>
    <section class="warm-intake-step" data-step="1" aria-labelledby="brief-challenge-title" hidden>
-    <h2 id="brief-challenge-title">What would make your workday better?</h2><p>A few sentences are plenty. Tell us what is taking too long, creating confusion or stopping progress.</p>
-    <div class="warm-form-field"><label for="brief-service">What kind of help sounds closest? *</label>
-      <select name="service" id="brief-service" required>
-       <option value="">Choose an area</option>
-       <option>Not sure yet — help me figure it out</option>
-       <option data-help="online-presence">My whole online presence, looked after</option>
-       <option>Data, dashboards and reporting</option>
-       <option>Automation and smoother operations</option>
-       <option>Website and digital presence</option>
-       <option>Commerce and conversion</option>
-       <option>SEO and discoverability</option>
-       <option>Campaign measurement and advertising</option>
-       <option>Market research and surveys</option>
-      </select>
+    <h2 id="brief-challenge-title">What do you need?</h2><p>One or two sentences are enough.</p>
+    <div class="ma-field"><label for="brief-service">What sounds closest?</label>
+     <select name="service" id="brief-service" required>
+      <option value="">Choose one</option>
+      <option>I’m not sure yet</option>
+      <option data-help="online-presence">My whole online presence, looked after</option>
+      <option>A website or online shop</option>
+      <option>A chat bot that answers customers</option>
+      <option>A record of my money, sales and stock</option>
+      <option>Less admin done by hand</option>
+      <option>Showing up on Google</option>
+      <option>Adverts</option>
+      <option>Market research</option>
+     </select>
     </div>
-    <div class="warm-form-field"><label for="brief-challenge">What’s going on today, and what would you like to change? *</label>
-      <textarea name="challenge" id="brief-challenge" required minlength="15" maxlength="1200" placeholder="For example: We spend hours combining sheets every Friday and I’d love a simpler reporting process."></textarea><small>Please don't include private customer data, account passwords or payment information.</small>
+    <div class="ma-field"><label for="brief-challenge">What’s going on, and what would you like to change?</label>
+     <textarea name="challenge" id="brief-challenge" required minlength="15" maxlength="1200" aria-describedby="brief-private" placeholder="For example: I sell shoes in Yaba. Customers ask for prices all day and I lose track of who has paid."></textarea><small id="brief-private">Please leave out passwords, card details and your customers’ private details.</small>
     </div>
-    <div class="warm-form-field"><label for="brief-tools">What tools are you using now?</label><input id="brief-tools" name="tools" maxlength="300" placeholder="Excel, Google Sheets, Shopify, etc. (optional)"></div>
+    <div class="ma-field"><label for="brief-tools">What do you use now? (optional)</label><input id="brief-tools" name="tools" maxlength="300" placeholder="A notebook, WhatsApp, Excel…"></div>
     <div class="warm-form-grid">
-      <div class="warm-form-field"><label for="brief-timing">When would you like to begin? *</label><select id="brief-timing" name="timing" required>
-        <option value="">Choose a timeframe</option><option>As soon as practical</option><option>Within the next month</option><option>In 1–3 months</option><option>Just exploring for now</option>
-      </select></div>
-      <div class="warm-form-field"><label for="brief-budget">Budget range (optional)</label><select id="brief-budget" name="budget">
-        <option value="">I'd rather discuss this</option><option>Under ₦100,000</option><option>₦100,000–₦300,000</option><option>₦300,000–₦750,000</option><option>Above ₦750,000</option><option>International / different currency</option></select>
-      </div>
+     <div class="ma-field"><label for="brief-timing">When would you like to start?</label><select id="brief-timing" name="timing" required>
+      <option value="">Choose one</option><option>As soon as possible</option><option>Within the next month</option><option>In 1 to 3 months</option><option>I’m just looking for now</option>
+     </select></div>
+     <div class="ma-field"><label for="brief-budget">Budget (optional)</label><select id="brief-budget" name="budget">
+      <option value="">I’d rather talk about it</option><option>Under ₦100,000</option><option>₦100,000–₦300,000</option><option>₦300,000–₦750,000</option><option>Above ₦750,000</option><option>A different currency</option>
+     </select></div>
     </div>
    </section>
    <section class="warm-intake-step" data-step="2" aria-labelledby="brief-review-title" hidden>
-      <h2 id="brief-review-title">Here’s what we’ve heard.</h2><p>Have a look before you open your email draft. You can go back and edit anything.</p>
-      <dl class="warm-intake-review" id="brief-review"></dl>
-      <div class="warm-intake-note"><strong>What happens next?</strong> When you select “Open email draft,” your device will open its email app with these details. Please check the draft and press <strong>Send</strong> there. We'll review the message and follow up to discuss fit and scope; no turnaround time is guaranteed.</div>
+    <h2 id="brief-review-title">Is this right?</h2><p>Go back if you want to change anything.</p>
+    <dl class="warm-intake-review" id="brief-review"></dl>
+    <p>Choose how to send it. Your app opens with the message ready, and you press Send there.</p>
    </section>
-   <p class="warm-form-error" id="brief-error" role="status" aria-live="polite"></p>
+   <p class="warm-form-error" id="brief-error" role="alert"></p>
+   <p class="pick-note" id="brief-status" role="status"></p>
    <div class="warm-intake-buttons">
-      <button type="button" id="brief-back" hidden>← Go back</button>
-      <button type="button" class="warm-next" id="brief-next">Continue →</button>
-      <button type="submit" class="warm-send" id="brief-send" hidden>Open email draft ↗</button>
+    <button type="submit" class="ma-button" id="brief-next">Continue</button>
+    <a class="ma-button ma-wa" id="brief-whatsapp" href="https://wa.me/2349061367007" target="_blank" rel="noopener noreferrer" hidden>Send on WhatsApp</a>
+    <a class="ma-button ma-button--outline" id="brief-send" href="mailto:meet.ayoleyi@gmail.com" hidden>Send by email</a>
+    <button type="button" class="ma-button ma-button--outline" id="brief-copy" hidden>Copy the message</button>
+    <button type="button" class="ma-button ma-button--outline" id="brief-back" hidden>Go back</button>
    </div>
   </form>
  </div>
- <p style="text-align:center;font-size:14px;color:var(--text-muted)">Prefer a quick conversation? <a class="warm-text-link" href="mailto:meet.ayoleyi@gmail.com">Email us directly</a> or <a class="warm-text-link" href="https://wa.me/2349061367007" target="_blank" rel="noopener noreferrer">say hello on WhatsApp</a>.</p>
+ <p class="warm-intake-other">This form does not submit anything to a server. Your answers stay in your browser until you send them yourself. Rather just talk? <a class="ma-link" href="https://wa.me/2349061367007" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a> or <a class="ma-link" href="tel:+2349061367007">call 0906 136 7007</a>.</p>
 </div></section></main>
-<footer class="ma-footer"><div class="ma-container ma-footer-content"><div><a href="index.html" class="ma-logo brand-lockup"><span class="brand-lockup__mark" aria-hidden="true">[MA]</span><span class="brand-lockup__name">Marvelous Ascent</span></a><p>Less busywork. More clarity. Thoughtful work and practical systems.</p></div><div class="ma-footer-links"><a href="services.html">Services</a><a href="work.html">Our Work</a><a href="ayoleyi.html">Meet our CEO</a><a href="mailto:meet.ayoleyi@gmail.com">Email</a><a href="privacy.html">Privacy</a></div></div>
-<div class="ma-container ma-copyright">© 2026 Marvelous Ascent · Your form entries remain in your browser unless you choose to send them.</div></footer></body></html>
+<footer class="ma-footer"><div class="ma-container ma-footer-content">
+ <div><a href="index.html" class="ma-logo brand-lockup"><span class="brand-lockup__mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8.2 25V14.6L14.4 20.8L23.8 9.8V25"/></svg></span><span class="brand-lockup__name">Marvelous Ascent</span></a><p>Websites, chat bots and clear records for businesses, looked after for you. Based in Lagos.</p><div class="ma-footer-contact"><a href="https://wa.me/2349061367007" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="tel:+2349061367007">Call 0906 136 7007</a><a href="mailto:meet.ayoleyi@gmail.com">Email us</a></div></div>
+ <div class="ma-footer-links"><a href="services.html">Services</a><a href="online-presence.html">Online presence</a><a href="work.html">Our work</a><a href="money-tracker.html">Money tracker demo</a><a href="ayoleyi.html">Meet our CEO</a><a href="project-brief.html">Start a project</a><a href="privacy.html">Privacy</a></div>
+</div><div class="ma-container ma-copyright">© 2026 Marvelous Ascent</div>
+</footer></body></html>

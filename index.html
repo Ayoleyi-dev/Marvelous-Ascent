@@ -1,364 +1,181 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Marvelous Ascent runs your online presence, from your website and Google listing to a clear monthly report, and builds data and automation systems for growing businesses.">
-  <title>Marvelous Ascent | Websites, Data &amp; Automation</title>
-  <link rel="icon" href="favicon.ico" sizes="48x48">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  
-  <meta property="og:title" content="Marvelous Ascent | Websites, Data &amp; Automation">
-  <meta property="og:description" content="You run the business. We help make the work lighter. Websites, data and automation, looked after for you and backed by real projects.">
-  <meta property="og:type" content="website"><meta property="og:url" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/">
-  <meta property="og:image" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Marvelous Ascent: websites, data and automation, looked after for you"><meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://ayoleyi-dev.github.io/Marvelous-Ascent/">
-  <!-- Proves to Google Search Console that this site is ours. Keep it. -->
-  <meta name="google-site-verification" content="WH_tN61ed_P1VMl660EuTqhhHgIdykkUrfbcMz9jKrI">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="brand.css">
-  <link rel="stylesheet" href="welcome.css">
-  <link rel="stylesheet" href="showcase.css">
-  <link rel="stylesheet" href="online-presence.css">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<!-- shared head: edit scripts/site-shell.mjs -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var t=localStorage.getItem('ma_theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<meta name="theme-color" content="#F9FAF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090F0C" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Marvelous Ascent">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<!-- end of shared head -->
+<meta name="description" content="Marvelous Ascent builds and looks after websites, chat bots and business records, so people can find you, reach you and you can see where your money goes.">
+<title>Marvelous Ascent | Websites, Chat Bots &amp; Business Records</title>
+<meta property="og:title" content="Marvelous Ascent | Websites, Chat Bots &amp; Business Records">
+<meta property="og:description" content="Get found online. Reply to customers faster. Know where your money goes. Tell us what your business needs on WhatsApp.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/">
+<meta property="og:image" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/img/share-emerald.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Marvelous Ascent: websites, chat bots and clear records for your business"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ayoleyi-dev.github.io/Marvelous-Ascent/">
+<!-- Proves to Google Search Console that this site is ours. Keep it. -->
+<meta name="google-site-verification" content="WH_tN61ed_P1VMl660EuTqhhHgIdykkUrfbcMz9jKrI">
+<link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="welcome.css"><link rel="stylesheet" href="showcase.css">
+<script src="site-navigation.js" defer></script><script src="home.js" defer></script><script src="showcase.js" defer></script><script src="analytics.js" defer></script>
 </head>
-<body class="warm-home">
-  <a class="warm-skip" href="#main-content">Skip to content</a>
+<body class="warm-home ma-has-bar">
+<a class="warm-skip" href="#main-content">Skip to content</a>
+<header class="ma-header" id="site-header"><div class="ma-container ma-header-inner">
+ <a class="ma-logo brand-lockup" href="index.html" aria-label="Marvelous Ascent home"><span class="brand-lockup__mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8.2 25V14.6L14.4 20.8L23.8 9.8V25"/></svg></span><span class="brand-lockup__name">Marvelous Ascent</span></a>
+ <button class="ma-menu-button" type="button" aria-expanded="false" aria-controls="ma-menu"><span class="ma-menu-icon" aria-hidden="true"></span><span class="ma-menu-label">Menu</span></button>
+ <nav class="ma-main-nav" id="ma-menu" aria-label="Main menu">
+  <a href="index.html" class="ma-only-phone" aria-current="page">Home</a>
+  <a href="services.html">Services</a>
+  <a href="online-presence.html">Online presence</a>
+  <a href="work.html">Our work</a>
+  <a href="money-tracker.html">Try a demo</a>
+  <a href="ayoleyi.html">Meet our CEO</a>
+  <button class="ma-theme" type="button" aria-pressed="false"><span>Dark mode</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  <a class="ma-button ma-wa" href="https://wa.me/2349061367007?text=Hello%20Marvelous%20Ascent%2C%20I%20found%20your%20website.%20My%20business%20is%3A%20" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+ </nav>
+</div></header>
+<main id="main-content" tabindex="-1">
 
-  <div class="cursor-dot" id="cursor-dot"></div>
-  <div class="cursor-outline" id="cursor-outline"></div>
+<section class="warm-hero" id="hero"><div class="ma-container warm-hero-grid">
+ <div class="warm-hero-copy">
+  <h1 class="warm-headline"><span class="warm-headline-line is-lit">Get found online.</span> <span class="warm-headline-line">Reply to customers faster.</span> <span class="warm-headline-line">Know where your money goes.</span></h1>
+  <p class="warm-lead">We build websites, chat bots and business records for shops and growing businesses, and we can look after them for you. You don’t need to know anything about tech.</p>
+  <div class="ma-actions"><a class="ma-button ma-wa" href="https://wa.me/2349061367007?text=Hello%20Marvelous%20Ascent%2C%20I%20found%20your%20website.%20My%20business%20is%3A%20" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a><a class="ma-button ma-button--outline" href="#problems">See what we do</a></div>
+ </div>
 
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-orb bg-orb--tl" aria-hidden="true"></div>
-  <div class="bg-orb bg-orb--br" aria-hidden="true"></div>
-
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-
-      <a href="#" class="logo brand-lockup" aria-label="Marvelous Ascent — home"><span class="brand-lockup__mark" aria-hidden="true">[MA]</span><span class="brand-lockup__name">Marvelous Ascent</span></a>
-
-      <nav class="primary-nav" aria-label="Primary navigation">
-        <a href="online-presence.html" class="nav-link">Online Presence</a>
-        <a href="services.html" class="nav-link">Services</a>
-        <a href="#problems" class="nav-link">How we help</a>
-        <a href="work.html" class="nav-link">Our Work</a>
-        <a href="#process" class="nav-link op-wide-only">Our approach</a>
-        
-        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Light/Dark Mode">☀️</button>
-        
-        <a href="project-brief.html" class="nav-link nav-link--cta">Start a Project →</a>
-      </nav>
-
-      <div style="display: flex; align-items: center; gap: 15px;">
-        <button id="mobile-theme-toggle" class="theme-toggle mobile-only" aria-label="Toggle Light/Dark Mode">☀️</button>
-        <button class="hamburger" id="hamburger" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-
-    <nav class="mobile-nav" id="mobile-nav" aria-hidden="true" aria-label="Mobile navigation">
-      <a href="online-presence.html" class="mobile-nav__link">Online Presence</a>
-      <a href="services.html" class="mobile-nav__link">Services</a>
-      <a href="#problems" class="mobile-nav__link">How we help</a>
-      <a href="work.html" class="mobile-nav__link">Our Work</a>
-      <a href="#process" class="mobile-nav__link">Our approach</a>
-      <a href="#contact" class="mobile-nav__link">Quick hello</a>
-      <a href="project-brief.html" class="mobile-nav__link mobile-nav__link--cta">Start a Project →</a>
-    </nav>
-  </header>
-
-  <main id="main-content">
-    <section class="hero warm-hero" id="hero">
-      <div class="container warm-hero-grid">
-        <div class="warm-hero-copy">
-          <p class="warm-eyebrow reveal-up"><span class="warm-spark" aria-hidden="true">✦</span> Welcome to Marvelous Ascent</p>
-          <h1 class="warm-headline reveal-up" style="--d:.08s"><span class="warm-headline-line">You have enough on your plate.</span> <span class="warm-headline-line warm-gradient">Let’s make work feel lighter.</span></h1>
-          <p class="warm-lead reveal-up" style="--d:.16s">The spreadsheets, follow-ups, websites and little tasks that pile up? You don’t have to figure them out alone. We build useful data and automation systems, and we can run your whole online presence, so you can focus on your business.</p>
-          <div class="warm-hero-actions reveal-up" style="--d:.2s">
-            <a href="project-brief.html" class="btn btn--primary warm-btn">Tell us what you need <span aria-hidden="true">↗</span></a>
-            <a href="#problems" class="btn btn--ghost warm-btn-soft">See how we can help ↓</a>
-          </div>
-          <p class="warm-reassurance reveal-up" style="--d:.28s"><span aria-hidden="true">✓</span> No complicated brief needed. <span aria-hidden="true">✓</span> Clear next steps. <span aria-hidden="true">✓</span> You stay in the loop.</p>
-        </div>
-        <aside class="warm-welcome-card reveal-up" style="--d:.16s" aria-label="What working together looks like">
-          <div class="warm-card-overline"><span class="warm-orbit" aria-hidden="true">✳</span> A more manageable workday starts here</div>
-          <h2>Bring us the messy bits.<br>We’ll work through them <em>together.</em></h2>
-          <div class="warm-mini-timeline">
-            <div class="warm-mini-step"><span>01</span><div><strong>We listen first</strong><p>Show us where things get stuck.</p></div></div>
-            <div class="warm-mini-step"><span>02</span><div><strong>We build what fits</strong><p>Practical solutions for your actual workflow.</p></div></div>
-            <div class="warm-mini-step"><span>03</span><div><strong>We hand it over clearly</strong><p>Tested work, explanations and agreed next steps.</p></div></div>
-          </div>
-          <div class="warm-card-bottom"><span class="warm-indicator"></span> Thoughtful work. Real follow-through.</div>
-        </aside>
-      </div>
-    </section>
-    <div class="warm-promise-strip" aria-label="Our working commitments">
-      <div class="container warm-promise-items"><span><strong>Human conversations</strong> — not jargon</span><span><strong>Clear scope</strong> — no surprises</span><span><strong>Useful handover</strong> — built for your team</span></div>
-    </div>
-
-    <section class="warm-problem-section" id="problems">
-      <div class="container">
-        <p class="warm-eyebrow">Sound familiar?</p>
-        <div class="warm-section-lead"><h2>Your day is busy enough.<br><span class="warm-gradient">Where can we make it easier?</span></h2>
-        <p>You don’t have to know the technical solution. Start with what feels difficult — we’ll help you find the right place to begin.</p></div>
-        <div class="warm-problem-grid">
-          <a href="services/data-analytics.html" class="warm-problem-card"><span class="warm-problem-icon" aria-hidden="true">▦</span><h3>“My reports are all over the place.”</h3><p>Bring scattered spreadsheets, numbers and KPIs into a picture you can trust.</p><span class="warm-card-arrow">Explore data &amp; reporting ↗</span></a>
-          <a href="services/workflow-automation.html" class="warm-problem-card"><span class="warm-problem-icon" aria-hidden="true">↻</span><h3>“We keep doing the same tasks.”</h3><p>Make routine handoffs, reminders and updates easier to manage.</p><span class="warm-card-arrow">Explore automation ↗</span></a>
-          <a href="services/data-analytics.html" class="warm-problem-card"><span class="warm-problem-icon" aria-hidden="true">₦</span><h3>“Money comes in, but where does it go?”</h3><p>Record every sale, payment and expense in one place, and see where money is leaking.</p><span class="warm-card-arrow">Explore money tracking ↗</span></a>
-          <a href="services/chat-bots.html" class="warm-problem-card"><span class="warm-problem-icon" aria-hidden="true">✉</span><h3>“Customers ask the same things all day.”</h3><p>Let a bot reply, take orders and send texts, photos and videos on Telegram, WhatsApp, Instagram or Messenger.</p><span class="warm-card-arrow">Explore chat bots ↗</span></a>
-          <a href="online-presence.html" class="warm-problem-card"><span class="warm-problem-icon" aria-hidden="true">◇</span><h3>“Our online presence needs work.”</h3><p>Hand us the website, the Google listing and the email. We set them up and keep them running.</p><span class="warm-card-arrow">See how we run it ↗</span></a>
-          <a href="services/market-research.html" class="warm-problem-card"><span class="warm-problem-icon" aria-hidden="true">⌕</span><h3>“We need better answers before deciding.”</h3><p>Use careful research and real evidence instead of making expensive guesses.</p><span class="warm-card-arrow">Explore research ↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="op-home" id="online-presence" aria-labelledby="op-home-title">
-      <div class="container op-home-grid">
-        <div class="op-home-copy">
-          <h2 id="op-home-title">Your whole online presence, handled.</h2>
-          <p>You don’t need a web person, a Google person and an email person. We set it all up, keep it running, and send you one clear report every month.</p>
-          <a href="online-presence.html" class="btn btn--primary warm-btn">See what we handle</a>
-        </div>
-        <ul class="op-loop">
-          <li><strong>Get online</strong><span>A fast website, with your own web address and business email.</span></li>
-          <li><strong>Get found</strong><span>Your pages on Google Search, and your business on Google Maps.</span></li>
-          <li><strong>Get messages</strong><span>WhatsApp, calls, forms and online payment that work on any phone.</span></li>
-          <li><strong>See what worked</strong><span>Who visited, what they searched for and what we’ll do next, in one monthly report.</span></li>
-          <li><strong>Stay looked after</strong><span>Updates, backups, fixes, and someone to ask on WhatsApp.</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="services-section" id="services">
-      <div class="container">
-        <div class="section-kicker reveal-up"><span class="pulse-dot" aria-hidden="true"></span>Ways we lighten the load</div>
-        <h2 class="section-heading reveal-up" style="--d:.08s">Support for the work <span class="grad-text">behind your business.</span></h2>
-        <p class="warm-service-intro">From clearer reporting to smoother workflows, here are some of the ways we can help. Every engagement begins with understanding your needs.</p>
-
-        <div class="svc-grid">
-          
-          <a href="services/workflow-automation.html" class="svc-card reveal-up" style="--d:0s">
-            <div class="svc-card__glow" aria-hidden="true"></div>
-            <div class="svc-card__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M3 22L9 14L15 19L21 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="6.5" r="2.5" stroke="currentColor" stroke-width="2"/><circle cx="3" cy="22" r="1.8" fill="currentColor"/></svg></div>
-            <h3 class="svc-card__title">Workflow Automation</h3>
-            <p class="svc-card__desc">Connect forms, spreadsheets, notifications and reporting to reduce repeated admin work.</p>
-            <span class="svc-card__cta" aria-hidden="true">Explore service →</span>
-          </a>
-
-          <a href="services/data-analytics.html" class="svc-card svc-card--featured reveal-up" style="--d:.08s">
-            <div class="svc-card__glow" aria-hidden="true"></div>
-            <div class="svc-card__badge">Core Service</div>
-            <div class="svc-card__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="2" y="16" width="5" height="8" rx="1" stroke="currentColor" stroke-width="2"/><rect x="10.5" y="10" width="5" height="14" rx="1" stroke="currentColor" stroke-width="2"/><rect x="19" y="4" width="5" height="20" rx="1" stroke="currentColor" stroke-width="2"/><path d="M4.5 13L13 7L21.5 2" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/></svg></div>
-            <h3 class="svc-card__title">Data &amp; Analytics</h3>
-            <p class="svc-card__desc">Data cleaning, reliable KPIs, spreadsheet systems and decision-focused reporting.</p>
-            <span class="svc-card__cta" aria-hidden="true">Explore service →</span>
-          </a>
-
-          <a href="services/web-presence.html" class="svc-card reveal-up" style="--d:.16s">
-            <div class="svc-card__glow" aria-hidden="true"></div>
-            <div class="svc-card__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="6" cy="13" r="3.5" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="6" r="3.5" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="3.5" stroke="currentColor" stroke-width="2"/><line x1="9.5" y1="11.2" x2="16.5" y2="7.8" stroke="currentColor" stroke-width="1.5"/><line x1="9.5" y1="14.8" x2="16.5" y2="18.2" stroke="currentColor" stroke-width="1.5"/></svg></div>
-            <h3 class="svc-card__title">Web &amp; Online Presence</h3>
-            <p class="svc-card__desc">Responsive websites and clear visitor journeys, with agreed integrations and handover.</p>
-            <span class="svc-card__cta" aria-hidden="true">Explore service →</span>
-          </a>
-
-          <a href="automated-document-processing.html" class="svc-card reveal-up" style="--d:.24s">
-            <div class="svc-card__glow" aria-hidden="true"></div>
-            <div class="svc-card__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="4" y="2" width="13" height="17" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 7h5M8 11h5M8 15h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="19.5" cy="19.5" r="4.5" fill="var(--bg-card)" stroke="currentColor" stroke-width="2"/><path d="M17.5 19.5l1.5 1.5 2.5-2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <h3 class="svc-card__title">Document Workflow <span class="svc-tag">Demo</span></h3>
-            <p class="svc-card__desc">Explore a simulated extraction workflow; a secure upload service is not yet available.</p>
-            <span class="svc-card__cta" aria-hidden="true">Explore service →</span>
-          </a>
-
-        </div>
-        <div style="text-align:center;margin-top:32px"><a href="services.html" class="btn btn--ghost">Explore all eight service areas →</a></div>
-      </div>
-    </section>
-
-
-    <!-- A working, synthetic preview of what clearer business systems can feel like. -->
-    <section class="showcase-section" id="showcase" aria-labelledby="showcase-title">
-      <div class="container">
-        <div class="showcase-intro">
-          <div>
-            <p class="warm-eyebrow">A small preview of a calmer workday</p>
-            <h2 id="showcase-title">See how the work <span class="warm-gradient">could feel easier.</span></h2>
-          </div>
-          <p>Choose something your team deals with. We’ll show a simple example of the difference good systems can make — from scattered work to a clearer next step.</p>
-        </div>
-
-        <div class="showcase-tabs" role="tablist" aria-label="Explore example solutions">
-          <button type="button" class="showcase-tab is-selected" role="tab" id="showcase-tab-reporting" data-showcase="reporting" aria-selected="true" aria-controls="showcase-panel" tabindex="0"><span aria-hidden="true">▦</span> Reporting clarity</button>
-          <button type="button" class="showcase-tab" role="tab" id="showcase-tab-automation" data-showcase="automation" aria-selected="false" aria-controls="showcase-panel" tabindex="-1"><span aria-hidden="true">↻</span> Smoother operations</button>
-          <button type="button" class="showcase-tab" role="tab" id="showcase-tab-web" data-showcase="web" aria-selected="false" aria-controls="showcase-panel" tabindex="-1"><span aria-hidden="true">◇</span> Better digital presence</button>
-        </div>
-
-        <div class="showcase-frame" role="tabpanel" id="showcase-panel" aria-labelledby="showcase-tab-reporting" tabindex="0">
-          <div class="showcase-explainer">
-            <div class="showcase-scenario-tag"><span class="showcase-spark" aria-hidden="true">✦</span> An everyday business problem</div>
-            <h3 id="showcase-scenario-title">Spend less time combining reports. More time knowing what matters.</h3>
-            <p id="showcase-scenario-summary">Imagine your weekly work scattered across several sheets. A shared KPI view makes the priorities easier to spot.</p>
-            <div class="showcase-comparison">
-              <div class="showcase-comparison-item showcase-comparison-item--before">
-                <span class="showcase-state">Without a clear system</span>
-                <p id="showcase-before">Updates in different sheets. Repeated checks. No shared view of what needs attention.</p>
-              </div>
-              <div class="showcase-comparison-item showcase-comparison-item--after">
-                <span class="showcase-state">With a thoughtful system</span>
-                <p id="showcase-after">A single overview of progress, pending work and next actions.</p>
-              </div>
-            </div>
-            <a id="showcase-service-link" class="showcase-service-link" href="services/data-analytics.html">See how we approach data &amp; reporting <span aria-hidden="true">↗</span></a>
-          </div>
-
-          <div class="showcase-preview" aria-label="Interactive example, using fictional business information">
-            <div class="showcase-preview-top">
-              <div class="showcase-app-name"><span class="showcase-app-mark" aria-hidden="true">[MA]</span><span id="showcase-app-title">Weekly operations overview</span></div>
-              <span class="showcase-demo-pill">SAMPLE DATA</span>
-            </div>
-            <div class="showcase-preview-content">
-              <div class="showcase-preview-overline"><span class="showcase-pulse" aria-hidden="true"></span><span id="showcase-preview-caption">A clearer picture of this week</span></div>
-              <div class="showcase-kpis" id="showcase-kpis">
-                <article class="showcase-kpi"><span id="showcase-kpi-label-0">Tasks tracked</span><strong id="showcase-kpi-value-0">25</strong></article>
-                <article class="showcase-kpi"><span id="showcase-kpi-label-1">Completed</span><strong id="showcase-kpi-value-1">18</strong></article>
-                <article class="showcase-kpi"><span id="showcase-kpi-label-2">Need attention</span><strong id="showcase-kpi-value-2">2</strong></article>
-              </div>
-              <div class="showcase-chart">
-                <div class="showcase-chart-heading"><strong id="showcase-chart-title">Work at a glance</strong><span>Example only</span></div>
-                <div class="showcase-chart-rows" id="showcase-chart-rows">
-                  <div class="showcase-chart-row"><span>Completed</span><div class="showcase-track"><i style="width:72%"></i></div><strong>18</strong></div>
-                  <div class="showcase-chart-row"><span>In progress</span><div class="showcase-track"><i style="width:20%"></i></div><strong>5</strong></div>
-                  <div class="showcase-chart-row"><span>Blocked</span><div class="showcase-track"><i style="width:8%"></i></div><strong>2</strong></div>
-                </div>
-              </div>
-              <div class="showcase-insight"><span aria-hidden="true">✧</span><p id="showcase-insight-text"><strong>A helpful next step:</strong> Review the two blocked tasks and agree who owns the follow-up.</p></div>
-              <p class="showcase-preview-footnote">Illustrative workflow and fictional numbers. No client data, live integrations or measured performance are shown here.</p>
-            </div>
-          </div>
-        </div>
-        <p class="showcase-footer-note" id="showcase-update" role="status" aria-live="polite" aria-atomic="true">Showing a fictional reporting example.</p>
-        <div class="showcase-bottom-cta">
-          <p>Your work won’t look exactly like this, and that’s the point. <strong>We start with how your business actually works.</strong></p>
-          <a class="btn btn--primary warm-btn" href="project-brief.html">Show us what you need help with <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="warm-proof-section" id="work">
-    <div class="container">
-      <p class="warm-eyebrow">Good work has something to show</p>
-      <div class="warm-section-lead"><h2>Not just what we say.<br><span class="warm-gradient">What we’ve helped build.</span></h2><p>Our work is the foundation of our confidence. These examples show the actual systems and experiences behind Marvelous Ascent — without made-up metrics.</p></div>
-      <div class="warm-proof-grid">
-        <article class="warm-proof-card">
-          <div class="warm-proof-art warm-proof-art--shot"><span class="warm-art-eyebrow">LIVE WEBSITE / GETSTUDYTOOLS</span><img class="warm-shot" src="work/img/getstudytools-home.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The GetStudyTools home page: a list of study tools beside a worked CGPA example."><img class="warm-shot-phone" src="work/img/getstudytools-phone.webp" width="520" height="1040" loading="lazy" decoding="async" alt="The UNILAG aggregate calculator on a phone."></div>
-          <div class="warm-proof-content"><p class="warm-proof-type">Our own product: designed, built and run by us</p><h3>GetStudyTools — quick answers for students.</h3><p>25 free tools for grades, exams, admissions and class work, with the rules for Nigeria, Ghana, the UK, the US and Canada. No sign-up, and light enough for a cheap phone on slow data.</p><a class="warm-text-link" href="work/getstudytools.html">Read the story <span aria-hidden="true">↗</span></a></div>
-        </article>
-        <article class="warm-proof-card">
-          <div class="warm-proof-art warm-proof-art--shot warm-proof-art--farm"><span class="warm-art-eyebrow">WORKING DEMO / SUPREMA</span><img class="warm-shot" src="work/img/suprema-kiosk.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The Suprema reception kiosk, showing three rams with sample weights and prices."><img class="warm-shot-phone" src="work/img/suprema-phone.webp" width="520" height="1040" loading="lazy" decoding="async" alt="Share-a-Ram on a phone, with a list of animals to choose from."></div>
-          <div class="warm-proof-content"><p class="warm-proof-type">Demo built for a livestock business in Lagos</p><h3>Suprema — one platform, from showroom to back office.</h3><p>An online showroom, a front-desk kiosk and a staff dashboard in one place. It’s a demo with sample data, so no real money moves.</p><a class="warm-text-link" href="work/suprema.html">Read the story <span aria-hidden="true">↗</span></a></div>
-        </article>
-        <article class="warm-proof-card warm-proof-card--web">
-          <div class="warm-proof-art" aria-hidden="true"><span class="warm-art-eyebrow">DIGITAL PRESENCE / SONOFIAM</span><div class="warm-art-frame"><span class="warm-art-sun"></span><span>SO<br>FIAM</span><i></i></div></div>
-          <div class="warm-proof-content"><p class="warm-proof-type">Delivered website and commerce foundation</p><h3>SonofIAM — giving creative work a home online.</h3><p>A visual-artist website designed around the work, the identity and clear routes for visitors to explore and enquire.</p><a class="warm-text-link" href="work/sonofiam.html">Read the story <span aria-hidden="true">↗</span></a></div>
-        </article>
-        <article class="warm-proof-card warm-proof-card--data">
-          <div class="warm-proof-art" aria-hidden="true"><span class="warm-art-eyebrow">OPERATIONS / DIAMS</span><div class="warm-mini-dashboard"><div><b></b><b></b><b></b></div><div><i></i><i></i><i></i><i></i></div><div><span></span><span></span><span></span></div></div></div>
-          <div class="warm-proof-content"><p class="warm-proof-type">Operational data infrastructure</p><h3>DIAMS — putting everyday operations in one place.</h3><p>A structured 12-sheet tracker built in a Data &amp; Analytics Officer role, bringing team activity, pipelines and KPI reviews together.</p><a class="warm-text-link" href="work/diams.html">See the system approach <span aria-hidden="true">↗</span></a></div>
-        </article>
-      </div>
-      <p class="warm-proof-note">GetStudyTools and Suprema are real screenshots of sites you can open. The SonofIAM and DIAMS visuals are illustrations, not client screenshots. Individual roles, evidence and what remains unmeasured are explained in each case study.</p>
-      <div class="warm-inline-actions"><a href="work.html" class="btn btn--ghost">Explore our work ↗</a><a href="#showcase" class="warm-text-link">Try our interactive workflow examples ↗</a></div>
-    </div>
-  </section>
-
-    <section class="warm-process-section" id="process">
-  <div class="container warm-process-layout">
-    <div><p class="warm-eyebrow">The way we work</p><h2>Clear from the first conversation.<br><span class="warm-gradient">Supportive all the way through.</span></h2><p>We believe good work means knowing what happens next. We agree the scope, build in understandable steps, test the outcome and hand over what you need to use it.</p><a href="project-brief.html" class="btn btn--primary warm-btn">Let’s talk about your project ↗</a></div>
-    <ol class="warm-process-list">
-      <li><span>01</span><div><h3>Tell us what’s taking too much time</h3><p>Start wherever you are — a challenge, a spreadsheet, an idea or a website.</p></div></li>
-      <li><span>02</span><div><h3>We map a sensible way forward</h3><p>We review fit, agree deliverables, timing, responsibilities and cost before building.</p></div></li>
-      <li><span>03</span><div><h3>We build, show progress and test</h3><p>There are checkpoints for feedback, revisions and verification of the agreed result.</p></div></li>
-      <li><span>04</span><div><h3>You take it over, or we keep running it</h3><p>We show you how everything works and hand it over. Or we <a class="warm-text-link" href="online-presence.html">look after it every month</a>.</p></div></li>
-    </ol>
+ <div class="warm-welcome-card" id="picker" data-hide-bar>
+  <h2 id="picker-title">Which one sounds like you?</h2>
+  <div class="pick-options" role="group" aria-labelledby="picker-title">
+   <button type="button" aria-pressed="true" data-pick="online">People can’t find me online</button>
+   <button type="button" aria-pressed="false" data-pick="admin">We do everything by hand</button>
+   <button type="button" aria-pressed="false" data-pick="replies">I answer the same questions all day</button>
+   <button type="button" aria-pressed="false" data-pick="money">I can’t tell where my money goes</button>
+   <button type="button" aria-pressed="false" data-pick="other">Something else</button>
   </div>
-</section>
-
-    <section class="newsletter-section" id="newsletter">
-      <div class="container">
-        <div class="newsletter-card reveal-up">
-          <div class="newsletter-card__content">
-            <div class="section-kicker"><span class="pulse-dot" aria-hidden="true"></span>Practical Insights</div>
-            <h2 class="section-heading" style="margin-bottom:10px">Useful ideas for <span class="grad-text">easier workdays.</span></h2>
-            <p class="newsletter-card__sub">Occasional practical notes on reporting, automation and web systems. Subscribe to receive updates; you can opt out by contacting us.</p>
-          </div>
-          <div class="newsletter-card__form">
-            <form id="subscribe-form" novalidate>
-              <div class="inline-row">
-                <label for="sub-email" class="sr-only">Email Address</label>
-                <input type="email" id="sub-email" name="email" placeholder="Enter your email address" autocomplete="email" required>
-                <button type="submit" class="btn btn--primary">Subscribe</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="warm-ceo" id="ceo" aria-labelledby="ceo-title">
-      <div class="container warm-ceo-grid">
-        <a href="ayoleyi.html" class="warm-ceo-photo" tabindex="-1" aria-hidden="true"><img src="img/ayoleyi.webp" width="617" height="772" alt="" loading="lazy" decoding="async"></a>
-        <div>
-          <h2 id="ceo-title">Meet our CEO</h2>
-          <p class="warm-ceo-name"><a href="ayoleyi.html">Ayoleyi Gbenga-Ayodeji Marvelous</a></p>
-          <p>Ayoleyi is a data analyst and web developer in Lagos, and the person you’ll talk to when you message us.</p>
-          <div class="warm-ceo-actions"><a href="https://wa.me/2349061367007?text=Hello%20Ayoleyi%2C%20I%20found%20you%20on%20the%20Marvelous%20Ascent%20website.%20My%20business%20is%3A%20" class="btn btn--primary warm-btn" target="_blank" rel="noopener noreferrer">Message Ayoleyi on WhatsApp</a><a href="ayoleyi.html" class="btn btn--ghost warm-btn-soft">More about Ayoleyi</a></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact-section" id="contact">
-      <div class="container contact-grid">
-        <div class="contact-left reveal-up">
-          <div class="section-kicker"><span class="pulse-dot" aria-hidden="true"></span>Let's Talk</div>
-          <h2 class="section-heading" style="--d:.06s">You can start with <span class="grad-text">a simple hello.</span></h2>
-          <p class="contact-left__sub">Tell us what has been on your mind. No jargon, no perfect brief required. We can talk through the next step together.</p>
-          <p class="warm-contact-prompt"><a href="project-brief.html" class="warm-text-link">Want to tell us a little more? Use the guided project brief ↗</a></p>
-          <div class="contact-links"><a href="mailto:meet.ayoleyi@gmail.com">meet.ayoleyi@gmail.com</a><a href="https://wa.me/2349061367007">WhatsApp: +234 906 136 7007</a><a href="tel:+2349061367007">Call +234 906 136 7007</a></div>
-        </div>
-        <div class="contact-right reveal-up" style="--d:.12s">
-          <form id="contact-form" class="contact-form">
-            <div class="field"><label for="c-name">Name</label><input type="text" id="c-name" name="name" placeholder="Your full name" required></div>
-            <div class="field"><label for="c-email">Business Email</label><input type="email" id="c-email" name="email" placeholder="you@company.com" required></div>
-            <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" rows="5" placeholder="Tell us about your goals..." required></textarea></div>
-            <p class="footer-copy">This opens your email app. Review the draft and press Send there; this site does not send the message automatically.</p>
-            <button type="submit" class="btn btn--primary btn--full">Prepare My Message →</button>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <a href="#" class="logo brand-lockup"><span class="brand-lockup__mark" aria-hidden="true">[MA]</span><span class="brand-lockup__name">Marvelous Ascent</span></a>
-      <p class="footer-copy"><a href="services.html">Services</a> · <a href="work.html">Our Work</a> · <a href="ayoleyi.html">Meet our CEO</a> · <a href="project-brief.html">Start a Project</a> · <a href="privacy.html">Privacy</a> · © 2026 Marvelous Ascent</p>
-    </div>
-  </footer>
-
-  <div class="success-toast" id="success-toast" role="status" aria-live="polite">
-    <span class="success-toast__icon" aria-hidden="true">✓</span>
-    <span class="success-toast__msg" id="toast-msg">Done!</span>
-    <button class="success-toast__close" id="toast-close" aria-label="Dismiss">✕</button>
+  <div class="pick-answer" aria-live="polite">
+   <p id="pick-reply">We’ll build you a website, put you on Google and Google Maps, and keep it all running.</p>
+   <a class="ma-link" id="pick-link" href="online-presence.html">See a sample monthly report</a>
   </div>
+  <div class="pick-send">
+   <p class="pick-label">Your message to us</p>
+   <p class="pick-message" id="pick-message" aria-live="polite">Hello Marvelous Ascent. People can’t find my business online. Can you help?</p>
+   <a class="ma-button ma-wa" id="pick-send" href="https://wa.me/2349061367007?text=Hello%20Marvelous%20Ascent.%20People%20can%E2%80%99t%20find%20my%20business%20online.%20Can%20you%20help%3F" target="_blank" rel="noopener noreferrer">Send this on WhatsApp</a>
+   <p class="pick-note">You can change the words before you send it.</p>
+  </div>
+ </div>
+</div></section>
 
-  <script src="analytics.js" defer></script>
-  <script src="showcase.js" defer></script>
-  <script src="ui-scripts.js" defer></script>
+<section class="home-section home-section--soft" id="problems" aria-labelledby="offers-title"><div class="ma-container">
+ <h2 id="offers-title">What we can do for you</h2>
+ <div class="offers">
+  <article class="offer">
+   <a class="offer-picture ma-shot" href="online-presence.html" tabindex="-1" aria-hidden="true"><img src="work/img/monthly-report.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></a>
+   <div><h3>Get you online, and keep you there</h3><p>Your own website, business email, and a place on Google Search and Google Maps. Every month you get one short report, like this sample.</p><a class="ma-button ma-button--outline" href="online-presence.html">See what we handle</a></div>
+  </article>
+  <article class="offer">
+   <a class="offer-picture offer-picture--chat ma-shot" href="services/chat-bots.html" tabindex="-1" aria-hidden="true"><span class="live-chat" id="live-chat">
+    <span class="lc-head"><span class="lc-dot"></span>Butter Lane Bakery<span class="ma-sample">Sample</span></span>
+    <span class="lc-you">How much is chocolate cake? Una dey open?</span>
+    <span class="lc-bot"><span>10 inch is ₦28,000. Yes, we’re open until 7pm.</span></span>
+    <span class="lc-you lc-later" style="--at:.15s">Okay, I want 2</span>
+    <span class="lc-bot lc-later" style="--at:1.3s"><span class="lc-typing"><i></i><i></i><i></i></span><span>Will you collect it, or should we deliver?</span></span>
+    <span class="lc-picks lc-later" style="--at:1.55s"><span>I’ll collect it</span><span>Deliver, ₦2,500</span></span>
+   </span></a>
+   <div><h3>Answer your customers for you</h3><p>A bot that replies, takes orders and sends photos and videos on WhatsApp, Telegram, Instagram or Messenger. You can step in at any time.</p><a class="ma-button ma-button--outline" href="services/chat-bots.html">See what the bot does</a></div>
+  </article>
+  <article class="offer">
+   <a class="offer-picture ma-shot" href="money-tracker.html" tabindex="-1" aria-hidden="true"><img src="work/img/money-tracker.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></a>
+   <div><h3>Show you where your money goes</h3><p>One record of every sale, payment and expense, so you can see who owes you and where money is leaking. There’s a sample you can try now.</p><a class="ma-button" href="money-tracker.html">Try the money tracker</a></div>
+  </article>
+ </div>
+ <div class="offers-more" id="services"><h3>We also help with</h3>
+  <ul><li><a href="services/workflow-automation.html">Admin done by hand</a></li><li><a href="services/commerce-conversion.html">Selling online</a></li><li><a href="services/seo-visibility.html">Showing up on Google</a></li><li><a href="services/advertising-optimisation.html">Adverts</a></li><li><a href="services/market-research.html">Market research</a></li><li><a href="services.html">All eight services</a></li></ul>
+ </div>
+</div></section>
+
+<!-- A small example people can try. Everything in it is made up, and it says so. -->
+<section class="home-section showcase-section" id="showcase" aria-labelledby="showcase-title"><div class="ma-container showcase-grid">
+ <div class="showcase-intro">
+  <h2 id="showcase-title">See what you’d get</h2>
+  <p>Pick an example. Yours would show your own business.</p>
+  <div class="showcase-tabs" role="tablist" aria-label="Examples">
+   <button type="button" class="showcase-tab" role="tab" id="showcase-tab-reporting" data-showcase="reporting" aria-selected="true" aria-controls="showcase-panel" tabindex="0">Your team’s week</button>
+   <button type="button" class="showcase-tab" role="tab" id="showcase-tab-automation" data-showcase="automation" aria-selected="false" aria-controls="showcase-panel" tabindex="-1">Requests from customers</button>
+   <button type="button" class="showcase-tab" role="tab" id="showcase-tab-web" data-showcase="web" aria-selected="false" aria-controls="showcase-panel" tabindex="-1">Your website’s month</button>
+  </div>
+ </div>
+ <div class="showcase-preview" role="tabpanel" id="showcase-panel" aria-labelledby="showcase-tab-reporting" tabindex="0">
+  <div class="showcase-head"><div><h3 id="showcase-app-title">This week’s jobs</h3><p id="showcase-preview-caption">One page instead of five spreadsheets</p></div><span class="ma-sample">SAMPLE DATA</span></div>
+  <dl class="showcase-kpis">
+   <div><dt id="showcase-kpi-label-0">Jobs this week</dt><dd id="showcase-kpi-value-0">25</dd></div>
+   <div><dt id="showcase-kpi-label-1">Finished</dt><dd id="showcase-kpi-value-1">18</dd></div>
+   <div><dt id="showcase-kpi-label-2">Stuck</dt><dd id="showcase-kpi-value-2">2</dd></div>
+  </dl>
+  <h4 id="showcase-chart-title">Where the jobs are</h4>
+  <div class="showcase-chart-rows" id="showcase-chart-rows">
+   <div class="showcase-chart-row"><span>Finished</span><strong>18</strong><div class="showcase-track"><i style="width:72%"></i></div></div>
+   <div class="showcase-chart-row"><span>Being done</span><strong>5</strong><div class="showcase-track"><i style="width:20%"></i></div></div>
+   <div class="showcase-chart-row"><span>Stuck</span><strong>2</strong><div class="showcase-track"><i style="width:8%"></i></div></div>
+  </div>
+  <p class="showcase-insight"><strong>What to do next:</strong> <span id="showcase-insight-text">Two jobs are stuck. Agree who will follow them up.</span></p>
+  <p class="showcase-foot"><span id="showcase-update" role="status">The team and its numbers are made up.</span> <a class="ma-link" id="showcase-service-link" href="services/data-analytics.html">See how we set up your records</a></p>
+ </div></div></section>
+
+<section class="home-section home-section--soft" id="work" aria-labelledby="work-title"><div class="ma-container">
+ <h2 id="work-title">Things we’ve built</h2>
+ <ul class="home-work">
+  <li><a href="work/getstudytools.html"><span class="ma-shot"><img src="work/img/getstudytools-home.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></span><h3>GetStudyTools</h3></a><p>Our own website, with 25 free tools for students. No sign-up, and light enough for a cheap phone on slow data.</p></li>
+  <li><a href="work/sonofiam.html"><span class="ma-shot"><img src="work/img/sonofiam-home.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></span><h3>SonofIAM</h3></a><p>An artist’s website and online shop. Artwork © SonofIAM.</p></li>
+  <li><a href="work/suprema.html"><span class="ma-shot"><img src="work/img/suprema-kiosk.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></span><h3>Suprema demo</h3></a><p>A shop, front desk and staff dashboard for a livestock business. It uses sample data, and no real money moves.</p></li>
+ </ul>
+ <p class="home-more"><a class="ma-link" href="work.html">See all our work</a> <a class="ma-link" href="work/diams.html">Read about DIAMS, a 12-sheet tracker for a busy team</a></p>
+</div></section>
+
+<section class="home-section" id="process" aria-labelledby="process-title"><div class="ma-container">
+ <h2 id="process-title">What happens when you message us</h2>
+ <ol class="ma-steps">
+  <li><strong>You tell us what you need</strong><p>In your own words. One sentence is enough to start.</p></li>
+  <li><strong>We send a plan and a price</strong><p>It’s in writing, so you know what you’ll get and what it costs before you agree.</p></li>
+  <li><strong>We build it and show you how it works</strong><p>Then you run it yourself, or <a class="ma-link" href="online-presence.html">we look after it every month</a>.</p></li>
+ </ol>
+</div></section>
+
+<section class="home-section home-section--soft" id="contact"><div class="ma-container home-contact">
+ <div class="warm-ceo" id="ceo" aria-labelledby="ceo-title">
+  <a class="warm-ceo-photo" href="ayoleyi.html" tabindex="-1" aria-hidden="true"><img src="img/ayoleyi.webp" width="617" height="772" alt="" loading="lazy" decoding="async"></a>
+  <div><h2 id="ceo-title">Meet our CEO</h2>
+  <p><strong>Ayoleyi Gbenga-Ayodeji Marvelous</strong> is a data analyst and web developer in Lagos, and the person you’ll talk to when you message us.</p>
+  <p><a class="ma-link" href="ayoleyi.html">More about Ayoleyi</a></p></div>
+ </div>
+ <form id="contact-form" class="home-form" data-hide-bar>
+  <h2>You have enough on your plate. Let’s make work feel lighter.</h2>
+  <div class="ma-field"><label for="c-name">Your name</label><input type="text" id="c-name" name="name" autocomplete="name" autocapitalize="words" maxlength="80" required></div>
+  <div class="ma-field"><label for="c-msg">What does your business need?</label><textarea id="c-msg" name="message" rows="4" maxlength="1200" required placeholder="For example: I sell shoes in Yaba and I want people to order online."></textarea></div>
+  <div class="ma-actions"><button type="submit" class="ma-button ma-wa" value="whatsapp">Send on WhatsApp</button><button type="submit" class="ma-button ma-button--outline" value="email">Send by email</button></div>
+  <p class="pick-note" id="contact-status" role="status">This opens WhatsApp or your email app with your message ready. Nothing reaches us until you press Send there.</p>
+  <p class="home-direct">Or <a class="ma-link" href="tel:+2349061367007">call 0906 136 7007</a>, or email <a class="ma-link" href="mailto:meet.ayoleyi@gmail.com">meet.ayoleyi@gmail.com</a></p>
+ </form>
+</div></section>
+
+<section class="home-news" id="newsletter" aria-labelledby="news-title"><div class="ma-container">
+ <div><h2 id="news-title">Get useful tips by email</h2><p>Short notes on websites, records and saving time, sent now and then. Email us any time to stop them.</p></div>
+ <form id="subscribe-form"><label for="sub-email" class="sr-only">Your email address</label><input type="email" id="sub-email" name="email" placeholder="Your email address" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required><button type="submit" class="ma-button ma-button--outline">Sign up</button><p id="subscribe-status" role="status"></p></form>
+</div></section>
+</main>
+<footer class="ma-footer"><div class="ma-container ma-footer-content">
+ <div><a href="index.html" class="ma-logo brand-lockup"><span class="brand-lockup__mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8.2 25V14.6L14.4 20.8L23.8 9.8V25"/></svg></span><span class="brand-lockup__name">Marvelous Ascent</span></a><p>Websites, chat bots and clear records for businesses, looked after for you. Based in Lagos.</p><div class="ma-footer-contact"><a href="https://wa.me/2349061367007" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="tel:+2349061367007">Call 0906 136 7007</a><a href="mailto:meet.ayoleyi@gmail.com">Email us</a></div></div>
+ <div class="ma-footer-links"><a href="services.html">Services</a><a href="online-presence.html">Online presence</a><a href="work.html">Our work</a><a href="money-tracker.html">Money tracker demo</a><a href="ayoleyi.html">Meet our CEO</a><a href="project-brief.html">Start a project</a><a href="privacy.html">Privacy</a></div>
+</div><div class="ma-container ma-copyright">© 2026 Marvelous Ascent</div>
+<div class="ma-bar"><a class="ma-button ma-wa" href="https://wa.me/2349061367007?text=Hello%20Marvelous%20Ascent%2C%20I%20found%20your%20website.%20My%20business%20is%3A%20" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></div>
+</footer>
 </body>
 </html>

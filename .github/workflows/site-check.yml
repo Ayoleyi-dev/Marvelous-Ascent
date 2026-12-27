@@ -20,12 +20,16 @@ jobs:
         run: |
           node --check ui-scripts.js
           node --check doc-processing.js
+          node --check home.js
+          node --check demos.js
+          node --check money-tracker.js
           node --check site-navigation.js
           node --check project-brief.js
           node --check showcase.js
           node --check analytics.js
           node --check scripts/check-layout.mjs
           node --check scripts/generate-services.mjs
+          node --check scripts/site-shell.mjs
       - name: Verify generated service pages
         run: node scripts/generate-services.mjs --check
       - name: Check site structure and references

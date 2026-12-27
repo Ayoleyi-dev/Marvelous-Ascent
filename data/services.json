@@ -2,38 +2,39 @@
   {
     "slug": "data-analytics",
     "title": "Data & Analytics",
+    "plain": "See your sales, stock and money in one place",
+    "glow": "in one place",
     "label": "Business Data Infrastructure",
     "status": "Available to scope",
-    "audience": "Teams working across spreadsheets, reports and disconnected data",
-    "summary": "Bring reporting into one reliable view, from cleaner source files to KPI dashboards that explain what is happening.",
+    "audience": "Shops and teams whose numbers live in different notebooks, sheets and chats",
+    "summary": "We bring your sales, spending and stock into one record, and turn it into reports that are easy to read.",
     "symptoms": [
       "Monthly reports take too long to prepare",
-      "Different teams use conflicting versions of the same metric",
-      "Decisions depend on manually combining spreadsheets",
+      "Two people give two different answers for the same number",
+      "You combine spreadsheets by hand before every decision",
       "Money comes in and goes out, but you can’t say where it went"
     ],
     "includes": [
-      "Data-source review and KPI definition",
-      "Cleaning and validation rules for spreadsheets or SQL data",
-      "Management reporting dashboards and control workbooks",
-      "Records of money coming in and going out that show where it’s leaking",
-      "Documentation and handover for ongoing reporting"
+      "One record of every sale, payment and expense, that shows where money is leaking",
+      "Your old spreadsheets cleaned, with checks that catch mistakes",
+      "Reports and dashboards you can read quickly",
+      "Notes that explain how it works, so you can keep it going"
     ],
     "steps": [
       [
-        "Discover",
-        "Review your reports, sources, definitions and decision needs."
+        "Look",
+        "We go through the records you have and what you need to know."
       ],
       [
-        "Design & build",
-        "Prepare a model, checks and decision-focused reports."
+        "Build",
+        "We set up the record, the checks and the reports."
       ],
       [
         "Hand over",
-        "Validate with stakeholders, document the logic and agree refresh ownership."
+        "You check it against your own numbers, and we show you how to keep it up to date."
       ]
     ],
-    "tools": "Excel, Google Sheets, SQL, Python and Power BI, selected to fit the scope",
+    "tools": "Excel, Google Sheets, SQL, Python and Power BI, chosen to fit the job",
     "evidence": {
       "type": "Sample",
       "title": "One week at a made-up bakery",
@@ -42,7 +43,7 @@
       "image": {
         "src": "../work/img/money-sample.webp",
         "width": 1280,
-        "height": 1737,
+        "height": 2888,
         "alt": "A one-page summary with money in, money out and what’s left, then who hasn’t paid and what stock is missing, a pie chart of where the money went, a bar chart of money in for each day, and a list of costs.",
         "caption": "Tap the picture to see it full size."
       },
@@ -55,76 +56,80 @@
       ],
       [
         "Can you work with my existing spreadsheets?",
-        "Yes. We start by assessing your current files and agreeing which fields and metrics need to be trustworthy."
+        "Yes. We look at the files you have, then agree which numbers have to be right."
       ],
       [
-        "Will the dashboard update automatically?",
-        "That depends on the sources, access and budget. Refresh and automation are defined during scoping."
+        "Will the reports update by themselves?",
+        "That depends on the tools you use and your budget. We agree it with you before we start."
       ],
       [
-        "Who owns the outputs?",
-        "Ownership, access and handover arrangements are agreed in writing before a project begins."
+        "Who owns the work?",
+        "We agree in writing who owns it, who can open it and how it’s handed over, before we start."
       ]
     ]
   },
   {
     "slug": "workflow-automation",
     "title": "Workflow Automation",
+    "plain": "Stop doing the same admin by hand",
+    "glow": "by hand",
     "label": "Automation & Digital Operations",
     "status": "Available to scope",
-    "audience": "Operations teams repeating the same administrative work",
-    "summary": "Connect forms, spreadsheets, reporting and notifications so routine steps require less manual attention.",
+    "audience": "Teams that repeat the same admin every day",
+    "summary": "We connect your forms, spreadsheets and messages, so routine steps take less of your team’s time.",
     "symptoms": [
-      "The same details are copied between tools",
-      "Requests get lost between inboxes and spreadsheets",
-      "Recurring reports require manual reminders and exports"
+      "The same details are copied from one place to another",
+      "Requests get lost between messages and spreadsheets",
+      "Someone has to remember to send every report"
     ],
     "includes": [
-      "Workflow mapping and control-point review",
-      "Google Sheets and Apps Script automations where appropriate",
-      "Notifications, validation and approval checkpoints",
-      "Test cases, failure handling and operating notes"
+      "A simple map of the task, and who does what",
+      "Forms, Google Sheets and messages connected where it makes sense",
+      "Reminders, and a person’s approval where it matters",
+      "Tests, a plan for when something fails, and written instructions"
     ],
     "steps": [
       [
         "Map",
-        "Identify each trigger, handoff, owner and exception."
+        "We write down each step, who does it and what can go wrong."
       ],
       [
-        "Pilot",
-        "Build one manageable flow and test sample and failure cases."
+        "Try one",
+        "We automate one task and test it, including when it fails."
       ],
       [
-        "Operate",
-        "Document ownership, monitoring and recovery steps."
+        "Run",
+        "You get instructions, and we agree who keeps an eye on it."
       ]
     ],
-    "tools": "Google Apps Script, Python, spreadsheets, APIs and suitable workflow integrations",
+    "tools": "Google Apps Script, Python, spreadsheets and connections between your apps",
     "evidence": {
-      "type": "Relevant experience",
-      "title": "Operational tracker work",
-      "description": "Experience with recurring KPI reporting and master trackers informs the approach. No unverified time savings are claimed.",
-      "href": "../index.html#contact"
+      "type": "Related experience",
+      "title": "A 12-sheet tracker for a busy team",
+      "description": "We have built trackers and regular reports for daily operations, and that work shapes how we automate. We don’t claim time savings we haven’t measured.",
+      "href": "../work/diams.html",
+      "action": "Read about the tracker"
     },
     "faqs": [
       [
         "Do I need to change all my tools?",
-        "Usually not. We evaluate your current tools first and suggest integration before replacement."
+        "Usually not. We look at what you use now, and try to connect it before we suggest replacing anything."
       ],
       [
-        "What happens when an automation fails?",
-        "The specification includes alerting, a human fallback and ownership where the integration supports it."
+        "What happens when something fails?",
+        "We plan for it. You get an alert where your tools allow it, and we agree who steps in."
       ],
       [
-        "Will you automate sensitive decisions?",
-        "High-impact workflows need explicit approvals, access controls and human review before deployment."
+        "Do you automate big decisions?",
+        "Not on their own. Anything that matters needs a person’s approval, and limits on who can change it."
       ]
     ]
   },
   {
     "slug": "chat-bots",
     "title": "Chat Bots & Automatic Messages",
-    "tagline": ", with a person one tap away.",
+    "plain": "Answer customers, even while you sleep",
+    "glow": "while you sleep",
     "label": "Customer Messaging",
     "status": "Available to scope",
     "audience": "Shops and service businesses that answer customers on their phones all day",
@@ -161,6 +166,13 @@
       "title": "A bot for a made-up bakery",
       "action": "Ask to see it on WhatsApp",
       "description": "Our demo runs on Telegram and WhatsApp. It answers questions, takes orders, sends photos and videos, and passes anything else to the owner. The bakery isn’t real, and no real money moves. Message us and we’ll show you.",
+      "image": {
+        "src": "../work/img/chat-bot.webp",
+        "width": 1280,
+        "height": 800,
+        "alt": "A chat with the bakery’s bot. A customer asks the price of a chocolate cake and whether the shop is open. The bot answers both, takes an order for 2 cakes and asks if they want delivery.",
+        "caption": "A chat with our demo bot."
+      },
       "href": "https://wa.me/2349061367007?text=Hello%2C%20please%20show%20me%20the%20chat%20bot%20demo."
     },
     "faqs": [
@@ -185,141 +197,149 @@
   {
     "slug": "web-presence",
     "title": "Web & Online Presence",
+    "plain": "Get a website that explains your business",
+    "glow": "your business",
     "label": "Web and Digital Presence",
     "status": "Available to scope",
     "audience": "Founders, businesses and creators who need a credible online home",
-    "summary": "Build a clear, accessible website that explains what you offer and makes the next step easy for visitors.",
+    "summary": "We build you a clear website that works on every phone, says what you offer and makes the next step easy.",
     "symptoms": [
-      "Visitors cannot quickly understand your offer",
-      "An outdated site does not reflect your work",
-      "Contact, payments or analytics are disconnected"
+      "Visitors can’t tell what you offer",
+      "Your website is old and doesn’t look like your work",
+      "Your contact details, payments and visitor numbers aren’t connected"
     ],
     "includes": [
-      "Site structure, messaging and responsive design",
-      "Landing pages, business websites or scoped commerce flows",
+      "The pages planned and the words written with you",
+      "A website that fits phones, tablets and computers, or an online shop",
       "WhatsApp, call and enquiry links, with visits counted from the first day",
-      "Launch checks, then a clear handover or monthly care"
+      "A final check before launch, then a clear handover or monthly care"
     ],
     "steps": [
       [
         "Plan",
-        "Agree content, pages, platform and key visitor journeys."
+        "We agree the pages, the words and what you want visitors to do."
       ],
       [
-        "Create",
-        "Build responsive pages, integrate agreed services and test the experience."
+        "Build",
+        "We make the pages, connect what you need and try it on real phones."
       ],
       [
         "Launch",
-        "Review accessibility, tracking, security settings and handover."
+        "We check it once more, put it live and show you how it works."
       ]
     ],
-    "tools": "HTML, CSS, JavaScript and project-appropriate hosting or commerce platforms",
+    "tools": "HTML, CSS, JavaScript, and hosting or online shop tools that suit the job",
     "evidence": {
       "type": "Delivered work",
       "title": "SonofIAM website",
-      "description": "The SonofIAM digital experience is a delivered web project. We do not attribute unmeasured revenue or conversion improvements to it.",
-      "href": "https://www.sonofiam.com/"
+      "description": "An artist’s website and online shop that we built. We don’t claim any sales figures for it.",
+      "href": "https://www.sonofiam.com/",
+      "action": "Visit SonofIAM"
     },
     "faqs": [
       [
-        "Can you work on an existing website?",
-        "Yes. We can review an existing site and define a focused improvement scope."
+        "Can you work on the website I already have?",
+        "Yes. We look at it first, then agree what to improve."
       ],
       [
         "Do you provide ongoing hosting?",
         "Yes. We can host the website, keep it updated and backed up, fix problems and send you a monthly report. The accounts stay in your name."
       ],
       [
-        "Will I be able to update my own content?",
-        "We discuss content editing and handover needs before choosing the website architecture."
+        "Will I be able to change things myself?",
+        "Tell us before we build if you want to, so we choose a setup that lets you."
       ]
     ]
   },
   {
     "slug": "commerce-conversion",
     "title": "Commerce & Conversion",
+    "plain": "Make it easier for people to order and pay",
+    "glow": "order and pay",
     "label": "Commerce and Conversion",
     "status": "Scoped pilot / enquiry",
-    "audience": "Stores and service businesses with fragmented enquiry or checkout journeys",
-    "summary": "Map the steps from a visitor’s interest to a completed enquiry or purchase, then improve the weakest handoffs.",
+    "audience": "Shops and service businesses that take orders or enquiries online",
+    "summary": "We follow the steps from a visitor’s interest to a finished order, then fix the places where people give up.",
     "symptoms": [
-      "Customers encounter confusing checkout steps",
-      "Orders and stock updates need repetitive reconciliation",
-      "Traffic cannot be tied to completed enquiries or sales"
+      "Customers get confused at checkout",
+      "Orders and stock have to be matched by hand",
+      "You can’t tell which visitors ended up buying"
     ],
     "includes": [
-      "Conversion journey review and basic event plan",
-      "Scoped checkout, forms or product-page improvements",
-      "Order-tracking and operational handoff design",
-      "A measurement and validation checklist"
+      "A review of the steps from first visit to finished order",
+      "Better checkout, forms or product pages",
+      "A clear way to track orders and pass them to your team",
+      "A checklist to see whether the changes worked"
     ],
     "steps": [
       [
-        "Audit",
-        "Map the current journey, integrations and failure points."
+        "Check",
+        "We follow the steps a customer takes and note where they get stuck."
       ],
       [
-        "Prioritise",
-        "Agree realistic changes and the metrics that could validate them."
+        "Choose",
+        "We agree which fixes come first and how we’ll measure them."
       ],
       [
-        "Pilot",
-        "Implement a small release and verify it before expanding."
+        "Try",
+        "We release a small change and check it before doing more."
       ]
     ],
-    "tools": "Analytics, spreadsheets and selected ecommerce or payment integrations",
+    "tools": "Website analytics, spreadsheets, and online shop or payment tools",
     "evidence": {
-      "type": "Relevant web foundation",
-      "title": "SonofIAM digital storefront experience",
-      "description": "Our web project includes digital-commerce foundations; verified conversion outcomes are not yet published.",
-      "href": "https://www.sonofiam.com/"
+      "type": "Related work",
+      "title": "The SonofIAM online shop",
+      "description": "We built this artist’s website and shop. We haven’t published any results about its sales.",
+      "href": "https://www.sonofiam.com/",
+      "action": "Visit SonofIAM"
     },
     "faqs": [
       [
-        "Can you guarantee a conversion lift?",
-        "No. We can recommend and test improvements, but results depend on traffic, audience and implementation."
+        "Can you guarantee more sales?",
+        "No. We suggest changes and test them, but results depend on your visitors and what you sell."
       ],
       [
-        "Do you handle customer payment details?",
-        "Any payment work should use appropriate hosted provider flows. We do not request raw card details."
+        "Do you handle card details?",
+        "No. Card payments go through a payment company, and we never ask for card numbers."
       ],
       [
-        "What is a sensible first milestone?",
-        "A checkout or enquiry-journey audit with agreed high-priority fixes."
+        "What should we do first?",
+        "We check how people buy or ask for something on your site, and agree a short list of what to fix first."
       ]
     ]
   },
   {
     "slug": "seo-visibility",
     "title": "SEO & AI Visibility",
+    "plain": "Help people find you on Google",
+    "glow": "on Google",
     "label": "SEO and AI Visibility",
     "status": "Available to scope",
-    "audience": "Teams that want people to find accurate information about their business",
-    "summary": "Create a technically clear site and useful service content that search engines and people can understand.",
+    "audience": "Businesses that want people to find the right details about them",
+    "summary": "We make your pages clear to Google, Bing and AI search, and to the people who read them.",
     "symptoms": [
-      "Important pages are difficult to discover",
-      "Search results show outdated descriptions",
-      "Content is inconsistent across key pages"
+      "Your most important pages don’t show up",
+      "Google shows old details about you",
+      "Your pages say different things about the same service"
     ],
     "includes": [
-      "Technical site and content structure review",
-      "Page titles, metadata and internal linking",
-      "Sitemap, indexability and basic structured-content plan",
+      "A check of your website and how Google sees it",
+      "Clear page titles, descriptions and links between pages",
+      "A list of your pages that search engines can read",
       "Google Search Console and Bing Webmaster Tools set up in your name"
     ],
     "steps": [
       [
-        "Inspect",
-        "Check public pages, crawl signals and service messaging."
+        "Check",
+        "We look at your pages the way Google does."
       ],
       [
-        "Improve",
-        "Prioritise on-page content, metadata and navigation."
+        "Fix",
+        "We improve the words, titles and links that matter most."
       ],
       [
-        "Measure",
-        "Agree a baseline and monitor changes without promising rankings."
+        "Watch",
+        "We note where you started and follow what changes. We never promise a position."
       ]
     ],
     "tools": "Google Search Console, Bing Webmaster Tools, Google Business Profile and website analytics",
@@ -327,128 +347,135 @@
       "type": "Our own product",
       "title": "GetStudyTools on Google and Bing",
       "description": "We added our own website to Google Search Console and Bing Webmaster Tools, with its list of pages. It is new, so we do not claim any rankings yet.",
-      "href": "../work/getstudytools.html"
+      "href": "../work/getstudytools.html",
+      "action": "Read about GetStudyTools"
     },
     "faqs": [
       [
-        "Can you guarantee first-page rankings?",
-        "No. Search results are controlled by search engines and competition changes."
+        "Can you put me on the first page of Google?",
+        "Nobody can promise that. Google decides, and your competitors change too."
       ],
       [
-        "Do you create content?",
-        "Content outlines and selected copywriting can be included in a separately agreed scope."
+        "Do you write the content?",
+        "We can plan pages and write some of them. We agree how much before we start."
       ],
       [
-        "What about AI search results?",
-        "We focus on accurate, accessible, well-structured public information rather than promises of inclusion."
+        "What about ChatGPT and other AI tools?",
+        "We make your public information correct, clear and easy to read. We can’t promise that an AI tool will mention you."
       ]
     ]
   },
   {
     "slug": "advertising-optimisation",
     "title": "Advertising & Campaign Optimisation",
+    "plain": "Know what your adverts bring in",
+    "glow": "bring in",
     "label": "Paid Advertising",
     "status": "Exploratory / enquiry",
-    "audience": "Teams ready to measure campaign outcomes instead of relying on reach alone",
-    "summary": "Plan campaigns around a measurable business objective, a clear budget and reliable conversion tracking.",
+    "audience": "Businesses that pay for adverts and want to know what they bring in",
+    "summary": "We plan adverts around one goal and a clear budget, then track what they really bring in.",
     "symptoms": [
-      "Spend is reported without business outcomes",
-      "Campaign links and attribution are inconsistent",
-      "There is no repeatable campaign review process"
+      "You know what you spent, but not what you got",
+      "Your links don’t show which advert worked",
+      "Nobody looks back at what happened"
     ],
     "includes": [
-      "Campaign measurement and tagging plan",
-      "KPI definitions, reporting template and review cadence",
-      "Creative and audience-testing hypotheses",
-      "Budget and account-control recommendations"
+      "A plan for measuring each advert",
+      "A simple report, and dates to go through it",
+      "Ideas to test, for pictures, words and audiences",
+      "Advice on budget and who controls the accounts"
     ],
     "steps": [
       [
-        "Define",
-        "Choose business goals, authorised access and baseline measurements."
+        "Decide",
+        "We agree the goal and note where you’re starting from."
       ],
       [
         "Prepare",
-        "Set tracking and a test plan with clear spending limits."
+        "We set up tracking and a test with a clear spending limit."
       ],
       [
         "Review",
-        "Evaluate results and document what should change next."
+        "We look at the results and write down what to change."
       ]
     ],
-    "tools": "Campaign-platform reports, analytics and spreadsheets, subject to platform access",
+    "tools": "Reports from the advert apps you use, website analytics and spreadsheets",
     "evidence": {
-      "type": "No published client results",
-      "title": "Enquiry-led service",
-      "description": "Campaign management is not presented here as a proven retainer service. We scope measurement or a pilot before making delivery commitments.",
-      "href": "../index.html#contact"
+      "type": "No client results yet",
+      "title": "What we can show you",
+      "description": "We don’t have advert results to show you yet, so we start with a small trial and agree how to measure it first.",
+      "href": "../index.html#contact",
+      "action": "Talk it through"
     },
     "faqs": [
       [
-        "Do you promise a return on ad spend?",
-        "No. Any assumptions, budgets and success measures must be agreed before testing."
+        "Do you promise I’ll make my money back?",
+        "No. We agree the budget and what counts as success before we test anything."
       ],
       [
-        "Who pays the advertising budget?",
-        "Ad spend remains separate from any agency fee and should stay under client-controlled accounts."
+        "Who pays for the adverts?",
+        "You do, separately from our fee, from an advert account you control."
       ],
       [
-        "Do you run long-term social management?",
-        "No ongoing social-community management is included unless a specific separate engagement is agreed."
+        "Do you run my social media pages?",
+        "Not as part of this. We can agree it as separate work."
       ]
     ]
   },
   {
     "slug": "market-research",
     "title": "Market Research & Surveys",
+    "plain": "Get the facts before you decide",
+    "glow": "before you decide",
     "label": "Market Research and Surveys",
     "status": "Available to scope",
-    "audience": "Businesses needing evidence before pricing, product or market decisions",
-    "summary": "Turn market questions into a defined research brief, traceable sources and decision-ready findings.",
+    "audience": "Businesses deciding on a price, a product or a new market",
+    "summary": "We turn your question about prices, customers or competitors into findings you can act on, with the sources shown.",
     "symptoms": [
-      "Pricing decisions are based on assumptions",
-      "Competitor information is scattered or unverified",
-      "Survey responses are collected but not analysed"
+      "Your prices are based on guesses",
+      "What you know about competitors is scattered or unchecked",
+      "You collected survey answers and never used them"
     ],
     "includes": [
-      "Research question, sampling and source plan",
-      "Market and competitor desk research",
-      "Survey design and basic data quality checks",
-      "Findings report with methods, limitations and recommendations"
+      "A clear question, and a plan for answering it",
+      "Research on your market and competitors",
+      "A survey, with checks on the quality of the answers",
+      "A report that says what we found, how we found it and what we’re not sure about"
     ],
     "steps": [
       [
-        "Frame",
-        "Agree the commercial question and evidence boundaries."
+        "Ask",
+        "We agree the question and what would count as an answer."
       ],
       [
         "Collect",
-        "Document sources, dates, definitions and checks."
+        "We write down every source, date and check."
       ],
       [
         "Report",
-        "Present patterns, uncertainties and practical next decisions."
+        "You get the patterns, the doubts and what we’d do next."
       ]
     ],
-    "tools": "Web research, spreadsheets, Python and survey tools as relevant",
+    "tools": "Web research, spreadsheets, Python and survey tools",
     "evidence": {
-      "type": "Research workstream",
-      "title": "Art-market pricing research",
-      "description": "Art-market pricing analysis provides an example of a research workflow; sources and findings are not published as a client outcome here.",
-      "href": "../index.html#contact"
+      "type": "Research we’ve done",
+      "title": "What art sells for",
+      "description": "We’ve researched prices in the art market. We haven’t published the sources or findings here, and it isn’t a client result.",
+      "href": "../index.html#contact",
+      "action": "Talk it through"
     },
     "faqs": [
       [
-        "Can you research international markets?",
-        "Yes, if the requested market, timeframe and available data can be scoped responsibly."
+        "Can you research other countries?",
+        "Yes, if there’s enough information for the country and dates you need."
       ],
       [
-        "Will you build and analyse surveys?",
-        "We can design a survey and analyse its responses, subject to consent and sample-quality limitations."
+        "Can you run a survey?",
+        "We can write the questions and study the answers. People have to agree to take part, and a small group can’t speak for everyone."
       ],
       [
-        "How will I know the data is reliable?",
-        "Reports should identify sources, assumptions, missing data and what cannot be concluded."
+        "How will I know the facts are right?",
+        "The report says where each fact came from, what we assumed and what we couldn’t find out."
       ]
     ]
   }

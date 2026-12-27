@@ -1,234 +1,75 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Marvelous Ascent — Web & Social Automation. High-converting web infrastructure combined with automated content syndication across all social platforms.">
-  <title>Web & Social Automation | Marvelous Ascent</title>
-  <link rel="icon" href="favicon.ico" sizes="48x48">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="brand.css">
-  <link rel="stylesheet" href="services.css">
-  <style>
-    /* ─── HERO & SIMULATOR STYLES ───────────────────────────── */
-    .ws-hero { position: relative; z-index: 1; padding: clamp(72px, 10vw, 120px) 0 clamp(60px, 8vw, 96px); }
-    
-    .omni-sim-wrapper { background: var(--bg-card); border: 1px solid var(--border-dim); border-radius: var(--r-xl); padding: clamp(24px, 4vw, 40px); margin-top: 50px; box-shadow: 0 30px 60px rgba(0,0,0,0.25); display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: stretch; }
-    @media (max-width: 800px) { .omni-sim-wrapper { grid-template-columns: 1fr; } }
-    
-    /* Terminal Console */
-    .sim-console { background: var(--bg-card-alt); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 20px; font-family: var(--f-mono); font-size: 12px; color: var(--text-dim); min-height: 240px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; position: relative; }
-    .sim-console::before { content: 'SYSTEM TERMINAL'; position: absolute; top: 0; left: 0; right: 0; padding: 8px 12px; background: rgba(0, 255, 102, 0.1); color: var(--green); font-size: 10px; letter-spacing: 0.1em; border-bottom: 1px solid var(--border); }
-    .console-inner { padding-top: 30px; }
-    .log-line { margin-top: 8px; opacity: 0; transform: translateY(10px); animation: fadeUp 0.3s forwards; line-height: 1.5; }
-    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
-    
-    /* Traffic Chart */
-    .sim-analytics { display: flex; flex-direction: column; justify-content: space-between; }
-    .chart-box { flex: 1; background: var(--bg-card-alt); border: 1px solid var(--border-dim); border-radius: var(--r-lg); padding: 20px; display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; margin-top: 16px; min-height: 180px; }
-    .t-bar { flex: 1; background: var(--border-dim); border-radius: 3px 3px 0 0; transform-origin: bottom; transition: transform 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 1s ease; }
-    .t-bar.is-spiking { background: var(--green); }
-    .t-bar.is-spiking:nth-child(n+5) { transform: scaleY(1.8); }
-    .t-bar.is-spiking:nth-child(n+8) { transform: scaleY(2.5); background: var(--orange); }
-
-    /* Text Colors */
-    .tc-blue { color: #3B82F6; } .tc-g { color: var(--green); } .tc-o { color: var(--orange); }
-  </style>
-  <meta property="og:image" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Marvelous Ascent: websites, data and automation, looked after for you"><meta name="twitter:card" content="summary_large_image">
-  <script src="analytics.js" defer></script>
+  <!-- shared head: edit scripts/site-shell.mjs -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var t=localStorage.getItem('ma_theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<meta name="theme-color" content="#F9FAF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090F0C" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Marvelous Ascent">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<!-- end of shared head -->
+<title>Post once demo | Marvelous Ascent</title>
+<meta name="description" content="Type one piece of news and see how it could look on your website, on WhatsApp and on Instagram.">
+<link rel="canonical" href="https://ayoleyi-dev.github.io/Marvelous-Ascent/web-social-automation.html">
+<meta property="og:title" content="Post once demo | Marvelous Ascent"><meta property="og:description" content="Type one piece of news and see how it could look on your website, on WhatsApp and on Instagram."><meta property="og:type" content="website"><meta property="og:url" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/web-social-automation.html">
+<meta property="og:image" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/img/share-emerald.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Marvelous Ascent: websites, chat bots and clear records, looked after for you"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="services.css"><link rel="stylesheet" href="demos.css">
+<script src="site-navigation.js" defer></script><script src="demos.js" defer></script><script src="analytics.js" defer></script>
 </head>
-<body>
-
-  <div class="cursor-dot" id="cursor-dot"></div>
-  <div class="cursor-outline" id="cursor-outline"></div>
-  <div class="bg-grid" aria-hidden="true"></div>
-
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="logo brand-lockup"><span class="brand-lockup__mark" aria-hidden="true">[MA]</span><span class="brand-lockup__name">Marvelous Ascent</span></a>
-      <nav class="primary-nav">
-        <a href="services.html" class="nav-link">All Services</a>
-        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Light/Dark Mode">☀️</button>
-      </nav>
-      <div style="display: flex; align-items: center; gap: 15px;" class="mobile-only">
-        <button id="mobile-theme-toggle" class="theme-toggle" aria-label="Toggle Light/Dark Mode">☀️</button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-<div class="ma-service-notice" role="note"><strong>Concept and demo page.</strong> These workflows and figures are illustrative, not a production deployment or verified client result. <a href="services.html">View the scoped service catalogue.</a></div>
-<nav class="ma-legacy-nav" aria-label="Related service pages">
-  <a href="services.html">All services</a>
-  <a href="services/data-analytics.html">Data</a>
-  <a href="services/workflow-automation.html">Automation</a>
-  <a href="services/web-presence.html">Web</a>
-  <a href="index.html#contact">Enquire</a>
-</nav>
-    <section class="ws-hero">
-      <div class="container">
-        <div class="breadcrumb reveal-up">
-          <a href="index.html">Home</a> <span aria-hidden="true">/</span> 
-          <a href="services.html">Services</a> <span aria-hidden="true">/</span> 
-          <span aria-current="page">Web & Social Automation</span>
-        </div>
-
-        <div style="max-width: 800px;">
-          <h1 class="hero__headline reveal-up" style="--d:.1s">
-            Digital Omnipresence.<br>
-            <span class="grad-text">On Autopilot.</span>
-          </h1>
-          <p class="hero__sub reveal-up" style="--d:.2s">
-            Stop treating your website like a digital brochure. We build blazing-fast web infrastructure paired with automated social syndication engines for <span class="dynamic-name">your business</span>. Capture attention everywhere, convert it on a site that never sleeps.
-          </p>
-        </div>
-
-        <div class="omni-sim-wrapper reveal-up" style="--d:.3s">
-          
-          <div style="display: flex; flex-direction: column; gap: 20px;">
-            <div>
-              <h3 style="font-family: var(--f-display); font-size: 18px; margin-bottom: 8px;">Content Syndication Engine</h3>
-              <p style="font-size: 13px; color: var(--text-dim);">Watch how one action cascades across your entire digital footprint instantly.</p>
-            </div>
-            
-            <button class="btn btn--ghost" id="trigger-omni" style="align-self: flex-start;">Deploy New Content Asset →</button>
-            
-            <div class="sim-console">
-              <div class="console-inner" id="console-inner">
-                <div style="color: var(--text-muted);">// System standing by. Waiting for deployment trigger...</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="sim-analytics">
-            <div>
-              <h3 style="font-family: var(--f-display); font-size: 18px; margin-bottom: 8px;">Sample Web Traffic</h3>
-              <p style="font-size: 13px; color: var(--text-dim);">Real-time visitors routed from social channels.</p>
-            </div>
-            
-            <div class="chart-box" id="traffic-chart">
-              <div class="t-bar" style="height: 20%;"></div>
-              <div class="t-bar" style="height: 25%;"></div>
-              <div class="t-bar" style="height: 18%;"></div>
-              <div class="t-bar" style="height: 30%;"></div>
-              
-              <div class="t-bar" style="height: 22%;"></div>
-              <div class="t-bar" style="height: 28%;"></div>
-              <div class="t-bar" style="height: 35%;"></div>
-              <div class="t-bar" style="height: 40%;"></div>
-              <div class="t-bar" style="height: 38%;"></div>
-            </div>
-            <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); font-family: var(--f-mono); margin-top: 8px;">
-              <span>T-60m</span>
-              <span>NOW</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <section style="padding: var(--sec-py) 0;">
-      <div class="container">
-        <div class="section-kicker reveal-up"><span class="pulse-dot"></span>Infrastructure</div>
-        <h2 class="section-heading reveal-up">The <span class="grad-text">Ecosystem.</span></h2>
-        
-        <div class="svc-grid" style="margin-top: 40px;">
-          <div class="svc-card reveal-up">
-            <div class="svc-card__icon">⚡</div>
-            <h3 class="svc-card__title">High-Performance Web</h3>
-            <p class="svc-card__desc">We build lightning-fast, SEO-optimized websites (like the one you are on right now). Better load times mean lower bounce rates and higher conversion ratios.</p>
-          </div>
-          <div class="svc-card reveal-up" style="--d:.1s">
-            <div class="svc-card__icon">🔄</div>
-            <h3 class="svc-card__title">Social Syndication</h3>
-            <p class="svc-card__desc">Write a blog post once. Our bots automatically extract quotes, format them into Twitter threads and LinkedIn posts, and publish them on schedule to drive traffic.</p>
-          </div>
-          <div class="svc-card reveal-up" style="--d:.2s">
-            <div class="svc-card__icon">🤖</div>
-            <h3 class="svc-card__title">Engagement AI</h3>
-            <p class="svc-card__desc">Where platform permissions allow, we can scope routing, response templates and human-reviewed follow-ups for inbound enquiries. Live integrations require authorisation.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact-section">
-      <div class="container">
-        <div class="newsletter-card reveal-up" style="text-align: center; display: block; max-width: 800px; margin: 0 auto; border-color: var(--green);">
-          <h2 class="section-heading">Build Your Digital Moat.</h2>
-          <p class="section-sub" style="margin: 0 auto 30px;">Let's automate your presence so you can focus on closing deals.</p>
-          <a href="index.html#contact" class="btn btn--primary btn--nudge">Upgrade My Infrastructure</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <a href="index.html" class="logo brand-lockup"><span class="brand-lockup__mark" aria-hidden="true">[MA]</span><span class="brand-lockup__name">Marvelous Ascent</span></a>
-      <p class="footer-copy">© 2026 Marvelous Ascent. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <script src="ui-scripts.js"></script>
-  <script>
-    // Simulator Logic
-    document.addEventListener('DOMContentLoaded', function() {
-      const btn = document.getElementById('trigger-omni');
-      const consoleInner = document.getElementById('console-inner');
-      const bars = document.querySelectorAll('.t-bar');
-
-      const logs = [
-        "<span class='tc-blue'>[CMS]</span> Parsing new Markdown asset 'B2B Growth 2026'...",
-        "<span class='tc-g'>[Web]</span> Successfully deployed to edge network (0.4s build).",
-        "<span class='tc-o'>[API: X/Twitter]</span> Extracted 5 key insights. Thread published.",
-        "<span class='tc-o'>[API: LinkedIn]</span> Formatted as long-form post. Published.",
-        "<span class='tc-blue'>[Event]</span> Webhooks firing. Social traffic routing to landing page...",
-        "<span class='tc-g'>[Analytics]</span> Massive traffic spike detected. Conversion forms active."
-      ];
-
-      btn.addEventListener('click', function() {
-        if (btn.disabled) return;
-        btn.disabled = true;
-        btn.textContent = 'Executing Workflow...';
-        btn.classList.remove('btn--ghost');
-        btn.classList.add('btn--primary');
-        
-        consoleInner.innerHTML = '';
-        bars.forEach(bar => bar.classList.remove('is-spiking'));
-
-        let step = 0;
-        const interval = setInterval(() => {
-          if (step < logs.length) {
-            const p = document.createElement('div');
-            p.className = 'log-line';
-            p.innerHTML = logs[step];
-            consoleInner.appendChild(p);
-            
-            // Trigger graph spike on the last two logs
-            if (step === 4 || step === 5) {
-              bars.forEach(bar => bar.classList.add('is-spiking'));
-            }
-            
-            step++;
-          } else {
-            clearInterval(interval);
-            setTimeout(() => {
-              btn.disabled = false;
-              btn.textContent = 'Deploy Another Asset →';
-              btn.classList.remove('btn--primary');
-              btn.classList.add('btn--ghost');
-            }, 2000);
-          }
-        }, 800); // 800ms per step
-      });
-    });
-  </script>
+<body class="ma-services ma-has-bar">
+<a class="ma-skip" href="#main">Skip to content</a>
+<header class="ma-header" id="site-header"><div class="ma-container ma-header-inner">
+ <a class="ma-logo brand-lockup" href="index.html" aria-label="Marvelous Ascent home"><span class="brand-lockup__mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8.2 25V14.6L14.4 20.8L23.8 9.8V25"/></svg></span><span class="brand-lockup__name">Marvelous Ascent</span></a>
+ <button class="ma-menu-button" type="button" aria-expanded="false" aria-controls="ma-menu"><span class="ma-menu-icon" aria-hidden="true"></span><span class="ma-menu-label">Menu</span></button>
+ <nav class="ma-main-nav" id="ma-menu" aria-label="Main menu">
+  <a href="index.html" class="ma-only-phone">Home</a>
+  <a href="services.html">Services</a>
+  <a href="online-presence.html">Online presence</a>
+  <a href="work.html">Our work</a>
+  <a href="money-tracker.html">Try a demo</a>
+  <a href="ayoleyi.html">Meet our CEO</a>
+  <button class="ma-theme" type="button" aria-pressed="false"><span>Dark mode</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  <a class="ma-button ma-wa" href="https://wa.me/2349061367007?text=Hello%20Marvelous%20Ascent%2C%20I%20found%20your%20website.%20My%20business%20is%3A%20" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+ </nav>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="ma-hero"><div class="ma-container">
+ <nav aria-label="Breadcrumb" class="ma-breadcrumb"><a href="services.html">Services</a><span aria-hidden="true">/</span><span aria-current="page">Post once demo</span></nav>
+ <h1>Write your news once, <span class="lit">use it everywhere</span></h1>
+ <p class="ma-lead">Type something your customers should know. It shows here the way it could look in three places.</p>
+</div></section>
+<section class="ma-section ma-section--first" aria-label="Demo"><div class="ma-container">
+<div class="demo demo--two">
+ <form class="demo-panel demo-form" onsubmit="return false">
+  <div class="demo-head" style="margin-bottom:0"><h2>Your news</h2></div>
+  <div class="ma-field"><label for="news-text">What should customers know?</label><textarea id="news-text" rows="4" maxlength="240">We now deliver on Sundays, from 10am to 4pm.</textarea></div>
+  <p class="demo-note">What you type stays on this page. It isn’t posted or saved.</p>
+ </form>
+ <div class="demo-panel">
+  <div class="demo-head"><h2>Where it could go</h2><span class="ma-sample">Sample</span></div>
+  <ul class="demo-results">
+   <li><h3>On your website</h3><div class="demo-next"><strong>Latest news</strong><p data-news style="overflow-wrap:anywhere">We now deliver on Sundays, from 10am to 4pm.</p></div></li>
+   <li><h3>To customers who asked for updates on WhatsApp</h3><p class="demo-bubble demo-bubble--sent" data-news>We now deliver on Sundays, from 10am to 4pm.</p></li>
+   <li><h3>Under a photo on Instagram</h3><p class="demo-bubble"><strong>yourbusiness</strong> <span data-news>We now deliver on Sundays, from 10am to 4pm.</span></p></li>
+  </ul>
+ </div>
+</div>
+<p class="demo-note" style="margin-top:20px">Each app has its own rules about automatic posting. We check them before we quote.</p>
+</div></section>
+<section class="ma-cta ma-section--soft"><div class="ma-container"><h2>Tired of posting the same thing three times?</h2><p>Tell us how you do it now. We’ll say whether we can help, and what it would cost.</p><div class="ma-actions"><a class="ma-button ma-wa" href="https://wa.me/2349061367007?text=Hello%20Marvelous%20Ascent%2C%20I%20tried%20the%20post%20once%20demo.%20My%20business%20is%3A%20" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a><a class="ma-button ma-button--outline" href="services/web-presence.html">Read about websites</a></div></div></section>
+</main>
+<footer class="ma-footer"><div class="ma-container ma-footer-content">
+ <div><a href="index.html" class="ma-logo brand-lockup"><span class="brand-lockup__mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8.2 25V14.6L14.4 20.8L23.8 9.8V25"/></svg></span><span class="brand-lockup__name">Marvelous Ascent</span></a><p>Websites, chat bots and clear records for businesses, looked after for you. Based in Lagos.</p><div class="ma-footer-contact"><a href="https://wa.me/2349061367007" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="tel:+2349061367007">Call 0906 136 7007</a><a href="mailto:meet.ayoleyi@gmail.com">Email us</a></div></div>
+ <div class="ma-footer-links"><a href="services.html">Services</a><a href="online-presence.html">Online presence</a><a href="work.html">Our work</a><a href="money-tracker.html">Money tracker demo</a><a href="ayoleyi.html">Meet our CEO</a><a href="project-brief.html">Start a project</a><a href="privacy.html">Privacy</a></div>
+</div><div class="ma-container ma-copyright">© 2026 Marvelous Ascent</div>
+<div class="ma-bar"><a class="ma-button ma-wa" href="https://wa.me/2349061367007?text=Hello%20Marvelous%20Ascent%2C%20I%20found%20your%20website.%20My%20business%20is%3A%20" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></div>
+</footer>
 </body>
 </html>

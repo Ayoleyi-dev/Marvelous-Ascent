@@ -219,7 +219,9 @@
     $('sale-fields').hidden = $('sale-fields').disabled = !isSale;
     $('cost-fields').hidden = $('cost-fields').disabled = isSale;
     $('part-field').hidden = $('part').disabled = !part;
-    $('add').textContent = isSale ? 'Add this sale' : 'Add this expense';
+    // Leaving a box runs this in the middle of a tap. Safari drops the tap if the button's words are rewritten then.
+    const label = isSale ? 'Add this sale' : 'Add this expense';
+    if ($('add').textContent !== label) $('add').textContent = label;
     $('total').textContent = naira(total);
     $('who').setCustomValidity($('who').value.trim() ? '' : 'Type a name. Any name will do.');
     $('what').setCustomValidity($('what').value.trim() ? '' : 'Type what the money was for.');

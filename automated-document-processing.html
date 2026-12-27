@@ -2,499 +2,82 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Marvelous Ascent — Automated Document Processing & OCR. Custom AI bots that extract structured data from PDFs, invoices, and handwritten documents.">
-  <title>Automated Document Processing (OCR) | Marvelous Ascent</title>
-  <link rel="icon" href="favicon.ico" sizes="48x48">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-  <!-- Existing global design system -->
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="brand.css">
-  <link rel="stylesheet" href="services.css">
-  <!-- Page-specific components -->
-  <link rel="stylesheet" href="doc-processing.css">
-  <meta property="og:image" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Marvelous Ascent: websites, data and automation, looked after for you"><meta name="twitter:card" content="summary_large_image">
-  <script src="analytics.js" defer></script>
+  <!-- shared head: edit scripts/site-shell.mjs -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var t=localStorage.getItem('ma_theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<meta name="theme-color" content="#F9FAF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090F0C" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Marvelous Ascent">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<!-- end of shared head -->
+<title>Read a document demo | Marvelous Ascent</title>
+<meta name="description" content="See a messy invoice or order list turned into a tidy table, with anything unclear marked for a person to check.">
+<link rel="canonical" href="https://ayoleyi-dev.github.io/Marvelous-Ascent/automated-document-processing.html">
+<meta property="og:title" content="Read a document demo | Marvelous Ascent"><meta property="og:description" content="See a messy invoice or order list turned into a tidy table, with anything unclear marked for a person to check."><meta property="og:type" content="website"><meta property="og:url" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/automated-document-processing.html">
+<meta property="og:image" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/img/share-emerald.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Marvelous Ascent: websites, chat bots and clear records, looked after for you"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="services.css"><link rel="stylesheet" href="demos.css">
+<script src="site-navigation.js" defer></script><script src="demos.js" defer></script><script src="analytics.js" defer></script>
 </head>
-<body>
-
-  <!-- Decorative background layers (matches index.html) -->
-  <div class="bg-grid"       aria-hidden="true"></div>
-  <div class="bg-orb bg-orb--tl" aria-hidden="true"></div>
-  <div class="bg-orb bg-orb--br" aria-hidden="true"></div>
-
-  <!-- ══════════════════════════════════════════════
-       HEADER  (identical structure to index.html)
-  ══════════════════════════════════════════════ -->
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="logo brand-lockup" aria-label="Marvelous Ascent — home"><span class="brand-lockup__mark" aria-hidden="true">[MA]</span><span class="brand-lockup__name">Marvelous Ascent</span></a>
-
-      <nav class="primary-nav" aria-label="Primary navigation">
-        <a href="services.html"    class="nav-link">Services</a>
-        <a href="index.html#problems"         class="nav-link">How we help</a>
-        <a href="index.html#work"        class="nav-link">Our Work</a>
-        <a href="index.html#contact"     class="nav-link nav-link--cta">Contact Us <span aria-hidden="true">→</span></a>
-      </nav>
-
-      <button class="hamburger" id="hamburger"
-        aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-
-    <nav class="mobile-nav" id="mobile-nav" aria-hidden="true" aria-label="Mobile navigation">
-      <a href="services.html"   class="mobile-nav__link">Services</a>
-      <a href="index.html#problems"        class="mobile-nav__link">How we help</a>
-      <a href="index.html#work"       class="mobile-nav__link">Our Work</a>
-      <a href="index.html#contact"    class="mobile-nav__link mobile-nav__link--cta">Contact Us</a>
-    </nav>
-  </header>
-
-  <main>
-<div class="ma-service-notice" role="note"><strong>Concept and demo page.</strong> The sample OCR interface uses simulated records, not uploaded client documents. There is no live submission service, verified extraction-accuracy benchmark or production data-security certification. <a href="services/workflow-automation.html">Explore the actual service scope.</a></div>
-<nav class="ma-legacy-nav" aria-label="Related service pages"><a href="services.html">All services</a><a href="services/workflow-automation.html">Automation</a><a href="services/data-analytics.html">Data</a><a href="index.html#contact">Enquire</a></nav>
-
-    <!-- ══════════════════════════════════════════════
-         § 1 — HERO + BRAND MATCHER
-    ══════════════════════════════════════════════ -->
-    <section class="dp-hero" id="hero">
-      <div class="container dp-hero__inner">
-
-        <!-- Breadcrumb -->
-        <nav class="breadcrumb reveal-up" aria-label="Breadcrumb">
-          <a href="index.html">Home</a>
-          <span aria-hidden="true"> / </span>
-          <a href="services.html">Services</a>
-          <span aria-hidden="true"> / </span>
-          <span aria-current="page">Document Processing</span>
-        </nav>
-
-        <div class="dp-hero__content">
-          <div class="dp-hero__left">
-            <div class="section-kicker reveal-up" style="--d:.04s">
-              <span class="pulse-dot" aria-hidden="true"></span>
-              Automated Document Processing &amp; OCR
-            </div>
-
-            <h1 class="dp-hero__headline reveal-up" style="--d:.08s">
-              Stop Typing.<br><span class="grad-text">Start Scaling.</span>
-            </h1>
-
-            <p class="dp-hero__sub reveal-up" style="--d:.14s">
-              <span class="dynamic-name">Your business</span> processes documents manually — costing you time, money, and accuracy. Our custom AI extraction bots read anything: PDFs, scanned invoices, handwritten forms. They output clean, structured data, automatically, every time.
-            </p>
-
-            <!-- Dynamic name input (matches index.html pattern) -->
-            <div class="name-input-wrap reveal-up" style="--d:.20s">
-              <label for="business-name-input" class="name-label">
-                <span aria-hidden="true">⚙</span> Personalise this page
-              </label>
-              <div class="name-field">
-                <span class="name-field__prefix" aria-hidden="true">$</span>
-                <input
-                  type="text"
-                  id="business-name-input"
-                  class="name-input"
-                  placeholder="Enter your company name to initialize..."
-                  autocomplete="organization"
-                  spellcheck="false"
-                  maxlength="60"
-                >
-                <span class="name-field__cursor" aria-hidden="true" id="name-cursor">█</span>
-              </div>
-            </div>
-
-            <div class="dp-hero__ctas reveal-up" style="--d:.26s">
-              <a href="#poc-upload" class="btn btn--primary">Discuss a Safe Pilot →</a>
-              <a href="#simulator"  class="btn btn--ghost js-smooth">See the Bot Work ↓</a>
-            </div>
-          </div>
-
-          <!-- Brand color picker panel -->
-          <div class="brand-matcher reveal-up" style="--d:.22s" id="brand-matcher">
-            <div class="brand-matcher__header">
-              <span class="pulse-dot" aria-hidden="true"></span>
-              <span class="brand-matcher__label">Brand Configurator</span>
-              <span class="brand-matcher__badge">PREVIEW</span>
-            </div>
-
-            <p class="brand-matcher__sub">
-              Preview how our dashboards match your brand identity. Pick your primary accent colour — it updates the entire page in real time.
-            </p>
-
-            <div class="color-picker-wrap">
-              <label for="brand-color-input" class="color-picker-label">
-                Primary Accent Colour
-              </label>
-              <div class="color-picker-row">
-                <div class="color-swatch-preview" id="color-swatch-preview" aria-hidden="true"></div>
-                <input
-                  type="color"
-                  id="brand-color-input"
-                  class="color-picker"
-                  value="#00FF66"
-                  aria-label="Pick your brand accent colour"
-                  title="Pick your brand colour"
-                >
-                <span class="color-hex-display" id="color-hex-display">#00FF66</span>
-                <button class="color-reset-btn" id="color-reset-btn" aria-label="Reset to default Cyber Green">
-                  Reset
-                </button>
-              </div>
-            </div>
-
-            <!-- Preset brand swatches -->
-            <div class="color-presets">
-              <span class="color-presets__label">Quick presets:</span>
-              <div class="color-presets__swatches" role="group" aria-label="Colour presets">
-                <button class="preset-swatch" data-color="#00FF66" style="background:#00FF66" aria-label="Cyber Green (default)" title="Cyber Green"></button>
-                <button class="preset-swatch" data-color="#3B82F6" style="background:#3B82F6" aria-label="Electric Blue"         title="Electric Blue"></button>
-                <button class="preset-swatch" data-color="#A855F7" style="background:#A855F7" aria-label="Violet"                title="Violet"></button>
-                <button class="preset-swatch" data-color="#F59E0B" style="background:#F59E0B" aria-label="Amber"                 title="Amber"></button>
-                <button class="preset-swatch" data-color="#EC4899" style="background:#EC4899" aria-label="Rose"                  title="Rose"></button>
-                <button class="preset-swatch" data-color="#06B6D4" style="background:#06B6D4" aria-label="Cyan"                  title="Cyan"></button>
-              </div>
-            </div>
-
-            <!-- Live preview strip -->
-            <div class="brand-preview-strip" aria-hidden="true">
-              <div class="preview-item preview-item--dot"></div>
-              <div class="preview-item preview-item--bar preview-item--bar-40"></div>
-              <div class="preview-item preview-item--bar preview-item--bar-65"></div>
-              <div class="preview-item preview-item--bar preview-item--bar-80"></div>
-              <div class="preview-item preview-item--bar preview-item--bar-50"></div>
-              <div class="preview-item preview-item--tag">TAG</div>
-            </div>
-
-            <p class="brand-matcher__note">
-              This is a visual preview. Brand assets and dashboard presentation are confirmed during project scoping.
-            </p>
-          </div>
-        </div><!-- /dp-hero__content -->
-
-        <!-- Hero stats strip -->
-        <dl class="dp-hero__stats reveal-up" style="--d:.32s">
-      <div class="stat"><dt class="stat__label">Demo data</dt><dd class="stat__val">Synthetic</dd></div>
-      <div class="stat__sep" aria-hidden="true"></div>
-      <div class="stat"><dt class="stat__label">Data handling</dt><dd class="stat__val">No uploads</dd></div>
-      <div class="stat__sep" aria-hidden="true"></div>
-      <div class="stat"><dt class="stat__label">Delivery</dt><dd class="stat__val">Scoped pilot</dd></div>
-    </dl>
-
-      </div>
-    </section><!-- /dp-hero -->
-
-
-    <!-- ══════════════════════════════════════════════
-         § 2 — INTERACTIVE DATA SIMULATOR
-    ══════════════════════════════════════════════ -->
-    <section class="simulator-section" id="simulator">
-      <div class="container">
-
-        <div class="section-kicker reveal-up">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          Sample Simulation
-        </div>
-        <h2 class="section-heading reveal-up" style="--d:.08s">
-          Watch the <span class="grad-text">Bot Work.</span>
-        </h2>
-        <p class="section-sub reveal-up" style="--d:.14s">
-          Select an industry, inspect the raw messy input, then fire the extraction engine. This is running client-side to protect your data — the real bot handles documents 40× larger.
-        </p>
-
-        <!-- Simulator layout -->
-        <div class="simulator reveal-up" style="--d:.20s">
-
-          <!-- ── LEFT: Input panel ───────────────────────────── -->
-          <div class="sim-panel sim-panel--input">
-            <div class="sim-panel__header">
-              <div class="sim-panel__dots" aria-hidden="true">
-                <span class="sdot sdot--r"></span>
-                <span class="sdot sdot--y"></span>
-                <span class="sdot sdot--g"></span>
-              </div>
-              <span class="sim-panel__title">raw_input.log</span>
-              <span class="sim-panel__badge sim-panel__badge--warn">UNSTRUCTURED</span>
-            </div>
-
-            <!-- Industry selector -->
-            <div class="sim-select-wrap">
-              <label for="industry-select" class="sim-select-label">
-                Select document type:
-              </label>
-              <div class="sim-select-field">
-                <select id="industry-select" class="sim-select" aria-label="Select industry document type">
-                  <option value="healthcare">Healthcare Intake Form</option>
-                  <option value="ecommerce">Messy E-commerce CSV</option>
-                  <option value="legal">Legal Contract / Invoice</option>
-                </select>
-                <span class="sim-select-arrow" aria-hidden="true">▾</span>
-              </div>
-            </div>
-
-            <!-- Raw text display terminal -->
-            <div class="sim-raw-terminal" id="sim-raw-terminal" aria-label="Raw unstructured document input" aria-live="polite">
-              <div class="sim-raw-terminal__inner" id="sim-raw-content">
-                <!-- Populated by JS on load -->
-              </div>
-            </div>
-
-            <div class="sim-input-meta">
-              <span class="meta-pill meta-pill--warn" id="sim-char-count">Calculating...</span>
-              <span class="meta-pill">Raw / Unstructured</span>
-              <span class="meta-pill">OCR Ready</span>
-            </div>
-          </div>
-
-          <!-- ── CENTRE: Action column ───────────────────────── -->
-          <div class="sim-action-col">
-            <div class="sim-flow-line sim-flow-line--top" aria-hidden="true"></div>
-
-            <button class="sim-run-btn" id="sim-run-btn" aria-live="polite" aria-label="Run AI extraction on raw document">
-              <span class="sim-run-btn__icon" aria-hidden="true" id="sim-btn-icon">
-                <!-- AI brain SVG -->
-                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                  <circle cx="14" cy="14" r="5" stroke="currentColor" stroke-width="1.8"/>
-                  <path d="M14 3v3M14 22v3M3 14h3M22 14h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                  <path d="M6.2 6.2l2.1 2.1M19.7 19.7l2.1 2.1M6.2 21.8l2.1-2.1M19.7 8.3l2.1-2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                </svg>
-              </span>
-              <span id="sim-btn-text">Run AI Extraction</span>
-            </button>
-
-            <div class="sim-flow-line sim-flow-line--bot" aria-hidden="true"></div>
-
-            <!-- Confidence meter (shown after run) -->
-            <div class="sim-confidence" id="sim-confidence" aria-hidden="true">
-              <span class="sim-confidence__label">Confidence</span>
-              <div class="sim-confidence__bar-wrap">
-                <div class="sim-confidence__bar" id="sim-conf-bar"></div>
-              </div>
-              <span class="sim-confidence__pct" id="sim-conf-pct">0%</span>
-            </div>
-          </div>
-
-          <!-- ── RIGHT: Output panel ──────────────────────────── -->
-          <div class="sim-panel sim-panel--output">
-            <div class="sim-panel__header">
-              <div class="sim-panel__dots" aria-hidden="true">
-                <span class="sdot sdot--r"></span>
-                <span class="sdot sdot--y"></span>
-                <span class="sdot sdot--g"></span>
-              </div>
-              <span class="sim-panel__title">structured_output.json</span>
-              <span class="sim-panel__badge sim-panel__badge--ok" id="output-badge">AWAITING INPUT</span>
-            </div>
-
-            <!-- Output area — JS populates this -->
-            <div class="sim-output-area" id="sim-output-area" aria-live="polite" aria-label="Extracted structured data output">
-              <div class="sim-output-empty" id="sim-output-empty">
-                <div class="sim-output-empty__icon" aria-hidden="true">
-                  <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
-                    <rect x="6" y="8" width="24" height="28" rx="3" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/>
-                    <path d="M12 16h12M12 22h8M12 28h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 2"/>
-                    <circle cx="34" cy="34" r="7" fill="#0F172A" stroke="currentColor" stroke-width="1.6"/>
-                    <path d="M31 34l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </div>
-                <p class="sim-output-empty__title">Output will appear here</p>
-                <p class="sim-output-empty__hint">Click <strong>Run AI Extraction</strong> to process the raw document on the left.</p>
-              </div>
-            </div>
-
-            <div class="sim-output-meta" id="sim-output-meta" style="display:none">
-              <span class="meta-pill meta-pill--ok" id="meta-fields">— fields</span>
-              <span class="meta-pill meta-pill--ok" id="meta-time">—ms</span>
-              <span class="meta-pill meta-pill--ok">DB Ready</span>
-            </div>
-          </div>
-
-        </div><!-- /simulator -->
-
-        <!-- Processing overlay — shown during loading state -->
-        <div class="sim-processing-overlay" id="sim-processing-overlay" aria-hidden="true">
-          <div class="sim-processing-inner">
-            <div class="sim-spinner" aria-hidden="true">
-              <div class="spinner-ring"></div>
-              <div class="spinner-ring spinner-ring--2"></div>
-            </div>
-            <p class="sim-processing-title">AI Engine Running</p>
-            <div class="sim-processing-steps" id="sim-steps">
-              <div class="proc-step" id="step-1">
-                <span class="proc-step__dot"></span>
-                <span>Parsing document structure</span>
-                <span class="proc-step__status" id="s1-status">...</span>
-              </div>
-              <div class="proc-step" id="step-2">
-                <span class="proc-step__dot"></span>
-                <span>Running OCR pass</span>
-                <span class="proc-step__status" id="s2-status">—</span>
-              </div>
-              <div class="proc-step" id="step-3">
-                <span class="proc-step__dot"></span>
-                <span>Extracting &amp; normalising fields</span>
-                <span class="proc-step__status" id="s3-status">—</span>
-              </div>
-              <div class="proc-step" id="step-4">
-                <span class="proc-step__dot"></span>
-                <span>Validating against schema</span>
-                <span class="proc-step__status" id="s4-status">—</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section><!-- /simulator -->
-
-
-    <!-- ══════════════════════════════════════════════
-         § 3 — TECH ARSENAL (VALUE PROPS)
-    ══════════════════════════════════════════════ -->
-    <section class="arsenal-section" id="arsenal">
-      <div class="container">
-
-        <div class="section-kicker reveal-up">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          Under the Hood
-        </div>
-        <h2 class="section-heading reveal-up" style="--d:.08s">
-          The Tech <span class="grad-text">Arsenal.</span>
-        </h2>
-        <p class="section-sub reveal-up" style="--d:.14s">
-          Three integrated capability layers that make <span class="dynamic-name">your business</span> untouchable — from legacy ERP to cutting-edge AI.
-        </p>
-
-        <div class="arsenal-grid">
-
-          <!-- Card 1 — Legacy Integration -->
-          <div class="arsenal-card reveal-up" style="--d:0s">
-            <div class="arsenal-card__num" aria-hidden="true">01</div>
-            <div class="arsenal-card__icon-wrap">
-              <div class="arsenal-card__icon" aria-hidden="true">
-                <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
-                  <rect x="2" y="6" width="26" height="18" rx="2" stroke="currentColor" stroke-width="1.8"/>
-                  <path d="M8 12h4M8 16h2M16 12h6M16 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                  <path d="M11 6V4M19 6V4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                  <circle cx="24" cy="23" r="5" fill="#0F172A" stroke="currentColor" stroke-width="1.6"/>
-                  <path d="M22 23l1.5 1.5L26 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-            </div>
-            <h3 class="arsenal-card__title">Legacy Integration via RPA</h3>
-            <p class="arsenal-card__desc">
-              Most document workflows live inside decade-old ERP systems with no API. Our Robotic Process Automation layer acts as a human operator — navigating UIs, copy-pasting data, and submitting forms — without touching your existing infrastructure or requiring a single line change from your IT team.
-            </p>
-            <ul class="arsenal-card__points">
-              <li>SAP, Oracle, QuickBooks, Sage compatible</li>
-              <li>Works with any desktop or web app</li>
-              <li>No vendor cooperation required</li>
-            </ul>
-          </div>
-
-          <!-- Card 2 — Enterprise AI OCR -->
-          <div class="arsenal-card arsenal-card--featured reveal-up" style="--d:.1s">
-            <div class="arsenal-card__num" aria-hidden="true">02</div>
-            <div class="arsenal-card__accuracy-badge" aria-label="Example only">DEMO</div>
-            <div class="arsenal-card__icon-wrap">
-              <div class="arsenal-card__icon" aria-hidden="true">
-                <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
-                  <path d="M4 10V6a2 2 0 012-2h4M20 4h4a2 2 0 012 2v4M26 20v4a2 2 0 01-2 2h-4M10 26H6a2 2 0 01-2-2v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                  <rect x="10" y="10" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
-                  <path d="M13 15l1.5 1.5L17 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-            </div>
-            <h3 class="arsenal-card__title">Document Extraction with Human Validation</h3>
-            <p class="arsenal-card__desc">
-              Our multi-model OCR stack combines layout-aware transformers with domain-specific fine-tuning. It handles handwritten text, degraded scans, rotated pages, multi-column layouts, and mixed-language documents — outputting structured JSON your databases can ingest immediately, with a per-field confidence score.
-            </p>
-            <ul class="arsenal-card__points">
-              <li>Handwriting, stamps &amp; mixed-media support</li>
-              <li>Per-field confidence scoring</li>
-              <li>Domain fine-tuning (medical, legal, finance)</li>
-            </ul>
-          </div>
-
-          <!-- Card 3 — Cloud Pipelines -->
-          <div class="arsenal-card reveal-up" style="--d:.2s">
-            <div class="arsenal-card__num" aria-hidden="true">03</div>
-            <div class="arsenal-card__icon-wrap">
-              <div class="arsenal-card__icon" aria-hidden="true">
-                <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
-                  <circle cx="6"  cy="15" r="3.5" stroke="currentColor" stroke-width="1.8"/>
-                  <circle cx="24" cy="8"  r="3.5" stroke="currentColor" stroke-width="1.8"/>
-                  <circle cx="24" cy="22" r="3.5" stroke="currentColor" stroke-width="1.8"/>
-                  <path d="M9.5 13.5L20.5 9.5M9.5 16.5L20.5 20.5" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/>
-                  <circle cx="15" cy="15" r="2" fill="currentColor" opacity=".4"/>
-                </svg>
-              </div>
-            </div>
-            <h3 class="arsenal-card__title">Invisible Cloud Pipelines</h3>
-            <p class="arsenal-card__desc">
-              Every extraction feeds into a serverless orchestration layer that routes clean data wherever you need it — your database, your CRM, your BI dashboard, or any REST API. No manual transfers. No human bottlenecks. Documents arrive in one end; structured records appear in the other, in under 8 seconds.
-            </p>
-            <ul class="arsenal-card__points">
-              <li>Webhook + REST API output</li>
-              <li>Salesforce, HubSpot, Airtable connectors</li>
-              <li>Sub-8 second end-to-end latency</li>
-            </ul>
-          </div>
-
-        </div><!-- /arsenal-grid -->
-      </div>
-    </section><!-- /arsenal -->
-
-
-    <!-- ══════════════════════════════════════════════
-         § 4 — BANK-GRADE SECURITY BANNER
-    ══════════════════════════════════════════════ -->
-    <section class="security-banner" id="security" aria-label="Information security requirements">
-  <div class="container" style="padding-top:35px;padding-bottom:35px">
-   <h2 class="security-heading">Security needs a project-specific design and review.</h2>
-   <p>These are prototype screens, not a hosted document-processing service. Encryption, retention, access permissions and data-processing terms must be agreed and technically verified before client documents are accepted. Do not submit confidential information through the demonstration.</p>
-   <p><a href="services/workflow-automation.html" class="btn btn--ghost">Read our automation service scope →</a></p>
-  </div>
- </section><!-- /security -->
-
-
-    <!-- ══════════════════════════════════════════════
-         § 5 — PROOF OF CONCEPT UPSELL / CTA
-    ══════════════════════════════════════════════ -->
-    <section class="poc-section" id="poc-upload">
-  <div class="container" style="padding-top:65px;padding-bottom:65px">
-    <p class="section-kicker">Discuss a pilot</p>
-    <h2 class="section-heading">Start with a safe workflow review.</h2>
-    <p style="margin:20px 0 28px;max-width:720px">Document uploads and automated processing are not enabled on this site. Tell us what document types you handle, your data-security requirements and the fields you need extracted. We can discuss an initial test using synthetic or appropriately redacted examples after we agree the scope and permissions.</p>
-    <a class="btn btn--primary" href="index.html#contact">Enquire about document workflow →</a>
-  </div>
- </section><!-- /poc-upload -->
-
-  </main>
-
-  <!-- ══════════════════════════════════════════════
-       FOOTER
-  ══════════════════════════════════════════════ -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <a href="index.html" class="logo brand-lockup" aria-label="Marvelous Ascent — home"><span class="brand-lockup__mark" aria-hidden="true">[MA]</span><span class="brand-lockup__name">Marvelous Ascent</span></a>
-      <p class="footer-copy">© 2026 Marvelous Ascent. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <!-- Toast notification (matches index.html) -->
-  <div class="success-toast" id="success-toast"
-    role="status" aria-live="polite" aria-atomic="true">
-    <span class="success-toast__icon" aria-hidden="true">✓</span>
-    <span class="success-toast__msg"  id="toast-msg">Done!</span>
-    <button class="success-toast__close" id="toast-close" aria-label="Dismiss">✕</button>
-  </div>
-
-  <script src="doc-processing.js" defer></script>
+<body class="ma-services ma-has-bar">
+<a class="ma-skip" href="#main">Skip to content</a>
+<header class="ma-header" id="site-header"><div class="ma-container ma-header-inner">
+ <a class="ma-logo brand-lockup" href="index.html" aria-label="Marvelous Ascent home"><span class="brand-lockup__mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8.2 25V14.6L14.4 20.8L23.8 9.8V25"/></svg></span><span class="brand-lockup__name">Marvelous Ascent</span></a>
+ <button class="ma-menu-button" type="button" aria-expanded="false" aria-controls="ma-menu"><span class="ma-menu-icon" aria-hidden="true"></span><span class="ma-menu-label">Menu</span></button>
+ <nav class="ma-main-nav" id="ma-menu" aria-label="Main menu">
+  <a href="index.html" class="ma-only-phone">Home</a>
+  <a href="services.html">Services</a>
+  <a href="online-presence.html">Online presence</a>
+  <a href="work.html">Our work</a>
+  <a href="money-tracker.html">Try a demo</a>
+  <a href="ayoleyi.html">Meet our CEO</a>
+  <button class="ma-theme" type="button" aria-pressed="false"><span>Dark mode</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  <a class="ma-button ma-wa" href="https://wa.me/2349061367007?text=Hello%20Marvelous%20Ascent%2C%20I%20found%20your%20website.%20My%20business%20is%3A%20" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+ </nav>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="ma-hero"><div class="ma-container">
+ <nav aria-label="Breadcrumb" class="ma-breadcrumb"><a href="services.html">Services</a><span aria-hidden="true">/</span><span aria-current="page">Read a document demo</span></nav>
+ <h1>Turn messy documents into <span class="lit">a tidy table</span></h1>
+ <p class="ma-lead">Software can read invoices and order lists and type them up for you. Anything it isn’t sure of goes to a person.</p>
+</div></section>
+<section class="ma-section ma-section--first" aria-label="Demo"><div class="ma-container">
+<div class="demo demo--two">
+ <div class="demo-panel demo-form">
+  <div class="demo-head" style="margin-bottom:0"><h2>The document</h2><span class="ma-sample">Sample</span></div>
+  <div class="ma-field"><label for="doc-choice">Choose one</label><select id="doc-choice" autocomplete="off"><option value="invoice">A supplier’s invoice</option><option value="orders">A list of orders</option></select></div>
+  <p class="demo-paper" id="paper-invoice">GREENFIELD SUPPLIES
+Inv no: GS-0047
+Date: Januarv 1?. 2026
+Flour 50kg x 4 .... N180.000
+Sugar 50kg x 2 .... N150,000
+TOTAL .... N33O,000</p>
+  <p class="demo-paper" id="paper-orders" hidden>#291, amina bello, blue sneakers 42, 1, 28000
+292 - JOHN EZE - red hoodie (M) - 2 @ 9000
+294; Kemi O.; sandals; 1; ???</p>
+  <button class="ma-button" type="button" id="doc-read">Read this document</button>
+ </div>
+ <div class="demo-panel" id="demo-results">
+  <div class="demo-head"><h2>The tidy version</h2></div>
+  <p id="doc-empty">Press “Read this document” and it shows here.</p>
+  <dl class="demo-row" id="table-invoice" hidden><div><dt>Supplier</dt><dd>Greenfield Supplies</dd></div><div><dt>Invoice number</dt><dd>GS-0047</dd></div><div><dt>Date</dt><dd class="demo-check">January 2026. The day is smudged, please check</dd></div><div><dt>Flour 50kg, 4 bags</dt><dd>₦180,000</dd></div><div><dt>Sugar 50kg, 2 bags</dt><dd>₦150,000</dd></div><div><dt>Total</dt><dd>₦330,000, and it adds up</dd></div></dl>
+  <dl class="demo-row" id="table-orders" hidden><div><dt>291, Amina Bello<br>Blue sneakers, size 42</dt><dd>₦28,000</dd></div><div><dt>292, John Eze<br>2 red hoodies, size M</dt><dd>₦18,000</dd></div><div><dt>294, Kemi O.<br>1 pair of sandals</dt><dd class="demo-check">No price, please check</dd></div></dl>
+  <p class="demo-note" id="doc-status" role="status" style="margin-top:16px"></p>
+ </div>
+</div>
+<div style="max-width:42em;margin-top:32px"><h3>Before you send us real documents</h3><p>This page is a demo with written-in answers, so there’s nowhere to upload a file. We don’t take real documents until we’ve agreed in writing how they’re kept safe, who can see them and when they’re deleted.</p></div>
+</div></section>
+<section class="ma-cta ma-section--soft"><div class="ma-container"><h2>Still typing documents by hand?</h2><p>Tell us how you do it now. We’ll say whether we can help, and what it would cost.</p><div class="ma-actions"><a class="ma-button ma-wa" href="https://wa.me/2349061367007?text=Hello%20Marvelous%20Ascent%2C%20I%20saw%20the%20document%20demo.%20The%20documents%20we%20handle%20are%3A%20" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a><a class="ma-button ma-button--outline" href="services/workflow-automation.html">Read about automatic admin</a></div></div></section>
+</main>
+<footer class="ma-footer"><div class="ma-container ma-footer-content">
+ <div><a href="index.html" class="ma-logo brand-lockup"><span class="brand-lockup__mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8.2 25V14.6L14.4 20.8L23.8 9.8V25"/></svg></span><span class="brand-lockup__name">Marvelous Ascent</span></a><p>Websites, chat bots and clear records for businesses, looked after for you. Based in Lagos.</p><div class="ma-footer-contact"><a href="https://wa.me/2349061367007" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="tel:+2349061367007">Call 0906 136 7007</a><a href="mailto:meet.ayoleyi@gmail.com">Email us</a></div></div>
+ <div class="ma-footer-links"><a href="services.html">Services</a><a href="online-presence.html">Online presence</a><a href="work.html">Our work</a><a href="money-tracker.html">Money tracker demo</a><a href="ayoleyi.html">Meet our CEO</a><a href="project-brief.html">Start a project</a><a href="privacy.html">Privacy</a></div>
+</div><div class="ma-container ma-copyright">© 2026 Marvelous Ascent</div>
+<div class="ma-bar"><a class="ma-button ma-wa" href="https://wa.me/2349061367007?text=Hello%20Marvelous%20Ascent%2C%20I%20found%20your%20website.%20My%20business%20is%3A%20" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></div>
+</footer>
 </body>
 </html>

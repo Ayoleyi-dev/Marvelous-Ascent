@@ -53,18 +53,30 @@ assert.match(showcaseJs, /reporting:|reporting :/, 'Reporting scenario required'
 assert.match(showcaseJs, /automation:|automation :/, 'Automation scenario required');
 assert.match(showcaseJs, /web:|web :/, 'Website scenario required');
 assert.doesNotMatch(showcaseJs, /fetch\(/, 'Showcase must work without a network');
-const showcaseCss = read('showcase.css');
-assert.match(showcaseCss, /\[data-theme="light"\]/, 'Light mode contrast styling required');
+const brandCss = read('brand.css');
+assert.match(brandCss, /:root\{[\s\S]*--plate:/, 'Light colours required');
+assert.match(brandCss, /\[data-theme="dark"\]\{[\s\S]*--plate:/, 'Dark colours required');
+assert.match(brandCss, /safe-area-inset-bottom/, 'Pages must clear the iPhone home bar');
+assert.doesNotMatch(read('showcase.css'), /#[0-9a-f]{3,8}\b/i, 'Showcase must use the shared light and dark colours');
 /* Prevent regressions in logo consistency and above-the-fold hero sizing. */
-const mark = '<span class="brand-lockup__mark" aria-hidden="true">[MA]</span><span class="brand-lockup__name">Marvelous Ascent</span>';
+const mark = /<span class="brand-lockup__mark" aria-hidden="true"><svg viewBox="0 0 32 32"[^>]*>(?:<rect[^>]*\/>|<path[^>]*\/>)+<\/svg><\/span><span class="brand-lockup__name">Marvelous Ascent<\/span>/g;
 for (const page of pages) {
   const html = read(page);
   const lockups = html.match(/class="(?:logo|ma-logo) brand-lockup"/g) || [];
   assert.equal(lockups.length, 2, 'Header and footer need matching logos: '+page);
-  assert.equal(html.split(mark).length-1, 2, 'Logo markup must match on '+page);
+  const marks = html.match(mark) || [];
+  assert.equal(marks.length, 2, 'Logo markup must match on '+page);
+  assert.equal(new Set(marks).size, 1, 'Header and footer logos differ on '+page);
+  assert.doesNotMatch(html, /\[MA\]/, 'The old [MA] logo remains on '+page);
   assert.doesNotMatch(html, /class="logo-bracket"|class="ma-monogram"/, 'Legacy logo styling remains on '+page);
 }
-assert.match(read('scripts/generate-services.mjs'), /brand-lockup__mark/, 'Generated pages must use the same logo');
+assert.match(read('scripts/site-shell.mjs'), /brand-lockup__mark/, 'Generated pages must use the same logo');
+const markPath = read('favicon.svg').match(/ d="([^"]+)"/)[1];
+assert.ok(read('scripts/site-shell.mjs').includes(markPath), 'The tab icon and the logo must be the same drawing');
+/* One emerald accent. Royal blue, neon green and glows were retired in December 2026. */
+for (const file of ['brand.css','welcome.css','services.css','showcase.css','online-presence.css','ayoleyi.css','money-tracker.css','demos.css','scripts/site-shell.mjs','site-navigation.js','favicon.svg']) {
+  assert.doesNotMatch(read(file), /#(?:1D4ED8|2563EB|0E74C9|82C2FF|2BFF88|00E56B|00FF7F|00FF66)\b|--blue|conic-gradient/i, 'Retired colour in '+file);
+}
 const welcomeCss = read('welcome.css');
 assert.ok(welcomeCss.includes('.warm-home .warm-headline{font-size:clamp(2.15rem,2.9vw,2.75rem)'), 'Compact responsive hero typography is required');
 const home = read('index.html');
@@ -125,9 +137,15 @@ const brief = read('project-brief.html');
 assert.match(brief, /id="brief-review"/, 'Form review missing');
 assert.match(brief, /does not submit anything to a server/, 'Draft-only notice missing');
 assert.equal((brief.match(/class="warm-intake-step"/g)||[]).length,3,'Expected 3 project-intake steps');
-const ui = read('ui-scripts.js');
-assert.match(ui, /safeName/, 'Local personalisation name escaping required');
-assert.match(ui, /setAttribute\('aria-expanded'/, 'Mobile menu accessibility state required');
+assert.match(read('site-navigation.js'), /aria-expanded/, 'Mobile menu accessibility state required');
+/* The small demos: labelled, never sent or saved, and typed words go in as text. */
+const demosJs = read('demos.js');
+assert.doesNotMatch(demosJs, /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorage|indexedDB|document\.cookie/, 'The demos must not send or save what people type');
+assert.doesNotMatch(demosJs, /innerHTML|outerHTML|insertAdjacentHTML|document\.write/, 'The demos must add typed words as text, not HTML');
+for (const page of ['automated-lead-gen.html','custom-bi-dashboards.html','web-social-automation.html','automated-document-processing.html']) {
+  assert.match(read(page), /<span class="ma-sample">Sample<\/span>/, 'The demo must be labelled as a sample: '+page);
+}
+assert.match(read('automated-document-processing.html'), /We don’t take real documents until we’ve agreed in writing/, 'The document demo must say real documents are not taken');
 const briefJs = read('project-brief.js');
 assert.match(briefJs, /encodeURIComponent\(body\)/, 'Email draft encoding missing');
 assert.doesNotMatch(briefJs, /fetch\(|XMLHttpRequest/, 'Project brief must not claim persistence');
