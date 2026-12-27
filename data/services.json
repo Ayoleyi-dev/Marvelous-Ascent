@@ -152,7 +152,7 @@
       "type": "Working demo",
       "title": "A bot for a made-up bakery",
       "action": "Ask to see it on WhatsApp",
-      "description": "Our Telegram demo answers questions, takes orders, sends photos and videos, and passes anything else to the owner. The bakery isn’t real, and no real money moves. Message us and we’ll show you.",
+      "description": "Our demo runs on Telegram and WhatsApp. It answers questions, takes orders, sends photos and videos, and passes anything else to the owner. The bakery isn’t real, and no real money moves. Message us and we’ll show you.",
       "href": "https://wa.me/2349061367007?text=Hello%2C%20please%20show%20me%20the%20chat%20bot%20demo."
     },
     "faqs": [
