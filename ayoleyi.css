@@ -2,7 +2,7 @@
 .ay-page h1,.ay-page h2{text-wrap:balance}
 .ay-page p{text-wrap:pretty}
 .ay-section{padding:clamp(56px,7vw,96px) 0}
-.ay-section--soft{background:var(--band);border-block:1px solid var(--border-dim)}
+.ay-section--soft{background:var(--band);border:solid var(--border-dim);border-width:1px 0}
 .ma-services .ay-section h2{font-size:clamp(1.7rem,3vw,2.45rem);margin:0 0 14px}
 .ay-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 

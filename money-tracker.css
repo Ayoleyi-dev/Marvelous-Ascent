@@ -23,7 +23,7 @@
 .mt-choice{display:flex}
 .mt-choice legend{margin-bottom:6px;padding:0}
 .mt-choice label{flex:1;position:relative;cursor:pointer}
-.mt-choice input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.mt-choice input{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
 .mt-choice span{display:grid;place-items:center;min-height:46px;padding:6px 8px;border:1px solid var(--text-muted);margin-left:-1px;font-size:15px;font-weight:600;line-height:1.2;text-align:center;color:var(--text-dim)}
 .mt-choice label:first-of-type span{border-radius:8px 0 0 8px;margin-left:0}
 .mt-choice label:last-of-type span{border-radius:0 8px 8px 0}
@@ -44,7 +44,7 @@
 .mt-page .mt-news p{flex:1 1 220px;font-weight:600;color:var(--text);overflow-wrap:anywhere}
 .mt-news div{display:flex;gap:18px}
 .mt-news button,.mt-paid{min-height:44px;font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;color:var(--accent);background:none;border:0;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
-.mt-figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 0;border-block:1px solid var(--border-dim)}
+.mt-figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 0;border:solid var(--border-dim);border-width:1px 0}
 .mt-figures div{padding:14px 0 14px clamp(10px,2vw,20px)}
 .mt-figures div:first-child{padding-left:0}
 .mt-figures div+div{border-left:1px solid var(--border-dim)}
@@ -119,7 +119,7 @@ text[data-part="0"]{fill:var(--on-p0)}text[data-part="1"]{fill:var(--on-p1)}text
 .mt-cta .ma-actions{margin:24px 0 26px}
 
 @media(max-width:480px){.mt-cta .ma-button{width:100%}}
-@media(max-width:360px){.mt-book{padding-inline:14px}.mt-book th+th,.mt-book td+td{padding-left:7px}}
+@media(max-width:360px){.mt-book{padding-left:14px;padding-right:14px}.mt-book th+th,.mt-book td+td{padding-left:7px}}
 @media(min-width:900px){
  .mt-grid{grid-template-columns:330px minmax(0,1fr);gap:clamp(32px,4.5vw,60px);align-items:start}
  .mt-form{position:sticky;top:calc(var(--header) + 24px)}

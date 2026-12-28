@@ -5,7 +5,8 @@ export const esc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&l
 export const whatsapp = text => 'https://wa.me/2349061367007?text=' + encodeURIComponent(text).replace(/'/g, '%27');
 const HELLO = 'Hello Marvelous Ascent, I found your website. My business is: ';
 
-const logo = '<span class="brand-lockup__mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8.2 25V14.6L14.4 20.8L23.8 9.8V25"/></svg></span><span class="brand-lockup__name">Marvelous Ascent</span>';
+// The sizes keep the drawings small if a bad connection loses the stylesheet.
+const logo = '<span class="brand-lockup__mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8.2 25V14.6L14.4 20.8L23.8 9.8V25"/></svg></span><span class="brand-lockup__name">Marvelous Ascent</span>';
 
 // Hand-written pages. `active` marks the menu link; `bar: false` leaves out the WhatsApp button at the bottom of phones.
 export const pages = [
@@ -54,7 +55,7 @@ export function header(p = '', active = '', text = HELLO) {
   ${link('Our work', 'work.html', 'work')}
   ${link('Try a demo', 'money-tracker.html', 'demo')}
   ${link('Meet our CEO', 'ayoleyi.html', 'ceo')}
-  <button class="ma-theme" type="button" aria-pressed="false"><span>Dark mode</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  <button class="ma-theme" type="button" aria-pressed="false"><span>Dark mode</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
   <a class="ma-button ma-wa" href="${whatsapp(text)}" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
  </nav>
 </div></header>`;

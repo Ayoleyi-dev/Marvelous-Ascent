@@ -44,7 +44,7 @@
 
 /* Questions first, tool names last */
 .op-section{padding:clamp(60px,7.5vw,100px) 0}
-.op-section--soft{background:var(--band);border-block:1px solid var(--border-dim)}
+.op-section--soft{background:var(--band);border:solid var(--border-dim);border-width:1px 0}
 .op-intro{max-width:680px;margin-bottom:clamp(26px,4vw,44px)}
 .ma-services .op-section h2{font-size:clamp(1.8rem,3.2vw,2.6rem);margin:0 0 14px}
 .op-questions{margin:0;border-top:1px solid var(--border)}

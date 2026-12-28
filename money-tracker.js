@@ -201,7 +201,8 @@
   // Pointing at a slice or its row shows which belongs to which.
   const pie = document.querySelector('.mt-pie');
   const point = (event) => {
-    const part = event.type === 'pointerleave' ? undefined : event.target.closest('[data-part]')?.dataset.part;
+    const over = event.type === 'pointerleave' ? null : event.target.closest('[data-part]');
+    const part = over ? over.dataset.part : undefined;
     pie.querySelectorAll('[data-part]').forEach((node) => node.classList.toggle('mt-dim', part !== undefined && node.dataset.part !== part));
   };
   pie.addEventListener('pointerover', point);

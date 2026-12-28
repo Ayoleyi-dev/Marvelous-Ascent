@@ -32,7 +32,7 @@
 .pick-note{margin-top:10px;font-size:14px;line-height:1.5;color:var(--text-muted)}
 
 .home-section{padding:var(--section) 0}
-.home-section--soft{background:var(--band);border-block:1px solid var(--border-dim)}
+.home-section--soft{background:var(--band);border:solid var(--border-dim);border-width:1px 0}
 .home-section h2{font-size:clamp(1.75rem,3.1vw,2.5rem)}
 .home-section p{color:var(--text-dim)}
 
@@ -123,9 +123,9 @@
 .ma-services .warm-story-tile h2{font-size:clamp(1.35rem,2vw,1.65rem);margin-bottom:12px}
 .warm-story-tile ul{padding-left:20px;display:grid;gap:8px;color:var(--text-dim)}
 .warm-story-tile li::marker{color:var(--accent)}
-.warm-story-band{padding:var(--section) 0;background:var(--band);border-block:1px solid var(--border-dim)}
+.warm-story-band{padding:var(--section) 0;background:var(--band);border:solid var(--border-dim);border-width:1px 0}
 .warm-disclosure{margin-top:14px;font-size:15px;color:var(--text-muted)}
-.warm-credits{padding-block:0 40px}
+.warm-credits{padding-top:0;padding-bottom:40px}
 .warm-credits p{font-size:14px;color:var(--text-muted)}
 .warm-credits a{text-decoration:underline;text-underline-offset:3px}
 .warm-data-diagram{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}
@@ -186,7 +186,7 @@
   .warm-home .warm-hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center}
   .warm-home .warm-hero .warm-headline{font-size:clamp(1.9rem,2.95vw,2.65rem)}
   .warm-home .warm-welcome-card{padding:22px 24px 24px}
-  .pick-options button{padding-inline:13px;font-size:15px}
+  .pick-options button{padding-left:13px;padding-right:13px;font-size:15px}
   .offers{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
   .offer{grid-template-columns:minmax(0,1fr);align-items:stretch}
   .offer>div{padding:0 10px 12px}

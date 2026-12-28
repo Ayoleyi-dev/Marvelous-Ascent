@@ -7,7 +7,7 @@
 .ma-hero{padding:clamp(36px,5vw,72px) 0 clamp(44px,5vw,72px)}
 .ma-section{padding:var(--section) 0}
 .ma-section--first{padding-top:0}
-.ma-section--soft{background:var(--band);border-block:1px solid var(--border-dim)}
+.ma-section--soft{background:var(--band);border:solid var(--border-dim);border-width:1px 0}
 .ma-split{display:grid;gap:44px clamp(40px,7vw,104px)}
 .ma-breadcrumb{display:flex;flex-wrap:wrap;gap:4px 9px;align-items:center;margin-bottom:14px;font-size:15px;color:var(--text-muted)}
 .ma-breadcrumb a{display:inline-flex;align-items:center;min-height:44px;color:var(--text-dim);text-decoration:underline;text-underline-offset:4px}

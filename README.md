@@ -16,6 +16,7 @@ We help teams make sense of scattered information, reduce repetitive work and bu
 - Case studies for GetStudyTools, the Suprema platform demo, SonofIAM and DIAMS, with other examples clearly marked fictional.
 - Light and dark themes: one emerald accent on quiet neutrals. Emerald marks what you can act on, and the logo. The first visit follows the device; the button in the menu changes it.
 - Every enquiry form writes a message and opens WhatsApp or the email app. The visitor must press **Send** there. Nothing is stored.
+- Opens on old iPhones and cheap phones. Every WebP picture needs a JPG copy with the same name beside it, for iPhones before iOS 14, and scripts can't use `?.`, `??` or anything newer. `check-site.mjs` checks both, and the fallbacks for old iPhones are at the end of `brand.css`.
 - Newsletter form uses an existing external Make webhook; delivery, consent records, list storage and unsubscribing require separate end-to-end verification.
 
 ## File map

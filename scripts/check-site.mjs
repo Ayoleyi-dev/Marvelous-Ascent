@@ -153,4 +153,13 @@ const sitemap = read('sitemap.xml');
 for (const required of ['online-presence.html','ayoleyi.html','money-tracker.html','privacy.html','work.html','work/getstudytools.html','work/suprema.html','work/sonofiam.html','work/diams.html','project-brief.html']) {
   assert.ok(sitemap.includes('/'+required+'</loc>'),'Sitemap missing '+required);
 }
+/* Older iPhones (iOS 12 and 13): one line of newer syntax stops the whole file, and they can't show WebP. */
+for (const file of new Set(pages.flatMap(page => [...read(page).matchAll(/<script src="(?:\.\.\/)?([^"]+)"/g)].map(m => m[1])))) {
+  assert.doesNotMatch(read(file), /\?\.[a-z_$[(]|\?\?|\|\|=|&&=|\.replaceAll\(|\.at\(/i, 'Syntax older iPhones can’t read in '+file);
+}
+for (const page of pages) {
+  for (const [, src] of read(page).matchAll(/<img[^>]*src="([^"]+)\.webp"/g)) {
+    assert.ok(fs.existsSync(path.resolve(root, path.dirname(page), src+'.jpg')), 'JPG copy for older iPhones missing: '+src+'.webp in '+page);
+  }
+}
 console.log('PASS: '+pages.length+' pages, links, anchors, honest proof and safe project brief');

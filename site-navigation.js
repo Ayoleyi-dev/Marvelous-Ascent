@@ -3,6 +3,18 @@
   'use strict';
   const root = document.documentElement;
 
+  // iPhones before iOS 14 (5s, 6, and others never updated) lack this, and the page scripts that run after this one use it.
+  if (!Element.prototype.replaceChildren) {
+    Element.prototype.replaceChildren = function (...inside) {
+      while (this.lastChild) this.removeChild(this.lastChild);
+      this.append(...inside);
+    };
+  }
+  // They can't show WebP pictures either, so swap in the JPG copy that sits beside each one.
+  const useJpg = image => { if (/\.webp$/.test(image.src)) image.src = image.src.replace(/\.webp$/, '.jpg'); };
+  document.addEventListener('error', event => { if (event.target.tagName === 'IMG') useJpg(event.target); }, true);
+  document.querySelectorAll('img').forEach(image => { if (image.complete && image.currentSrc && !image.naturalWidth) useJpg(image); });
+
   // Light and dark. The first choice follows the device; the page's <head> sets it before anything is drawn.
   const toggle = document.querySelector('.ma-theme');
   const bars = document.querySelectorAll('meta[name="theme-color"]');
@@ -65,8 +77,9 @@
   }
 
   // Parts of the page settle into place just before you reach them, so nothing you are reading looks faded.
+  // Only on computers: a slow phone can scroll faster than it draws, and would show empty gaps.
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  if (calm.matches || !('IntersectionObserver' in window)) return;
+  if (calm.matches || !matchMedia('(hover: hover) and (min-width: 760px)').matches || !('IntersectionObserver' in window)) return;
   const parts = 'main h2,.offer,.home-work li,.showcase-preview,.warm-ceo,.home-form,.ma-service,.ma-demos li,.ma-steps li,.ma-says li,.ma-evidence figure,.ay-chat li,.ay-work li,.warm-case,.warm-figure,.op-questions>div,.op-three>div,.op-monthly';
   const working = '.demo,.mt-grid,.warm-intake-card';
   const waiting = [];

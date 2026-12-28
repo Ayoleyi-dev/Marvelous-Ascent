@@ -54,7 +54,7 @@ function renderHub(data) {
     'advertising-optimisation': 'M4 9.500v5h3.500l8.5 4v-13l-8.5 4zM19 9a4.5 4.5 0 0 1 0 6M8 14.500l1 5h2.5',
     'market-research': 'M6 4.500h12V21H6zM9.5 3h5v3h-5zM9.3 13l2 2 3.6-4'
   };
-  const row = s => `<li><a class="ma-service" href="services/${esc(s.slug)}.html"><svg class="ma-service-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[s.slug]}"/></svg><h3>${esc(s.plain)}</h3><p>${esc(s.summary)}</p><span class="ma-service-name">${esc(s.title)}</span></a></li>`;
+  const row = s => `<li><a class="ma-service" href="services/${esc(s.slug)}.html"><svg class="ma-service-icon" viewBox="0 0 24 24" width="46" height="46" aria-hidden="true"><path d="${icons[s.slug]}"/></svg><h3>${esc(s.plain)}</h3><p>${esc(s.summary)}</p><span class="ma-service-name">${esc(s.title)}</span></a></li>`;
   const ready = data.filter(s => s.status === 'Available to scope');
   const pilot = data.filter(s => s.status !== 'Available to scope');
   const hello = 'Hello Marvelous Ascent, I looked at your services. What I need help with is: ';

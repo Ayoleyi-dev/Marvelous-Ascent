@@ -14,7 +14,7 @@
 .showcase-kpis dt{font-size:14px;line-height:1.35;color:var(--text-muted)}
 .showcase-kpis dd{font-size:clamp(1.45rem,3vw,1.95rem);font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
 @media(max-width:480px){.showcase-kpis{gap:8px}.showcase-kpis div{padding:11px 10px}}
-@media(max-width:360px){.showcase-kpis dd{font-size:1.2rem}.showcase-kpis div{padding-inline:8px}}
+@media(max-width:360px){.showcase-kpis dd{font-size:1.2rem}.showcase-kpis div{padding-left:8px;padding-right:8px}}
 .showcase-preview h4{font-size:16px;font-weight:650}
 .showcase-chart-rows{display:grid;gap:16px;margin-top:14px}
 .showcase-chart-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 14px;font-size:16px;line-height:1.35}
