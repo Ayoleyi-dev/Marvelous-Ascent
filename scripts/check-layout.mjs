@@ -65,9 +65,9 @@ try {
    await page.close();
  }
  // Cross-page brand check at mobile width.
- for(const filename of ['online-presence.html','ayoleyi.html','privacy.html','services.html','work.html','work/getstudytools.html','work/suprema.html','project-brief.html','services/data-analytics.html']){
+ for(const filename of ['online-presence','ayoleyi','privacy','services','work','work/getstudytools','work/suprema','project-brief','services/data-analytics']){
    const page=await browser.newPage({viewport:{width:390,height:844}});
-   await page.goto(pathToFileURL(path.join(root,filename)).href,{waitUntil:'domcontentloaded'});
+   await page.goto(pathToFileURL(path.join(root,filename,'index.html')).href,{waitUntil:'domcontentloaded'});
    const status=await page.evaluate(()=>{
      const logo=document.querySelector('.ma-header .brand-lockup');
      return {text:logo?.querySelector('.brand-lockup__name')?.textContent?.trim(),

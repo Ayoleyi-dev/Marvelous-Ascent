@@ -1,6 +1,6 @@
 /* Counts visits with Cloudflare Web Analytics. It sets no cookies and saves nothing on the visitor's device.
    The token isn't a secret: it only says which site a visit belongs to. Leave it empty to stop counting.
-   When the site moves to its own domain, change HOST here and the hostname in Cloudflare. privacy.html describes this. */
+   When the site moves to its own domain, change HOST here and the hostname in Cloudflare. The privacy page describes this. */
 (() => {
   'use strict';
   const TOKEN = '71df495c2dbb41089d110a83a9b67677';

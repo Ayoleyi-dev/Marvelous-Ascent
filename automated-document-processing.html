@@ -1,83 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <!-- shared head: edit scripts/site-shell.mjs -->
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>try{var t=localStorage.getItem('ma_theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
-<meta name="theme-color" content="#F9FAF9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#090F0C" media="(prefers-color-scheme: dark)">
-<meta name="format-detection" content="telephone=no">
-<meta name="apple-mobile-web-app-title" content="Marvelous Ascent">
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<!-- end of shared head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>location.replace('automated-document-processing/'+location.search+location.hash)</script>
+<meta http-equiv="refresh" content="0; url=automated-document-processing/">
 <title>Read a document demo | Marvelous Ascent</title>
+<link rel="canonical" href="https://ayoleyi-dev.github.io/Marvelous-Ascent/automated-document-processing/">
 <meta name="description" content="See a messy invoice or order list turned into a tidy table, with anything unclear marked for a person to check.">
-<link rel="canonical" href="https://ayoleyi-dev.github.io/Marvelous-Ascent/automated-document-processing.html">
-<meta property="og:title" content="Read a document demo | Marvelous Ascent"><meta property="og:description" content="See a messy invoice or order list turned into a tidy table, with anything unclear marked for a person to check."><meta property="og:type" content="website"><meta property="og:url" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/automated-document-processing.html">
-<meta property="og:image" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/img/share-emerald.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Marvelous Ascent: websites, chat bots and clear records, looked after for you"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="services.css"><link rel="stylesheet" href="demos.css">
-<script src="site-navigation.js" defer></script><script src="demos.js" defer></script><script src="analytics.js" defer></script>
+<meta property="og:title" content="Read a document demo | Marvelous Ascent">
+<meta property="og:description" content="See a messy invoice or order list turned into a tidy table, with anything unclear marked for a person to check.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/automated-document-processing/">
+<meta property="og:image" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/img/share-emerald.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marvelous Ascent: websites, chat bots and clear records, looked after for you">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="ma-services ma-has-bar">
-<a class="ma-skip" href="#main">Skip to content</a>
-<header class="ma-header" id="site-header"><div class="ma-container ma-header-inner">
- <a class="ma-logo brand-lockup" href="index.html" aria-label="Marvelous Ascent home"><span class="brand-lockup__mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8.2 25V14.6L14.4 20.8L23.8 9.8V25"/></svg></span><span class="brand-lockup__name">Marvelous Ascent</span></a>
- <button class="ma-menu-button" type="button" aria-expanded="false" aria-controls="ma-menu"><span class="ma-menu-icon" aria-hidden="true"></span><span class="ma-menu-label">Menu</span></button>
- <nav class="ma-main-nav" id="ma-menu" aria-label="Main menu">
-  <a href="index.html" class="ma-only-phone">Home</a>
-  <a href="services.html">Services</a>
-  <a href="online-presence.html">Online presence</a>
-  <a href="work.html">Our work</a>
-  <a href="money-tracker.html">Try a demo</a>
-  <a href="ayoleyi.html">Meet our CEO</a>
-  <button class="ma-theme" type="button" aria-pressed="false"><span>Dark mode</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
-  <a class="ma-button ma-wa" href="https://wa.me/2349061367007?text=Hello%20Marvelous%20Ascent%2C%20I%20found%20your%20website.%20My%20business%20is%3A%20" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
- </nav>
-</div></header>
-<main id="main" tabindex="-1">
-<section class="ma-hero"><div class="ma-container">
- <nav aria-label="Breadcrumb" class="ma-breadcrumb"><a href="services.html">Services</a><span aria-hidden="true">/</span><span aria-current="page">Read a document demo</span></nav>
- <h1>Turn messy documents into <span class="lit">a tidy table</span></h1>
- <p class="ma-lead">Software can read invoices and order lists and type them up for you. Anything it isn’t sure of goes to a person.</p>
-</div></section>
-<section class="ma-section ma-section--first" aria-label="Demo"><div class="ma-container">
-<div class="demo demo--two">
- <div class="demo-panel demo-form">
-  <div class="demo-head" style="margin-bottom:0"><h2>The document</h2><span class="ma-sample">Sample</span></div>
-  <div class="ma-field"><label for="doc-choice">Choose one</label><select id="doc-choice" autocomplete="off"><option value="invoice">A supplier’s invoice</option><option value="orders">A list of orders</option></select></div>
-  <p class="demo-paper" id="paper-invoice">GREENFIELD SUPPLIES
-Inv no: GS-0047
-Date: Januarv 1?. 2026
-Flour 50kg x 4 .... N180.000
-Sugar 50kg x 2 .... N150,000
-TOTAL .... N33O,000</p>
-  <p class="demo-paper" id="paper-orders" hidden>#291, amina bello, blue sneakers 42, 1, 28000
-292 - JOHN EZE - red hoodie (M) - 2 @ 9000
-294; Kemi O.; sandals; 1; ???</p>
-  <button class="ma-button" type="button" id="doc-read">Read this document</button>
- </div>
- <div class="demo-panel" id="demo-results">
-  <div class="demo-head"><h2>The tidy version</h2></div>
-  <p id="doc-empty">Press “Read this document” and it shows here.</p>
-  <dl class="demo-row" id="table-invoice" hidden><div><dt>Supplier</dt><dd>Greenfield Supplies</dd></div><div><dt>Invoice number</dt><dd>GS-0047</dd></div><div><dt>Date</dt><dd class="demo-check">January 2026. The day is smudged, please check</dd></div><div><dt>Flour 50kg, 4 bags</dt><dd>₦180,000</dd></div><div><dt>Sugar 50kg, 2 bags</dt><dd>₦150,000</dd></div><div><dt>Total</dt><dd>₦330,000, and it adds up</dd></div></dl>
-  <dl class="demo-row" id="table-orders" hidden><div><dt>291, Amina Bello<br>Blue sneakers, size 42</dt><dd>₦28,000</dd></div><div><dt>292, John Eze<br>2 red hoodies, size M</dt><dd>₦18,000</dd></div><div><dt>294, Kemi O.<br>1 pair of sandals</dt><dd class="demo-check">No price, please check</dd></div></dl>
-  <p class="demo-note" id="doc-status" role="status" style="margin-top:16px"></p>
- </div>
-</div>
-<div style="max-width:42em;margin-top:32px"><h3>Before you send us real documents</h3><p>This page is a demo with written-in answers, so there’s nowhere to upload a file. We don’t take real documents until we’ve agreed in writing how they’re kept safe, who can see them and when they’re deleted.</p></div>
-</div></section>
-<section class="ma-cta ma-section--soft"><div class="ma-container"><h2>Still typing documents by hand?</h2><p>Tell us how you do it now. We’ll say whether we can help, and what it would cost.</p><div class="ma-actions"><a class="ma-button ma-wa" href="https://wa.me/2349061367007?text=Hello%20Marvelous%20Ascent%2C%20I%20saw%20the%20document%20demo.%20The%20documents%20we%20handle%20are%3A%20" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a><a class="ma-button ma-button--outline" href="services/workflow-automation.html">Read about automatic admin</a></div></div></section>
-</main>
-<footer class="ma-footer"><div class="ma-container ma-footer-content">
- <div><a href="index.html" class="ma-logo brand-lockup"><span class="brand-lockup__mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8.2 25V14.6L14.4 20.8L23.8 9.8V25"/></svg></span><span class="brand-lockup__name">Marvelous Ascent</span></a><p>Websites, chat bots and clear records for businesses, looked after for you. Based in Lagos.</p><div class="ma-footer-contact"><a href="https://wa.me/2349061367007" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="tel:+2349061367007">Call 0906 136 7007</a><a href="mailto:meet.ayoleyi@gmail.com">Email us</a></div></div>
- <div class="ma-footer-links"><a href="services.html">Services</a><a href="online-presence.html">Online presence</a><a href="work.html">Our work</a><a href="money-tracker.html">Money tracker demo</a><a href="ayoleyi.html">Meet our CEO</a><a href="project-brief.html">Start a project</a><a href="privacy.html">Privacy</a></div>
-</div><div class="ma-container ma-copyright">© 2026 Marvelous Ascent</div>
-<div class="ma-bar"><a class="ma-button ma-wa" href="https://wa.me/2349061367007?text=Hello%20Marvelous%20Ascent%2C%20I%20found%20your%20website.%20My%20business%20is%3A%20" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></div>
-</footer>
-</body>
+<body><p>This page has moved. <a href="automated-document-processing/">Open it here</a>.</p></body>
 </html>

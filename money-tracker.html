@@ -1,146 +1,22 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-<meta charset="utf-8"><!-- shared head: edit scripts/site-shell.mjs -->
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>try{var t=localStorage.getItem('ma_theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
-<meta name="theme-color" content="#F9FAF9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#090F0C" media="(prefers-color-scheme: dark)">
-<meta name="format-detection" content="telephone=no">
-<meta name="apple-mobile-web-app-title" content="Marvelous Ascent">
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<!-- end of shared head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>location.replace('money-tracker/'+location.search+location.hash)</script>
+<meta http-equiv="refresh" content="0; url=money-tracker/">
 <title>Try the money tracker | Marvelous Ascent</title>
+<link rel="canonical" href="https://ayoleyi-dev.github.io/Marvelous-Ascent/money-tracker/">
 <meta name="description" content="Add a sale to a made-up bakery’s week and see who hasn’t paid, what’s missing from stock and where the money went.">
-<link rel="canonical" href="https://ayoleyi-dev.github.io/Marvelous-Ascent/money-tracker.html">
 <meta property="og:title" content="Who owes your shop, and where did the money go?">
 <meta property="og:description" content="Try it on your phone: add a sale to a made-up bakery and see what the owner sees.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/money-tracker.html">
-<meta property="og:image" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/img/share-money-emerald.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A sample week at a made-up bakery, with ₦78,800 to follow up">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/money-tracker/">
+<meta property="og:image" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/img/share-money-emerald.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A sample week at a made-up bakery, with ₦78,800 to follow up">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="services.css"><link rel="stylesheet" href="welcome.css"><link rel="stylesheet" href="money-tracker.css">
-<script src="site-navigation.js" defer></script><script src="money-tracker.js" defer></script><script src="analytics.js" defer></script>
 </head>
-<body class="ma-services mt-page">
-<a class="warm-skip" href="#main">Skip to content</a>
-<header class="ma-header" id="site-header"><div class="ma-container ma-header-inner">
- <a class="ma-logo brand-lockup" href="index.html" aria-label="Marvelous Ascent home"><span class="brand-lockup__mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8.2 25V14.6L14.4 20.8L23.8 9.8V25"/></svg></span><span class="brand-lockup__name">Marvelous Ascent</span></a>
- <button class="ma-menu-button" type="button" aria-expanded="false" aria-controls="ma-menu"><span class="ma-menu-icon" aria-hidden="true"></span><span class="ma-menu-label">Menu</span></button>
- <nav class="ma-main-nav" id="ma-menu" aria-label="Main menu">
-  <a href="index.html" class="ma-only-phone">Home</a>
-  <a href="services.html">Services</a>
-  <a href="online-presence.html">Online presence</a>
-  <a href="work.html">Our work</a>
-  <a href="money-tracker.html" aria-current="page">Try a demo</a>
-  <a href="ayoleyi.html">Meet our CEO</a>
-  <button class="ma-theme" type="button" aria-pressed="false"><span>Dark mode</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
-  <a class="ma-button ma-wa" href="https://wa.me/2349061367007?text=Hello%20Marvelous%20Ascent%2C%20I%20found%20your%20website.%20My%20business%20is%3A%20" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
- </nav>
-</div></header>
-<main id="main" tabindex="-1">
-<div class="ma-container">
- <div class="mt-intro">
-  <h1>Know who owes you, and <span class="lit">where the money went.</span></h1>
-  <p>This is one week at a made-up bakery. Add a cake in your own name, don’t pay for it, and see what the owner sees.</p>
-  <noscript><p class="mt-noscript">This page needs JavaScript. You can <a href="work/img/money-sample.webp">see a picture of the week</a> instead.</p></noscript>
- </div>
-
- <div class="mt-grid" id="tracker" hidden>
-  <form class="mt-form" id="entry" autocomplete="off" aria-label="Add to the week">
-   <fieldset class="mt-choice"><legend>What happened?</legend>
-    <label><input type="radio" name="kind" value="sale" checked><span>A sale</span></label>
-    <label><input type="radio" name="kind" value="cost"><span>An expense</span></label>
-   </fieldset>
-
-   <fieldset class="mt-fields" id="sale-fields"><legend class="mt-hidden">The sale</legend>
-    <label class="mt-field" for="who">Customer’s name<input id="who" type="text" maxlength="40" placeholder="Type your name" autocapitalize="words" spellcheck="false" required></label>
-    <label class="mt-field" for="item">What they bought<select id="item"></select></label>
-    <div class="mt-pair">
-     <label class="mt-field" for="count">How many<input id="count" type="number" inputmode="numeric" min="1" max="999" step="1" value="1" required></label>
-     <p class="mt-total">Total<strong id="total"></strong></p>
-    </div>
-    <fieldset class="mt-choice"><legend>Have they paid?</legend>
-     <label><input type="radio" name="paid" value="no" checked><span>Not yet</span></label>
-     <label><input type="radio" name="paid" value="part"><span>Part of it</span></label>
-     <label><input type="radio" name="paid" value="all"><span>All of it</span></label>
-    </fieldset>
-    <label class="mt-field" for="part" id="part-field" hidden>How much so far, in naira<input id="part" type="number" inputmode="numeric" min="1" step="1" required disabled></label>
-   </fieldset>
-
-   <fieldset class="mt-fields" id="cost-fields" hidden disabled><legend class="mt-hidden">The expense</legend>
-    <label class="mt-field" for="what">What it was for<input id="what" type="text" maxlength="40" placeholder="Fuel for the generator" required></label>
-    <label class="mt-field" for="type">Type of cost<select id="type"></select></label>
-    <label class="mt-field" for="amount">How much, in naira<input id="amount" type="number" inputmode="numeric" min="1" max="99999999" step="1" required></label>
-   </fieldset>
-
-   <button type="submit" class="ma-button" id="add">Add this sale</button>
-   <p class="mt-note">What you type stays on this page. It isn’t sent or saved.</p>
-  </form>
-
-  <section class="mt-book" id="book" aria-labelledby="book-title" tabindex="-1">
-   <div class="mt-book-head">
-    <h2 id="book-title">Butter Lane Bakery</h2>
-    <span class="mt-sample">Sample</span>
-    <p>Monday 14 to Saturday 19 December 2026</p>
-   </div>
-   <div class="mt-news" id="news-bar" hidden>
-    <p id="news" role="status" tabindex="-1"></p>
-    <div><button type="button" id="undo">Undo</button><button type="button" id="restart">Start again</button></div>
-   </div>
-   <dl class="mt-figures">
-    <div><dt>Money in</dt><dd id="in"></dd></div>
-    <div><dt>Money out</dt><dd id="out"></dd></div>
-    <div><dt>What’s left</dt><dd id="left"></dd></div>
-   </dl>
-
-   <div class="mt-follow">
-    <h3 id="follow"></h3>
-    <p id="follow-note">Money the shop should have by now.</p>
-    <div class="mt-lists">
-     <div><h4>Not paid yet <span id="owed-total"></span></h4><ul id="owed"></ul></div>
-     <div><h4>Missing from stock <span id="missing-total"></span></h4><ul id="missing"></ul>
-      <p class="mt-note" id="missing-note">The bakery counted fewer than it should have. They may have been sold and not written down, given away or taken.</p></div>
-    </div>
-   </div>
-
-   <div class="mt-charts">
-    <figure>
-     <h3 id="split-title"></h3>
-     <div class="mt-pie"><svg id="pie" viewBox="0 0 200 200" aria-hidden="true"></svg><ul id="split"></ul></div>
-     <p class="mt-note" id="split-note" hidden></p>
-    </figure>
-    <figure>
-     <h3 id="days-title"></h3>
-     <ul class="mt-days" id="days"></ul>
-     <p class="mt-note">Money in, counted on the day of the sale.</p>
-    </figure>
-   </div>
-
-   <h3>What it was spent on</h3>
-   <ul class="mt-bars" id="types"></ul>
-
-   <details><summary>Every sale <span id="sale-count"></span></summary><table><thead><tr><th scope="col">Day</th><th scope="col">Who and what</th><th scope="col">Total</th><th scope="col">Owes</th></tr></thead><tbody id="sales"></tbody></table></details>
-   <details><summary>Every expense <span id="cost-count"></span></summary><table><thead><tr><th scope="col">Day</th><th scope="col">What for</th><th scope="col">Amount</th></tr></thead><tbody id="costs"></tbody></table></details>
-   <details><summary>The stock count</summary><table><thead><tr><th scope="col">Item</th><th scope="col">Should be left</th><th scope="col">Counted</th></tr></thead><tbody id="stock"></tbody></table></details>
-  </section>
- </div>
-</div>
-
-<section class="mt-cta"><div class="ma-container">
- <h2>Want this for your shop?</h2>
- <p>We set it up with your own items, prices and costs, in Google Sheets or Excel. You or your staff type each sale and each expense, and it does the adding up.</p>
- <div class="ma-actions"><a class="ma-button ma-wa" href="https://wa.me/2349061367007?text=Hello%2C%20I%20tried%20the%20money%20tracker%20on%20your%20website.%20I%E2%80%99d%20like%20one%20for%20my%20business." target="_blank" rel="noopener noreferrer">Ask about it on WhatsApp</a><a class="ma-button ma-button--outline" href="services/data-analytics.html">See how we work</a></div>
- <p class="mt-note">The bakery, its customers and its figures are made up. This page is a demo and forgets everything when you close it, so don’t run a shop on it. It isn’t an audit or tax advice.</p>
-</div></section>
-</main>
-<footer class="ma-footer"><div class="ma-container ma-footer-content">
- <div><a href="index.html" class="ma-logo brand-lockup"><span class="brand-lockup__mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8.2 25V14.6L14.4 20.8L23.8 9.8V25"/></svg></span><span class="brand-lockup__name">Marvelous Ascent</span></a><p>Websites, chat bots and clear records for businesses, looked after for you. Based in Lagos.</p><div class="ma-footer-contact"><a href="https://wa.me/2349061367007" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="tel:+2349061367007">Call 0906 136 7007</a><a href="mailto:meet.ayoleyi@gmail.com">Email us</a></div></div>
- <div class="ma-footer-links"><a href="services.html">Services</a><a href="online-presence.html">Online presence</a><a href="work.html">Our work</a><a href="money-tracker.html">Money tracker demo</a><a href="ayoleyi.html">Meet our CEO</a><a href="project-brief.html">Start a project</a><a href="privacy.html">Privacy</a></div>
-</div><div class="ma-container ma-copyright">© 2026 Marvelous Ascent</div>
-</footer>
-</body>
+<body><p>This page has moved. <a href="money-tracker/">Open it here</a>.</p></body>
 </html>

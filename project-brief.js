@@ -12,7 +12,7 @@
   const titles = ['About you', 'What you need', 'Check and send'];
   let active = 0;
   let message = '';
-  // Links such as project-brief.html?help=online-presence choose the matching option.
+  // Links such as project-brief/?help=online-presence choose the matching option.
   const help = new URLSearchParams(location.search).get('help');
   const wanted = [...form.querySelectorAll('#brief-service option')].find(option => option.dataset.help && option.dataset.help === help);
   if (wanted) wanted.selected = true;

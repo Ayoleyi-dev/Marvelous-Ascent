@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <!-- shared head: edit scripts/site-shell.mjs -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var t=localStorage.getItem('ma_theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<meta name="theme-color" content="#F9FAF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090F0C" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Marvelous Ascent">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<!-- end of shared head -->
+<title>Business records demo | Marvelous Ascent</title>
+<meta name="description" content="See one week of messy sales notes from a made-up shoe shop turned into one clear page.">
+<link rel="canonical" href="https://ayoleyi-dev.github.io/Marvelous-Ascent/custom-bi-dashboards/">
+<meta property="og:title" content="Business records demo | Marvelous Ascent"><meta property="og:description" content="See one week of messy sales notes from a made-up shoe shop turned into one clear page."><meta property="og:type" content="website"><meta property="og:url" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/custom-bi-dashboards/">
+<meta property="og:image" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/img/share-emerald.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Marvelous Ascent: websites, chat bots and clear records, looked after for you"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../brand.css"><link rel="stylesheet" href="../services.css"><link rel="stylesheet" href="../demos.css">
+<script src="../site-navigation.js" defer></script><script src="../demos.js" defer></script><script src="../analytics.js" defer></script>
+</head>
+<body class="ma-services ma-has-bar">
+<a class="ma-skip" href="#main">Skip to content</a>
+<header class="ma-header" id="site-header"><div class="ma-container ma-header-inner">
+ <a class="ma-logo brand-lockup" href="../" aria-label="Marvelous Ascent home"><span class="brand-lockup__mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8.2 25V14.6L14.4 20.8L23.8 9.8V25"/></svg></span><span class="brand-lockup__name">Marvelous Ascent</span></a>
+ <button class="ma-menu-button" type="button" aria-expanded="false" aria-controls="ma-menu"><span class="ma-menu-icon" aria-hidden="true"></span><span class="ma-menu-label">Menu</span></button>
+ <nav class="ma-main-nav" id="ma-menu" aria-label="Main menu">
+  <a href="../" class="ma-only-phone">Home</a>
+  <a href="../services/">Services</a>
+  <a href="../online-presence/">Online presence</a>
+  <a href="../work/">Our work</a>
+  <a href="../money-tracker/">Try a demo</a>
+  <a href="../ayoleyi/">Meet our CEO</a>
+  <button class="ma-theme" type="button" aria-pressed="false"><span>Dark mode</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  <a class="ma-button ma-wa" href="https://wa.me/2349061367007?text=Hello%20Marvelous%20Ascent%2C%20I%20found%20your%20website.%20My%20business%20is%3A%20" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+ </nav>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="ma-hero"><div class="ma-container">
+ <nav aria-label="Breadcrumb" class="ma-breadcrumb"><a href="../services/">Services</a><span aria-hidden="true">/</span><span aria-current="page">Business records demo</span></nav>
+ <h1>From scattered notes to <span class="lit">one clear page</span></h1>
+ <p class="ma-lead">These are one week’s notes from a made-up shoe shop. Switch to the clear page to see what they add up to.</p>
+</div></section>
+<section class="ma-section ma-section--first" aria-label="Demo"><div class="ma-container">
+<div class="demo"><div class="demo-panel">
+ <div class="demo-head"><h2>One week at a shoe shop</h2><span class="ma-sample">Sample</span></div>
+ <div class="demo-switch" role="group" aria-label="Choose what to see"><button type="button" aria-pressed="true" data-show="view-notes">The notes</button><button type="button" aria-pressed="false" data-show="view-page">The clear page</button></div>
+ <p class="demo-paper" id="view-notes">Mon: 2 sandals, 12k each. Tunde sent transfer
+Tue: Mrs Ade took 1 sneakers 28,000. Will pay Friday
+wed 3 slippers @5k, cash
+Thurs: Kemi, 1 sandals 12k, paid HALF
+Fri - 2 sneakers 28k each, POS</p>
+ <div id="view-page" hidden>
+  <dl class="demo-totals"><div><dt>Sold this week</dt><dd>₦135,000</dd></div><div><dt>Paid so far</dt><dd>₦101,000</dd></div><div><dt>Still owed</dt><dd class="demo-check">₦34,000</dd></div></dl>
+  <h3>What sold</h3>
+  <div class="demo-bars"><div><span>Sneakers</span><strong>₦84,000</strong><i style="flex-basis:100%"></i></div><div><span>Sandals</span><strong>₦36,000</strong><i style="flex:0 0 42.9%"></i></div><div><span>Slippers</span><strong>₦15,000</strong><i style="flex:0 0 17.9%"></i></div></div>
+  <p class="demo-next"><strong>What to do next:</strong> ask Mrs Ade for ₦28,000 and Kemi for ₦6,000.</p>
+ </div>
+</div>
+<p class="demo-note">The shop, its customers and its figures are made up. For a fuller example you can add your own sales to, <a class="ma-link" href="../money-tracker/">try the money tracker</a>.</p></div>
+</div></section>
+<section class="ma-cta ma-section--soft"><div class="ma-container"><h2>Want your own clear page?</h2><p>Tell us how you do it now. We’ll say whether we can help, and what it would cost.</p><div class="ma-actions"><a class="ma-button ma-wa" href="https://wa.me/2349061367007?text=Hello%20Marvelous%20Ascent%2C%20I%20saw%20the%20business%20records%20demo.%20My%20business%20is%3A%20" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a><a class="ma-button ma-button--outline" href="../services/data-analytics/">Read about business records</a></div></div></section>
+</main>
+<footer class="ma-footer"><div class="ma-container ma-footer-content">
+ <div><a href="../" class="ma-logo brand-lockup"><span class="brand-lockup__mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8.2 25V14.6L14.4 20.8L23.8 9.8V25"/></svg></span><span class="brand-lockup__name">Marvelous Ascent</span></a><p>Websites, chat bots and clear records for businesses, looked after for you. Based in Lagos.</p><div class="ma-footer-contact"><a href="https://wa.me/2349061367007" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="tel:+2349061367007">Call 0906 136 7007</a><a href="mailto:meet.ayoleyi@gmail.com">Email us</a></div></div>
+ <div class="ma-footer-links"><a href="../services/">Services</a><a href="../online-presence/">Online presence</a><a href="../work/">Our work</a><a href="../money-tracker/">Money tracker demo</a><a href="../ayoleyi/">Meet our CEO</a><a href="../project-brief/">Start a project</a><a href="../privacy/">Privacy</a></div>
+</div><div class="ma-container ma-copyright">© 2026 Marvelous Ascent</div>
+<div class="ma-bar"><a class="ma-button ma-wa" href="https://wa.me/2349061367007?text=Hello%20Marvelous%20Ascent%2C%20I%20found%20your%20website.%20My%20business%20is%3A%20" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></div>
+</footer>
+</body>
+</html>

@@ -10,15 +10,15 @@
   // Each choice shows what we'd do, where to see it, and the exact message it would send.
   const answers = {
     online: ['We’ll build you a website, put you on Google and Google Maps, and keep it all running.',
-      'online-presence.html', 'See a sample monthly report', 'Hello Marvelous Ascent. People can’t find my business online. Can you help?'],
+      'online-presence/', 'See a sample monthly report', 'Hello Marvelous Ascent. People can’t find my business online. Can you help?'],
     replies: ['We’ll set up a bot that replies on WhatsApp and other apps, and passes hard questions to you.',
-      'services/chat-bots.html', 'See what the bot does', 'Hello Marvelous Ascent. I answer the same customer questions all day. Can you help?'],
+      'services/chat-bots/', 'See what the bot does', 'Hello Marvelous Ascent. I answer the same customer questions all day. Can you help?'],
     money: ['We’ll set up one record of every sale and expense, so you can see who owes you.',
-      'money-tracker.html', 'Try the money tracker', 'Hello Marvelous Ascent. I can’t tell where my business money goes. Can you help?'],
+      'money-tracker/', 'Try the money tracker', 'Hello Marvelous Ascent. I can’t tell where my business money goes. Can you help?'],
     admin: ['We’ll connect your forms, spreadsheets and messages, so routine steps take less time.',
-      'services/workflow-automation.html', 'See how it works', 'Hello Marvelous Ascent. We do a lot of our work by hand. Can you help?'],
+      'services/workflow-automation/', 'See how it works', 'Hello Marvelous Ascent. We do a lot of our work by hand. Can you help?'],
     other: ['Tell us in your own words. We’ll say whether we can help, and what we’d do first.',
-      'services.html', 'See everything we do', 'Hello Marvelous Ascent. What I need help with is: ']
+      'services/', 'See everything we do', 'Hello Marvelous Ascent. What I need help with is: ']
   };
   const picker = byId('picker');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');

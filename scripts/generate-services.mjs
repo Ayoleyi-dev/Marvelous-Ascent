@@ -1,10 +1,11 @@
 // Builds the service pages and sitemap from data/services.json, and puts the shared header, menu and footer
-// (scripts/site-shell.mjs) into the hand-written pages. Add --check to compare without writing.
+// (scripts/site-shell.mjs) into the hand-written pages. Also writes the pages left at the old .html addresses.
+// Add --check to compare without writing.
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
-import { SITE, esc, whatsapp, head, header, footer, pages, stamp } from './site-shell.mjs';
+import { SITE, esc, whatsapp, head, header, footer, pages, stamp, fileOf, up, moved, movedPage } from './site-shell.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'data/services.json'), 'utf8'));
 assert.ok(Array.isArray(data) && data.length === 8, 'Expected eight curated service families');
@@ -12,8 +13,9 @@ assert.equal(new Set(data.map(x => x.slug)).size, data.length, 'Slugs must be un
 
 const waButton = (text, label, outline) => `<a class="ma-button${outline ? ' ma-button--outline' : ''} ma-wa" href="${whatsapp(text)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
 
-function siteShell({ title, description, canonical, depth, body, text }) {
-  const p = depth ? '../' : '';
+function siteShell({ title, description, route, body, text }) {
+  const p = up(route);
+  const canonical = SITE + route;
   return `<!doctype html>
 <html lang="en" data-theme="light">
 <head>
@@ -54,15 +56,15 @@ function renderHub(data) {
     'advertising-optimisation': 'M4 9.500v5h3.500l8.5 4v-13l-8.5 4zM19 9a4.5 4.5 0 0 1 0 6M8 14.500l1 5h2.5',
     'market-research': 'M6 4.500h12V21H6zM9.5 3h5v3h-5zM9.3 13l2 2 3.6-4'
   };
-  const row = s => `<li><a class="ma-service" href="services/${esc(s.slug)}.html"><svg class="ma-service-icon" viewBox="0 0 24 24" width="46" height="46" aria-hidden="true"><path d="${icons[s.slug]}"/></svg><h3>${esc(s.plain)}</h3><p>${esc(s.summary)}</p><span class="ma-service-name">${esc(s.title)}</span></a></li>`;
+  const row = s => `<li><a class="ma-service" href="${esc(s.slug)}/"><svg class="ma-service-icon" viewBox="0 0 24 24" width="46" height="46" aria-hidden="true"><path d="${icons[s.slug]}"/></svg><h3>${esc(s.plain)}</h3><p>${esc(s.summary)}</p><span class="ma-service-name">${esc(s.title)}</span></a></li>`;
   const ready = data.filter(s => s.status === 'Available to scope');
   const pilot = data.filter(s => s.status !== 'Available to scope');
   const hello = 'Hello Marvelous Ascent, I looked at your services. What I need help with is: ';
-  return siteShell({ title: 'Our Services', description: 'What Marvelous Ascent does for businesses: websites, Google, chat bots, money records, automation, online selling, adverts and research, in plain words.', canonical: SITE + 'services.html', depth: 0, text: hello, body: `
+  return siteShell({ title: 'Our Services', description: 'What Marvelous Ascent does for businesses: websites, Google, chat bots, money records, automation, online selling, adverts and research, in plain words.', route: 'services/', text: hello, body: `
 <section class="ma-hero"><div class="ma-container">
  <h1>What do you <span class="lit">need help with?</span></h1>
  <p class="ma-lead">Pick the one that sounds like your business. If you’re not sure, send us a message and we’ll point you to the right one.</p>
- <div class="ma-actions">${waButton(hello, 'Message us on WhatsApp')}<a class="ma-button ma-button--outline" href="work.html">See our work</a></div>
+ <div class="ma-actions">${waButton(hello, 'Message us on WhatsApp')}<a class="ma-button ma-button--outline" href="../work/">See our work</a></div>
 </div></section>
 <section class="ma-section ma-section--first" aria-labelledby="catalogue-title"><div class="ma-container">
  <h2 class="sr-only" id="catalogue-title">Our services</h2>
@@ -74,21 +76,21 @@ function renderHub(data) {
  <h2>Try one now</h2>
  <p>Five small demos you can use on this site. They use made-up businesses, and nothing you type is sent or saved.</p>
  <ul class="ma-demos">
-  <li><a href="money-tracker.html"><strong>Money tracker</strong><span>Add a sale and see who owes the shop</span></a></li>
-  <li><a href="automated-lead-gen.html"><strong>New enquiries</strong><span>Send a test order and see what the owner gets</span></a></li>
-  <li><a href="custom-bi-dashboards.html"><strong>Business records</strong><span>Turn a week of notes into one clear page</span></a></li>
-  <li><a href="web-social-automation.html"><strong>Post once</strong><span>Write your news and see it in three places</span></a></li>
-  <li><a href="automated-document-processing.html"><strong>Read a document</strong><span>Turn a messy invoice into a tidy table</span></a></li>
+  <li><a href="../money-tracker/"><strong>Money tracker</strong><span>Add a sale and see who owes the shop</span></a></li>
+  <li><a href="../automated-lead-gen/"><strong>New enquiries</strong><span>Send a test order and see what the owner gets</span></a></li>
+  <li><a href="../custom-bi-dashboards/"><strong>Business records</strong><span>Turn a week of notes into one clear page</span></a></li>
+  <li><a href="../web-social-automation/"><strong>Post once</strong><span>Write your news and see it in three places</span></a></li>
+  <li><a href="../automated-document-processing/"><strong>Read a document</strong><span>Turn a messy invoice into a tidy table</span></a></li>
  </ul>
 </div></section>
 <section class="ma-section ma-section--soft"><div class="ma-container ma-handover">
- <div><h2>Rather hand it all over?</h2><p>We can run your whole online presence: website, Google Search, Google Maps, business email and a monthly report.</p></div><a class="ma-button" href="online-presence.html">See what we handle</a>
+ <div><h2>Rather hand it all over?</h2><p>We can run your whole online presence: website, Google Search, Google Maps, business email and a monthly report.</p></div><a class="ma-button" href="../online-presence/">See what we handle</a>
 </div></section>
 <section class="ma-section"><div class="ma-container">
  <h2>How it goes</h2>
  ${steps([['You tell us the problem', 'What you use now, what’s slowing you down and when you need it.'], ['We send a plan and a price', 'It’s in writing, and it says what you get and what we need from you.'], ['We build it and show you', 'We test it, teach you how to use it, and hand it over or keep running it.']])}
 </div></section>
-<section class="ma-cta"><div class="ma-container"><h2>Not sure which one you need?</h2><p>Tell us what’s bothering you, in your own words. You don’t need to know the technical name.</p><div class="ma-actions">${waButton(hello, 'Message us on WhatsApp')}<a class="ma-button ma-button--outline" href="project-brief.html">Fill in a short form</a></div></div></section>` });
+<section class="ma-cta"><div class="ma-container"><h2>Not sure which one you need?</h2><p>Tell us what’s bothering you, in your own words. You don’t need to know the technical name.</p><div class="ma-actions">${waButton(hello, 'Message us on WhatsApp')}<a class="ma-button ma-button--outline" href="../project-brief/">Fill in a short form</a></div></div></section>` });
 }
 
 // A picture of the example, for services that have one. It opens full size, because its text is small on a phone.
@@ -98,13 +100,13 @@ function renderService(s, data) {
   const bullets = items => items.map(x => `<li>${esc(x)}</li>`).join('');
   const faqs = s.faqs.map(([q, a]) => `<details class="ma-faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
   const away = s.evidence.href.startsWith('https://') ? ' target="_blank" rel="noopener noreferrer"' : '';
-  const related = data.filter(x => x.slug !== s.slug).slice(0, 3).map(x => `<li><a href="${esc(x.slug)}.html">${esc(x.plain)}</a></li>`).join('');
+  const related = data.filter(x => x.slug !== s.slug).slice(0, 3).map(x => `<li><a href="../${esc(x.slug)}/">${esc(x.plain)}</a></li>`).join('');
   const hello = `Hello Marvelous Ascent, I’d like to ask about ${s.title}. My business is: `;
   const example = !s.evidence.href.includes('#contact');
   const trial = s.status !== 'Available to scope';
-  return siteShell({ title: s.title, description: s.summary, canonical: `${SITE}services/${s.slug}.html`, depth: 1, text: hello, body: `
+  return siteShell({ title: s.title, description: s.summary, route: `services/${s.slug}/`, text: hello, body: `
 <section class="ma-hero"><div class="ma-container">
- <nav aria-label="Breadcrumb" class="ma-breadcrumb"><a href="../services.html">Services</a><span aria-hidden="true">/</span><span aria-current="page">${esc(s.title)}</span></nav>
+ <nav aria-label="Breadcrumb" class="ma-breadcrumb"><a href="../">Services</a><span aria-hidden="true">/</span><span aria-current="page">${esc(s.title)}</span></nav>
  <h1>${esc(s.plain).replace(esc(s.glow), words => `<span class="lit">${words}</span>`)}</h1>
  <p class="ma-lead">${esc(s.summary)}</p>
  <div class="ma-actions">${waButton(hello, 'Ask about this on WhatsApp')}<a class="ma-button ma-button--outline" href="${example ? '#example">See an example' : '#how">See how it goes'}</a></div>
@@ -125,19 +127,20 @@ function renderService(s, data) {
  <h2>Questions people ask</h2>
  <div>${faqs}</div>
 </div></section>
-<section class="ma-cta"><div class="ma-container"><h2>Want this for your business?</h2><p>Tell us what you use now and what isn’t working. We’ll say whether we can help.</p><div class="ma-actions">${waButton(hello, 'Ask about this on WhatsApp')}<a class="ma-button ma-button--outline" href="../project-brief.html">Fill in a short form</a></div>
- <div class="ma-related"><h3>Other things we do</h3><ul>${related}<li><a href="../services.html">All services</a></li></ul></div></div></section>` });
+<section class="ma-cta"><div class="ma-container"><h2>Want this for your business?</h2><p>Tell us what you use now and what isn’t working. We’ll say whether we can help.</p><div class="ma-actions">${waButton(hello, 'Ask about this on WhatsApp')}<a class="ma-button ma-button--outline" href="../../project-brief/">Fill in a short form</a></div>
+ <div class="ma-related"><h3>Other things we do</h3><ul>${related}<li><a href="../">All services</a></li></ul></div></div></section>` });
 }
 
 function renderSitemap(data) {
-  const urls = ['', 'online-presence.html', 'ayoleyi.html', 'money-tracker.html', 'services.html', 'work.html', 'work/getstudytools.html', 'work/suprema.html', 'work/sonofiam.html', 'work/diams.html', 'project-brief.html', 'privacy.html', 'automated-lead-gen.html', 'custom-bi-dashboards.html', 'web-social-automation.html', 'automated-document-processing.html', ...data.map(s => 'services/' + s.slug + '.html')];
+  const urls = ['', 'online-presence/', 'ayoleyi/', 'money-tracker/', 'services/', 'work/', 'work/getstudytools/', 'work/suprema/', 'work/sonofiam/', 'work/diams/', 'project-brief/', 'privacy/', 'automated-lead-gen/', 'custom-bi-dashboards/', 'web-social-automation/', 'automated-document-processing/', ...data.map(s => 'services/' + s.slug + '/')];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(x => `  <url><loc>${SITE + x}</loc></url>`).join('\n')}\n</urlset>\n`;
 }
 
 const read = file => fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n');
-const output = { 'services.html': renderHub(data), 'sitemap.xml': renderSitemap(data) };
-for (const s of data) output[`services/${s.slug}.html`] = renderService(s, data);
-for (const page of pages) output[page.file] = stamp(read(page.file), page);
+const output = { 'services/index.html': renderHub(data), 'sitemap.xml': renderSitemap(data) };
+for (const s of data) output[`services/${s.slug}/index.html`] = renderService(s, data);
+for (const page of pages) output[fileOf(page.route)] = stamp(read(fileOf(page.route)), page);
+for (const old of moved) output[old + '.html'] = movedPage(old, output[old + '/index.html']);
 const check = process.argv.includes('--check');
 for (const [file, content] of Object.entries(output)) {
   const dest = path.join(root, file);
@@ -149,4 +152,4 @@ for (const [file, content] of Object.entries(output)) {
     fs.writeFileSync(dest, content, 'utf8');
   }
 }
-console.log(`${check ? 'Verified' : 'Wrote'} ${Object.keys(output).length} pages: services, sitemap and the shared header and footer`);
+console.log(`${check ? 'Verified' : 'Wrote'} ${Object.keys(output).length} files: services, sitemap, old addresses and the shared header and footer`);

@@ -1,77 +1,22 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <!-- shared head: edit scripts/site-shell.mjs -->
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>try{var t=localStorage.getItem('ma_theme')}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
-<meta name="theme-color" content="#F9FAF9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#090F0C" media="(prefers-color-scheme: dark)">
-<meta name="format-detection" content="telephone=no">
-<meta name="apple-mobile-web-app-title" content="Marvelous Ascent">
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<!-- end of shared head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>location.replace('automated-lead-gen/'+location.search+location.hash)</script>
+<meta http-equiv="refresh" content="0; url=automated-lead-gen/">
 <title>New enquiries demo | Marvelous Ascent</title>
+<link rel="canonical" href="https://ayoleyi-dev.github.io/Marvelous-Ascent/automated-lead-gen/">
 <meta name="description" content="Send a test enquiry and see what a business owner gets: the details saved, an alert, and a reply to the customer.">
-<link rel="canonical" href="https://ayoleyi-dev.github.io/Marvelous-Ascent/automated-lead-gen.html">
-<meta property="og:title" content="New enquiries demo | Marvelous Ascent"><meta property="og:description" content="Send a test enquiry and see what a business owner gets: the details saved, an alert, and a reply to the customer."><meta property="og:type" content="website"><meta property="og:url" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/automated-lead-gen.html">
-<meta property="og:image" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/img/share-emerald.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Marvelous Ascent: websites, chat bots and clear records, looked after for you"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="services.css"><link rel="stylesheet" href="demos.css">
-<script src="site-navigation.js" defer></script><script src="demos.js" defer></script><script src="analytics.js" defer></script>
+<meta property="og:title" content="New enquiries demo | Marvelous Ascent">
+<meta property="og:description" content="Send a test enquiry and see what a business owner gets: the details saved, an alert, and a reply to the customer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/automated-lead-gen/">
+<meta property="og:image" content="https://ayoleyi-dev.github.io/Marvelous-Ascent/img/share-emerald.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marvelous Ascent: websites, chat bots and clear records, looked after for you">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="ma-services ma-has-bar">
-<a class="ma-skip" href="#main">Skip to content</a>
-<header class="ma-header" id="site-header"><div class="ma-container ma-header-inner">
- <a class="ma-logo brand-lockup" href="index.html" aria-label="Marvelous Ascent home"><span class="brand-lockup__mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8.2 25V14.6L14.4 20.8L23.8 9.8V25"/></svg></span><span class="brand-lockup__name">Marvelous Ascent</span></a>
- <button class="ma-menu-button" type="button" aria-expanded="false" aria-controls="ma-menu"><span class="ma-menu-icon" aria-hidden="true"></span><span class="ma-menu-label">Menu</span></button>
- <nav class="ma-main-nav" id="ma-menu" aria-label="Main menu">
-  <a href="index.html" class="ma-only-phone">Home</a>
-  <a href="services.html">Services</a>
-  <a href="online-presence.html">Online presence</a>
-  <a href="work.html">Our work</a>
-  <a href="money-tracker.html">Try a demo</a>
-  <a href="ayoleyi.html">Meet our CEO</a>
-  <button class="ma-theme" type="button" aria-pressed="false"><span>Dark mode</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
-  <a class="ma-button ma-wa" href="https://wa.me/2349061367007?text=Hello%20Marvelous%20Ascent%2C%20I%20found%20your%20website.%20My%20business%20is%3A%20" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
- </nav>
-</div></header>
-<main id="main" tabindex="-1">
-<section class="ma-hero"><div class="ma-container">
- <nav aria-label="Breadcrumb" class="ma-breadcrumb"><a href="services.html">Services</a><span aria-hidden="true">/</span><span aria-current="page">New enquiries demo</span></nav>
- <h1>Keep track of <span class="lit">every new enquiry</span></h1>
- <p class="ma-lead">When someone fills in your form, their details can be saved, you can get an alert, and they can get a reply. Try it with your own name.</p>
-</div></section>
-<section class="ma-section ma-section--first" aria-label="Demo"><div class="ma-container">
-<div class="demo demo--two">
- <form class="demo-panel demo-form" id="enquiry-form">
-  <div class="demo-head" style="margin-bottom:0"><h2>Pretend you’re the customer</h2></div>
-  <div class="ma-field"><label for="enquiry-name">Your name</label><input id="enquiry-name" type="text" maxlength="60" autocomplete="off" autocapitalize="words" placeholder="Halima"></div>
-  <div class="ma-field"><label for="enquiry-wants">What do you want to order?</label><input id="enquiry-wants" type="text" maxlength="120" autocomplete="off" placeholder="50 small chops for Saturday"></div>
-  <button class="ma-button" type="submit">Send a test enquiry</button>
-  <p class="demo-note">What you type stays on this page. It isn’t sent or saved.</p>
- </form>
- <div class="demo-panel" id="demo-results">
-  <div class="demo-head"><h2>What the owner gets</h2><span class="ma-sample">Sample</span></div>
-  <ul class="demo-results">
-   <li><h3>The details, saved in a list</h3><dl class="demo-row"><div><dt>Name</dt><dd id="row-name">Halima</dd></div><div><dt>Wants</dt><dd id="row-wants">50 small chops for Saturday</dd></div><div><dt>Came from</dt><dd>Website form</dd></div></dl></li>
-   <li><h3>An alert on the owner’s phone</h3><p class="demo-bubble" id="alert-text">New enquiry from Halima: 50 small chops for Saturday</p></li>
-   <li><h3>A reply to the customer</h3><p class="demo-bubble demo-bubble--sent" id="reply-text">Hello Halima, thank you for your message. We’ve got your request: 50 small chops for Saturday. We’ll confirm the price with you shortly.</p></li>
-  </ul>
-  <p class="demo-note" id="demo-status" role="status" style="margin-top:18px"></p>
- </div>
-</div>
-</div></section>
-<section class="ma-cta ma-section--soft"><div class="ma-container"><h2>Want this on your own website?</h2><p>Tell us how you do it now. We’ll say whether we can help, and what it would cost.</p><div class="ma-actions"><a class="ma-button ma-wa" href="https://wa.me/2349061367007?text=Hello%20Marvelous%20Ascent%2C%20I%20tried%20the%20new%20enquiries%20demo.%20My%20business%20is%3A%20" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a><a class="ma-button ma-button--outline" href="services/workflow-automation.html">Read about automatic admin</a></div></div></section>
-</main>
-<footer class="ma-footer"><div class="ma-container ma-footer-content">
- <div><a href="index.html" class="ma-logo brand-lockup"><span class="brand-lockup__mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" focusable="false"><rect width="32" height="32" rx="8"/><path d="M8.2 25V14.6L14.4 20.8L23.8 9.8V25"/></svg></span><span class="brand-lockup__name">Marvelous Ascent</span></a><p>Websites, chat bots and clear records for businesses, looked after for you. Based in Lagos.</p><div class="ma-footer-contact"><a href="https://wa.me/2349061367007" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="tel:+2349061367007">Call 0906 136 7007</a><a href="mailto:meet.ayoleyi@gmail.com">Email us</a></div></div>
- <div class="ma-footer-links"><a href="services.html">Services</a><a href="online-presence.html">Online presence</a><a href="work.html">Our work</a><a href="money-tracker.html">Money tracker demo</a><a href="ayoleyi.html">Meet our CEO</a><a href="project-brief.html">Start a project</a><a href="privacy.html">Privacy</a></div>
-</div><div class="ma-container ma-copyright">© 2026 Marvelous Ascent</div>
-<div class="ma-bar"><a class="ma-button ma-wa" href="https://wa.me/2349061367007?text=Hello%20Marvelous%20Ascent%2C%20I%20found%20your%20website.%20My%20business%20is%3A%20" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></div>
-</footer>
-</body>
+<body><p>This page has moved. <a href="automated-lead-gen/">Open it here</a>.</p></body>
 </html>

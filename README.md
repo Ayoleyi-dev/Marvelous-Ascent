@@ -9,8 +9,8 @@ We help teams make sense of scattered information, reduce repetitive work and bu
 ## What is here
 
 - Homepage with data, web and workflow service introductions.
-- `online-presence.html`: the monthly care offer, where we run a client's website, Google Search, Google Maps, business email and reporting.
-- Visit counting with Cloudflare Web Analytics, without cookies, described in `privacy.html`.
+- `online-presence/`: the monthly care offer, where we run a client's website, Google Search, Google Maps, business email and reporting.
+- Visit counting with Cloudflare Web Analytics, without cookies, described in `privacy/`.
 - Four small demos: new enquiries, business records, post once and read a document. All sample data; nothing typed is sent or saved.
 - Sample analytics visualisation, **not** a live data feed.
 - Case studies for GetStudyTools, the Suprema platform demo, SonofIAM and DIAMS, with other examples clearly marked fictional.
@@ -18,6 +18,12 @@ We help teams make sense of scattered information, reduce repetitive work and bu
 - Every enquiry form writes a message and opens WhatsApp or the email app. The visitor must press **Send** there. Nothing is stored.
 - Opens on old iPhones and cheap phones. Every WebP picture needs a JPG copy with the same name beside it, for iPhones before iOS 14, and scripts can't use `?.`, `??` or anything newer. `check-site.mjs` checks both, and the fallbacks for old iPhones are at the end of `brand.css`.
 - Newsletter form uses an existing external Make webhook; delivery, consent records, list storage and unsubscribing require separate end-to-end verification.
+
+## Addresses
+
+Every page is a folder with an `index.html` inside, so its address ends in `/` and not `.html`: `work/diams/index.html` is `/work/diams/`. Link to the folder, with the `/` at the end. `check-site.mjs` stops links that end in `.html`.
+
+Until January 2027 the addresses ended in `.html`. Google and people's messages still have those, and GitHub Pages can't redirect, so each old address keeps a tiny page (`work/diams.html`) that sends visitors on. The generator writes them from `moved` in `scripts/site-shell.mjs`. Don't edit or delete them, and don't add new pages to that list.
 
 ## File map
 
@@ -32,13 +38,13 @@ We help teams make sense of scattered information, reduce repetitive work and bu
 | `fonts/archivo.woff2` | Archivo, the only font, served from our own site. It has ₦ and the Yoruba letters, so check for both before changing the font. Licence in `fonts/OFL.txt` |
 | `site.webmanifest`, `img/icon-192.png`, `img/icon-512.png` | The name and icon when someone adds the site to a phone's home screen |
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | The climbing M in browser tabs and on phone home screens. The same drawing as the logo, and `check-site.mjs` compares them |
-| `online-presence.html`, `online-presence.css` | The online presence offer, with its sample monthly report. The CSS also styles its section on the homepage and services page |
-| `ayoleyi.html`, `ayoleyi.css`, `ayoleyi.js` | "Hello, I’m Ayoleyi": the page to send when someone is referred, with a message to forward. Change the message in both `#message` and the `#forward` link; `check-site.mjs` compares them |
-| `money-tracker.html`, `money-tracker.css`, `money-tracker.js` | The money tracker demo: one made-up week at a bakery that visitors can add to. Nothing typed is sent or saved, and `check-site.mjs` checks for that. The week matches `work/img/money-sample.webp` |
+| `online-presence/`, `online-presence.css` | The online presence offer, with its sample monthly report. The CSS also styles its section on the homepage and services page |
+| `ayoleyi/`, `ayoleyi.css`, `ayoleyi.js` | "Hello, I’m Ayoleyi": the page to send when someone is referred, with a message to forward. Change the message in both `#message` and the `#forward` link; `check-site.mjs` compares them |
+| `money-tracker/`, `money-tracker.css`, `money-tracker.js` | The money tracker demo: one made-up week at a bakery that visitors can add to. Nothing typed is sent or saved, and `check-site.mjs` checks for that. The week matches `work/img/money-sample.webp` |
 | `analytics.js` | Counts visits on every page. Holds the Cloudflare token and the live address |
-| `privacy.html` | What the site counts and what happens to what people type |
+| `privacy/` | What the site counts and what happens to what people type |
 | `img/share-emerald.jpg`, `img/share-online-presence-emerald.jpg`, `img/ayoleyi-share.jpg`, `img/share-money-emerald.jpg` | The pictures shown when a page is shared, for example on WhatsApp. Keep faces and words in the middle 600 px, because some apps crop to a square, and give a new picture a new file name |
-| `automated-lead-gen.html`, `custom-bi-dashboards.html`, `web-social-automation.html`, `automated-document-processing.html` | The four small demos. They keep their old addresses because Google knows them |
+| `automated-lead-gen/`, `custom-bi-dashboards/`, `web-social-automation/`, `automated-document-processing/` | The four small demos. They keep their old names because Google knows them |
 | `demos.css`, `demos.js` | Styles and script for those four demos |
 | `style.css`, `ui-scripts.js`, `doc-processing.css`, `doc-processing.js` | From the older design. No page loads them now |
 
@@ -81,7 +87,7 @@ We build in small reviewable increments so the public site remains stable while 
 
 ## Phase 1 — Service catalogue and page architecture
 
-The canonical public catalogue is `services.html`, backed by structured copy in `data/services.json`. Eight static, indexable service detail pages are generated under `services/`.
+The canonical public catalogue is `services/`, backed by structured copy in `data/services.json`. Eight static, indexable service detail pages are generated under `services/`.
 
 After changing service descriptions, status, FAQ, scope or evidence links, regenerate the HTML and sitemap:
 
@@ -91,23 +97,23 @@ node scripts/generate-services.mjs --check
 node scripts/check-site.mjs
 ```
 
-Do **not** edit generated `services.html` or files under `services/` directly. The header, footer and `<head>` live in `scripts/site-shell.mjs`, the service layout in `scripts/generate-services.mjs` and styles in `services.css`. Every other page keeps its own content, but its header and footer are overwritten by the generator.
+Do **not** edit the generated files under `services/` directly. The header, footer and `<head>` live in `scripts/site-shell.mjs`, the service layout in `scripts/generate-services.mjs` and styles in `services.css`. Every other page keeps its own content, but its header and footer are overwritten by the generator.
 
 The preserved historical demonstration pages are now labelled as simulations. The document-processing demo **does not accept file uploads**: its previous form pretended to upload and acknowledge a document without sending it. A real secure backend, data handling agreement and review are required before accepting documents from customers.
 
-Current route flow: `index.html` → `services.html` → `services/<slug>.html` → `index.html#contact`. Search metadata and crawl routes are in `sitemap.xml` and `robots.txt`. Client authentication, CRM persistence and email integration remain future work.
+Current route flow: `/` → `/services/` → `/services/<slug>/` → `/#contact`. Search metadata and crawl routes are in `sitemap.xml` and `robots.txt`. Client authentication, CRM persistence and email integration remain future work.
 
 ## Welcoming public experience and case studies
 
 The homepage now begins with what visitors need to accomplish, rather than unverified ROI figures or technical performance claims. It includes four problem-first paths, a real-work preview, transparent delivery steps and a guided project brief. The layout uses `welcome.css` over the existing brand tokens and keeps both colour themes.
 
-- `work.html` — entry point to selected proof-first case studies.
-- `work/getstudytools.html` — our own live product at https://getstudytools.com. No traffic, ranking or income figures are claimed. The number of tools is also on `index.html` and `work.html`, so change all three when tools are added.
-- `work/suprema.html` — a working demo built for Suprema Livestock & Genetics. Always say it is a demo: sample data, simulated payments, no real money. The page credits the animal photos, so keep that line while the screenshots stay.
+- `work/` — entry point to selected proof-first case studies.
+- `work/getstudytools/` — our own live product at https://getstudytools.com. No traffic, ranking or income figures are claimed. The number of tools is also on the homepage and `work/`, so change all three when tools are added.
+- `work/suprema/` — a working demo built for Suprema Livestock & Genetics. Always say it is a demo: sample data, simulated payments, no real money. The page credits the animal photos, so keep that line while the screenshots stay.
 - `work/img/` — real screenshots of both, as WebP, plus JPEG link previews. Leave out names of people when retaking them.
-- `work/sonofiam.html` — delivered website and commerce foundation; public website is the evidence, while outcomes such as conversion or SEO changes remain unmeasured.
-- `work/diams.html` — operational master tracker designed while working as a Data & Analytics Officer. This is founding professional experience, **not** an independently contracted agency case study. No internal contact records or sensitive workbook screenshots are published.
-- `project-brief.html` and `project-brief.js` — three-step intake, browser-side validation, safe text rendering and review. The last step **opens WhatsApp or the visitor's own email app**, or copies the message, and they press Send themselves. There is no backend, automatic lead record or response-time guarantee.
+- `work/sonofiam/` — delivered website and commerce foundation; public website is the evidence, while outcomes such as conversion or SEO changes remain unmeasured.
+- `work/diams/` — operational master tracker designed while working as a Data & Analytics Officer. This is founding professional experience, **not** an independently contracted agency case study. No internal contact records or sensitive workbook screenshots are published.
+- `project-brief/` and `project-brief.js` — three-step intake, browser-side validation, safe text rendering and review. The last step **opens WhatsApp or the visitor's own email app**, or copies the message, and they press Send themselves. There is no backend, automatic lead record or response-time guarantee.
 
 The previous fictional healthcare, ecommerce and real-estate testimonials, automated ROI figures and fake performance proof have been removed from the homepage. The old concept/demo pages remain secondary and explicitly labelled.
 
@@ -125,7 +131,7 @@ The new pages are included in the generated sitemap. Do not merge the developmen
 
 ## The online presence offer
 
-`online-presence.html` sells ongoing care, not a one-off build. Keep these true when you edit it:
+`online-presence/` sells ongoing care, not a one-off build. Keep these true when you edit it:
 
 - **The sample report is made up.** The label "Sample" and the line under it stay. The same numbers are in `showcase.js` (the "Your website’s month" example), `work/img/monthly-report.webp` and `img/share-online-presence-emerald.jpg`, so change them all together.
 - **No prices, and no ranking promises.** Setup and monthly prices are quoted in writing.
@@ -133,7 +139,7 @@ The new pages are included in the generated sitemap. Do not merge the developmen
 - **No details from client proposals.** Suprema stays described as a demo.
 - **Proof has to be real.** GetStudyTools is in Google Search Console and Bing Webmaster Tools, and SonofIAM has Google Analytics with a consent choice. Add numbers only when there are real ones and the client agrees.
 
-`project-brief.html?help=online-presence` opens the brief with that option already chosen.
+`project-brief/?help=online-presence` opens the brief with that option already chosen.
 
 ### Moving to our own domain
 

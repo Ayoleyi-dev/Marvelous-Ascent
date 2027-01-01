@@ -1,4 +1,4 @@
-/* The two buttons under the message to forward. The words live in ayoleyi.html (#message). */
+/* The two buttons under the message to forward. The words live in ayoleyi/index.html (#message). */
 (() => {
   'use strict';
   const message = document.getElementById('message');

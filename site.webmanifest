@@ -2,7 +2,7 @@
   "name": "Marvelous Ascent",
   "short_name": "Marvelous Ascent",
   "description": "Websites, chat bots and clear records for businesses, looked after for you.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "browser",
   "background_color": "#F9FAF9",

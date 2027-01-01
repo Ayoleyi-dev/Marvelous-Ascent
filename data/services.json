@@ -41,13 +41,13 @@
       "action": "Try it yourself",
       "description": "The bakery took ₦685,800 and spent ₦421,500. The sample also finds ₦78,800 to follow up: two customers who haven’t paid in full, and 14 meat pies missing from the stock count. Try it and add a sale in your own name. The bakery and its figures are made up.",
       "image": {
-        "src": "../work/img/money-sample.webp",
+        "src": "../../work/img/money-sample.webp",
         "width": 1280,
         "height": 2888,
         "alt": "A one-page summary with money in, money out and what’s left, then who hasn’t paid and what stock is missing, a pie chart of where the money went, a bar chart of money in for each day, and a list of costs.",
         "caption": "Tap the picture to see it full size."
       },
-      "href": "../money-tracker.html"
+      "href": "../../money-tracker/"
     },
     "faqs": [
       [
@@ -107,7 +107,7 @@
       "type": "Related experience",
       "title": "A 12-sheet tracker for a busy team",
       "description": "We have built trackers and regular reports for daily operations, and that work shapes how we automate. We don’t claim time savings we haven’t measured.",
-      "href": "../work/diams.html",
+      "href": "../../work/diams/",
       "action": "Read about the tracker"
     },
     "faqs": [
@@ -167,7 +167,7 @@
       "action": "Ask to see it on WhatsApp",
       "description": "Our demo runs on Telegram and WhatsApp. It answers questions, takes orders, sends photos and videos, and passes anything else to the owner. The bakery isn’t real, and no real money moves. Message us and we’ll show you.",
       "image": {
-        "src": "../work/img/chat-bot.webp",
+        "src": "../../work/img/chat-bot.webp",
         "width": 1280,
         "height": 800,
         "alt": "A chat with the bakery’s bot. A customer asks the price of a chocolate cake and whether the shop is open. The bot answers both, takes an order for 2 cakes and asks if they want delivery.",
@@ -347,7 +347,7 @@
       "type": "Our own product",
       "title": "GetStudyTools on Google and Bing",
       "description": "We added our own website to Google Search Console and Bing Webmaster Tools, with its list of pages. It is new, so we do not claim any rankings yet.",
-      "href": "../work/getstudytools.html",
+      "href": "../../work/getstudytools/",
       "action": "Read about GetStudyTools"
     },
     "faqs": [
@@ -404,7 +404,7 @@
       "type": "No client results yet",
       "title": "What we can show you",
       "description": "We don’t have advert results to show you yet, so we start with a small trial and agree how to measure it first.",
-      "href": "../index.html#contact",
+      "href": "../../#contact",
       "action": "Talk it through"
     },
     "faqs": [
@@ -461,7 +461,7 @@
       "type": "Research we’ve done",
       "title": "What art sells for",
       "description": "We’ve researched prices in the art market. We haven’t published the sources or findings here, and it isn’t a client result.",
-      "href": "../index.html#contact",
+      "href": "../../#contact",
       "action": "Talk it through"
     },
     "faqs": [

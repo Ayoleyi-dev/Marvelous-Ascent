@@ -9,7 +9,7 @@
       kpis:[['Website visits','1,240'],['WhatsApp taps','64'],['Times seen on Google','8,300']],
       chartTitle:'Visits from Google, by what people typed',rows:[['birthday cake surulere','118',100],['cake delivery lagos','74',62.7],['10 inch cake price','39',33.1]],
       insight:'39 visits came from people looking for a price that isn’t on the website. Add a price page.',
-      service:'online-presence.html',serviceText:'See how we run your online presence',
+      service:'online-presence/',serviceText:'See how we run your online presence',
       update:'The bakery and its numbers are made up.'
     },
     reporting: {
@@ -17,7 +17,7 @@
       kpis:[['Jobs this week','25'],['Finished','18'],['Stuck','2']],
       chartTitle:'Where the jobs are',rows:[['Finished','18',72],['Being done','5',20],['Stuck','2',8]],
       insight:'Two jobs are stuck. Agree who will follow them up.',
-      service:'services/data-analytics.html',serviceText:'See how we set up your records',
+      service:'services/data-analytics/',serviceText:'See how we set up your records',
       update:'The team and its numbers are made up.'
     },
     automation: {
@@ -25,7 +25,7 @@
       kpis:[['Came in today','8'],['Ready to answer','6'],['Need a person','2']],
       chartTitle:'What happens to each request',rows:[['Ready to answer','6',75],['Need a person','2',25]],
       insight:'Someone on your team looks at the two requests before a reply goes out.',
-      service:'services/workflow-automation.html',serviceText:'See how we automate admin',
+      service:'services/workflow-automation/',serviceText:'See how we automate admin',
       update:'The requests are made up, and no messages are sent.'
     }
   };
